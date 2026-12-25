@@ -18,3 +18,8 @@ projection:
     - {name: Agent answers, calls: {answer: 11700}}
     - {name: Judge, calls: {judge: 1500}}
     - {name: Outdated-answer runs, calls: {judge: 700}}
+
+# Used to reserve quota before a batch job: wall seconds per model call on one server.
+# answer, judge and draft are the measured figures above; check uses the measured token speeds
+# with the shorter prompts of real checking work.
+seconds_per_call: {answer: 12.4, judge: 10.7, draft: 23.8, check: 12.0, recall: 10.7}

@@ -68,3 +68,18 @@ def status(ref: str) -> str:
 def fetch_output(ref: str, folder: Path) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     run("kernels", "output", ref, "-p", str(folder), "--force", timeout=900)
+
+
+def create_dataset(folder: Path) -> str:
+    """Datasets are private unless `--public` is passed, which this project never does."""
+    out = run("datasets", "create", "-p", str(folder), timeout=900)
+    if "error" in out.lower():
+        raise KaggleError(f"dataset was not accepted: {out.strip()}")
+    return out
+
+
+def dataset_ready(ref: str) -> bool:
+    try:
+        return run("datasets", "status", ref).strip().lower() == "ready"
+    except KaggleError:
+        return False  # not visible for a few seconds after it is created

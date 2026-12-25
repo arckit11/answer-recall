@@ -5,3 +5,16 @@ judge:  {model: "gpt-oss:20b", think: low,   num_ctx: 8192,  temperature: 0}
 draft:  {model: "gpt-oss:20b", think: medium, num_ctx: 8192, temperature: 0.7}
 check:  {model: "qwen3.8:27b", think: false, num_ctx: 8192,  temperature: 0}
 recall: {model: "gpt-oss:20b", think: low,   num_ctx: 8192,  temperature: 0}
+
+# How each role is served on Kaggle's two T4s (measured in reports/speed/): one server per GPU
+# when the model fits one, and this many requests at once on each server.
+serving:
+  answer: {parallel: 4, gpus: 1, num_predict: 1500}
+  judge:  {parallel: 2, gpus: 1, num_predict: 3000}
+  draft:  {parallel: 2, gpus: 1, num_predict: 4000}
+  check:  {parallel: 1, gpus: 2, num_predict: 900}
+  recall: {parallel: 2, gpus: 1, num_predict: 3000}
+  local:  {parallel: 1, gpus: 1, num_predict: 1500}
+ollama_version: "0.40.26"
+accelerator: NvidiaTeslaT4
+max_job_hours: 8
