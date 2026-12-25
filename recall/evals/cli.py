@@ -133,6 +133,16 @@ def selftest(
     harness.submit_mutants(names, typer.echo)
 
 
+@eval_app.command("search")
+def search_quality() -> None:
+    """Compare keyword, vector, fused and reranked search on the dev questions. No GPU is needed."""
+    from recall.evals import search_eval
+    from recall.evals.cases import load_cases
+    from recall.search.search import default_searcher
+
+    search_eval.write(default_searcher(), load_cases("dev"), "dev", typer.echo)
+
+
 @eval_app.command("release")
 def release(reason: str) -> None:
     """The one held-out run. Needs a clean tree and is logged."""
