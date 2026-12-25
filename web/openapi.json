@@ -768,6 +768,11 @@
               }
             ],
             "title": "Failed Family"
+          },
+          "has_detail": {
+            "type": "boolean",
+            "title": "Has Detail",
+            "default": true
           }
         },
         "type": "object",
@@ -1021,6 +1026,11 @@
           "question": {
             "type": "string",
             "title": "Question"
+          },
+          "has_detail": {
+            "type": "boolean",
+            "title": "Has Detail",
+            "default": true
           }
         },
         "type": "object",
@@ -1148,6 +1158,16 @@
             "title": "Reason"
           },
           "agent": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Interval"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "agent_correct": {
             "anyOf": [
               {
                 "$ref": "#/components/schemas/Interval"

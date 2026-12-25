@@ -41,3 +41,21 @@ def test_cohen_kappa_known_values() -> None:
     b = ["y"] * 20 + ["n"] * 5 + ["y"] * 10 + ["n"] * 15
     assert stats.cohen_kappa(a, b) == pytest.approx(0.4)
     assert stats.cohen_kappa([], []) is None
+
+
+def test_no_search_is_compared_on_answer_and_abstention_only() -> None:
+    from recall.evals import baseline_nosearch
+
+    def attempt(case: str, **families: bool) -> dict[str, object]:
+        return {"case_id": case, "families": families}
+
+    agent = [
+        attempt("a", answer=True, abstention=True, retrieval=False),
+        attempt("b", answer=True, abstention=True),
+    ]
+    plain = [attempt("a", answer=False, abstention=True), attempt("b", abstention=True)]
+    out = baseline_nosearch.compare(agent, plain)
+    assert out["cases"] == 2
+    assert out["agent_correct"]["value"] == 1.0
+    assert out["no_search_correct"]["value"] == 0.5
+    assert out["difference"]["value"] == 0.5

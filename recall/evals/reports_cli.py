@@ -4,7 +4,7 @@ import json
 from typing import Any
 
 from recall import paths
-from recall.evals import experiments, release
+from recall.evals import baseline_nosearch, experiments, release
 from recall.evals.build import context_for
 from recall.evals.cases import Pair
 from recall.jobs import manage
@@ -44,6 +44,7 @@ def build(name: str) -> list[str]:
     if name == release.NAME:
         for summary in experiments.build_reports(name):
             done.append(summary["run_id"])
+        baseline_nosearch.write(release.AGENT_RUN, release.NOSEARCH_RUN, "heldout")
         stale_report(name, "heldout", release.STALE_RUN)
         done.append("stale/heldout")
     elif name.startswith("stale"):

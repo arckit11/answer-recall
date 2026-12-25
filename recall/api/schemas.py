@@ -65,7 +65,8 @@ class Harness(BaseModel):
 
 class Heldout(BaseModel):
     reason: str | None = None
-    agent: Interval | None = None
+    agent: Interval | None = None  # every check
+    agent_correct: Interval | None = None  # the measure shared with no_search
     no_search: Interval | None = None
     difference: Interval | None = None
     cases: int = 0
@@ -159,6 +160,7 @@ class CaseRow(BaseModel):
     passed: int
     repeats: int
     failed_family: str | None
+    has_detail: bool = True  # the demo does not hold every trace
 
 
 class FamilyRate(BaseModel):
@@ -250,6 +252,7 @@ class Delta(BaseModel):
 class Flip(BaseModel):
     case_id: str
     question: str
+    has_detail: bool = True
 
 
 class Comparison(BaseModel):

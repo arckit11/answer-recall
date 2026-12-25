@@ -68,6 +68,12 @@ function Detail({ data }: { data: RunDetail }) {
         failed to run: {data.errors}.
       </p>
       <h2>Cases</h2>
+      {data.cases.some((c) => !c.has_detail) && (
+        <p className="small muted">
+          The demo holds traces only for cases that changed against the baseline. The local app has
+          all of them.
+        </p>
+      )}
       <label className="mb-2 flex items-center gap-2">
         <input type="checkbox" checked={onlyFailed} onChange={(e) => setOnlyFailed(e.target.checked)} />
         Only cases with a failure
@@ -89,9 +95,13 @@ function Detail({ data }: { data: RunDetail }) {
             {cases.map((c) => (
               <tr key={c.case_id}>
                 <th scope="row">
-                  <Link to={`/runs/${run.id}/cases/${c.case_id}`} className="mono">
-                    {c.case_id}
-                  </Link>
+                  {c.has_detail ? (
+                    <Link to={`/runs/${run.id}/cases/${c.case_id}`} className="mono">
+                      {c.case_id}
+                    </Link>
+                  ) : (
+                    <span className="mono">{c.case_id}</span>
+                  )}
                 </th>
                 <td>{c.question}</td>
                 <td>

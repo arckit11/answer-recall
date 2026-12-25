@@ -79,14 +79,14 @@ def heldout() -> S.Heldout:
     agent = read_json(reports() / "heldout-agent" / "summary.json")
     if agent is None:
         return S.Heldout(reason="The held-out run has not been made.")
-    plain = read_json(reports() / "heldout-nosearch" / "summary.json")
     both = read_json(reports() / "heldout" / "comparison.json")
     return S.Heldout(
         agent=agent["pass_rate"],
+        agent_correct=both["agent_correct"] if both else None,
         no_search=both["no_search_correct"] if both else None,
         difference=both["difference"] if both else None,
         cases=agent["cases"],
-        reason=None if plain and both else "The no-search baseline is missing.",
+        reason=None if both else "The no-search baseline is missing.",
     )
 
 

@@ -325,6 +325,11 @@ export interface components {
             repeats: number;
             /** Failed Family */
             failed_family: string | null;
+            /**
+             * Has Detail
+             * @default true
+             */
+            has_detail: boolean;
         };
         /** Citation */
         Citation: {
@@ -411,6 +416,11 @@ export interface components {
             case_id: string;
             /** Question */
             question: string;
+            /**
+             * Has Detail
+             * @default true
+             */
+            has_detail: boolean;
         };
         /** GradeRow */
         GradeRow: {
@@ -466,6 +476,7 @@ export interface components {
             /** Reason */
             reason?: string | null;
             agent?: components["schemas"]["Interval"] | null;
+            agent_correct?: components["schemas"]["Interval"] | null;
             no_search?: components["schemas"]["Interval"] | null;
             difference?: components["schemas"]["Interval"] | null;
             /**

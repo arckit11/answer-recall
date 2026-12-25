@@ -75,9 +75,13 @@ function Flips({ title, run, flips }: { title: string; run: string; flips: Compa
         <ul>
           {flips.map((f) => (
             <li key={f.case_id}>
-              <Link to={`/runs/${run}/cases/${f.case_id}`} className="mono">
-                {f.case_id}
-              </Link>{" "}
+              {f.has_detail ? (
+                <Link to={`/runs/${run}/cases/${f.case_id}`} className="mono">
+                  {f.case_id}
+                </Link>
+              ) : (
+                <span className="mono">{f.case_id}</span>
+              )}{" "}
               {f.question}
             </li>
           ))}

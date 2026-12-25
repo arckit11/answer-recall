@@ -139,8 +139,9 @@ function Harness({ data }: { data: Data["harness"] }) {
 
 function Heldout({ data }: { data: Data["heldout"] }) {
   const rows = [
-    ["Held-out questions, with search", data.agent],
-    ["Same questions, no search", data.no_search],
+    ["Passed every check, with search", data.agent],
+    ["Right answer, with search", data.agent_correct],
+    ["Right answer, no search", data.no_search],
   ] as const;
   return (
     <section aria-labelledby="heldout">
@@ -151,7 +152,7 @@ function Heldout({ data }: { data: Data["heldout"] }) {
         <>
           <Scroll label="Held-out results table">
             <table className="table">
-              <caption>Share of {data.cases} cases passing every check, 95% interval</caption>
+              <caption>Share of {data.cases} held-out cases, 95% interval</caption>
               <tbody>
                 {rows.map(([name, value]) => (
                   <tr key={name}>
@@ -167,7 +168,9 @@ function Heldout({ data }: { data: Data["heldout"] }) {
           </Scroll>
           {data.difference && (
             <p className="small muted mt-2">
-              Difference: {points(data.difference.value)} points {pointRange(data.difference)}.
+              Search changes the share of right answers by {points(data.difference.value)} points{" "}
+              {pointRange(data.difference)}. A right answer has the expected status and every
+              expected fact.
             </p>
           )}
           {data.reason && <p className="small muted">{data.reason}</p>}
