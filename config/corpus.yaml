@@ -1,0 +1,21 @@
+# Source: https://github.com/kubernetes/website, licensed CC BY 4.0.
+repo: https://github.com/kubernetes/website
+license: CC BY 4.0
+page_folders:
+  - content/en/docs/concepts
+  - content/en/docs/tasks
+support_folders:
+  - content/en/examples
+  - content/en/includes
+  - content/en/docs/reference/command-line-tools-reference/feature-gates
+  - content/en/docs/reference/glossary
+  - data/releases
+  - hugo.toml
+max_part_tokens: 400
+max_embed_tokens: 512
+max_unknown_shortcode_ratio: 0.02
+snapshots:
+  - {id: S0, as_of: "2025-07-01", commit: d79024010689f680d29f7d3e5c40a670d303967c}
+  - {id: S1, as_of: "2026-01-01", commit: a3ac937f9abaf895667e62daf4443ca273cfcdbc}
+  - {id: S2, as_of: "2026-07-01", commit: 7c5466796d55309727f1bb13d834cd10053ca5bf}
+  - {id: S3, as_of: "2026-12-25", commit: 836084edb14f11a96598904f7cc12d3ba28206a1}

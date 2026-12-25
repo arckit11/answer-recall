@@ -12,3 +12,8 @@
 | 2026-12-26 | Parallel requests per server: 4 for the answer model, 2 for `gpt-oss:20b`, 1 for `qwen3.8:27b` (`config/speed.yaml`) | Tune each further | All fit entirely in GPU memory at these settings; higher values were not tried |
 | 2026-12-26 | Project hours from batch wall time per request | Tokens per second times assumed token counts | It includes the effect of concurrency directly |
 | 2026-12-26 | Commits and pull requests carry no AI attribution | Claude Code's default co-author line | Anish's instruction |
+| 2026-12-26 | A stored chunk is keyed by the hash of its embed text; `body_hash` says whether the text changed | Key by body alone (Part 4.3) | Two sections with the same body under different headings need different embed texts |
+| 2026-12-26 | Sections are compared between snapshots as a whole (`path` + `anchor`, parts joined) | Compare part by part | A change early in a section shifts later parts, which would look edited |
+| 2026-12-26 | Text before the first heading has the anchor `_intro` | No anchor | Identity is path + anchor + part |
+| 2026-12-26 | A table row is one numbered item | One item per table | Quotes stay short |
+| 2026-12-26 | Files in a headless page bundle are include fragments, not pages | Ingest them as pages | They are not published as pages |

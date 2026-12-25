@@ -1,0 +1,72 @@
+{
+  "snapshots": {
+    "S0": {
+      "pages": 338,
+      "sections": 3484,
+      "parts": 4339,
+      "words": 442154
+    },
+    "S1": {
+      "pages": 356,
+      "sections": 3671,
+      "parts": 4555,
+      "words": 462971
+    },
+    "S2": {
+      "pages": 373,
+      "sections": 3868,
+      "parts": 4779,
+      "words": 483811
+    },
+    "S3": {
+      "pages": 398,
+      "sections": 4206,
+      "parts": 5241,
+      "words": 541317
+    }
+  },
+  "between": {
+    "S0-S1": {
+      "unchanged": 3000,
+      "edited": 410,
+      "moved": 46,
+      "removed": 28,
+      "added": 215
+    },
+    "S1-S2": {
+      "unchanged": 3169,
+      "edited": 437,
+      "moved": 29,
+      "removed": 36,
+      "added": 233
+    },
+    "S2-S3": {
+      "unchanged": 3296,
+      "edited": 423,
+      "moved": 66,
+      "removed": 83,
+      "added": 421
+    }
+  },
+  "distinct_texts": 7038,
+  "distinct_bodies": 6773,
+  "largest_embed_tokens": 439,
+  "shortcodes": {
+    "S0": {
+      "seen": 3036,
+      "unknown": {}
+    },
+    "S1": {
+      "seen": 3185,
+      "unknown": {}
+    },
+    "S2": {
+      "seen": 3310,
+      "unknown": {}
+    },
+    "S3": {
+      "seen": 3583,
+      "unknown": {}
+    }
+  }
+}

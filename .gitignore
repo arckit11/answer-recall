@@ -12,3 +12,8 @@ build/
 access_token
 kaggle.json
 .claude/settings.local.json
+data/
+*.db-journal
+*.tmp
+test-results/
+playwright-report/

@@ -1,0 +1,10 @@
+embed_model: BAAI/bge-small-en-v1.5
+query_instruction: "Represent this sentence for searching relevant passages: "
+rerank_model: Xenova/ms-marco-MiniLM-L-6-v2
+keyword_top: 40
+vector_top: 40
+rrf_k: 60
+rerank_top: 30
+keep: 6
+term_boost: 1
+use_rerank: true
