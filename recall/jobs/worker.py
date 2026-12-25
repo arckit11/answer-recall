@@ -25,8 +25,9 @@ from recall.search.search import SearchConfig, Searcher, default_searcher
 
 def handlers() -> dict[str, Handler]:
     from recall.evals import draft, runner
+    from recall.stale import evaluate
 
-    return {**draft.HANDLERS, **runner.HANDLERS}
+    return {**draft.HANDLERS, **runner.HANDLERS, **evaluate.HANDLERS}
 
 
 def read_results(path: Path | None) -> dict[str, dict[str, Data]]:

@@ -1,6 +1,6 @@
 """Turn cases into job stages: every agent answer first, then all the judging (plan 3.4)."""
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from typing import Any
 
 from pydantic import BaseModel
@@ -25,6 +25,7 @@ class RunSpec:
     case_ids: tuple[str, ...]
     repeats: int = 3
     suite: str = "smoke"
+    overrides: dict[str, Any] = field(default_factory=dict)
 
     def describe(self) -> dict[str, Any]:
         return asdict(self)
@@ -50,6 +51,7 @@ def items_for(spec: RunSpec, cases: dict[str, Case]) -> list[Data]:
             "variant": spec.variant,
             "repeat": repeat,
             "seed": repeat,
+            "overrides": spec.overrides,
             "case": cases[case_id].model_dump(),
         }
         for case_id in spec.case_ids
@@ -95,7 +97,7 @@ def build_job(specs: list[RunSpec], cases: list[Case], purpose: str) -> Data:
 def run_answer(context: Context, item: Item, llm: LLM, settings: Settings) -> Data:
     data = item.data
     case = Case(**data["case"])
-    overrides = mutants.ALL[data["variant"]].overrides
+    overrides = mutants.ALL[data["variant"]].overrides | data.get("overrides", {})
     role = "local" if context.job.get("host") == "local" else "answer"
     config = default_config(role, context.models, overrides).with_changes(settings=settings)
     trace = loop.answer(

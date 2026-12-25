@@ -2,7 +2,7 @@
 
 import json
 import sqlite3
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import sqlite_vec
@@ -75,6 +75,18 @@ def section_parts(db: sqlite3.Connection, snapshot: str, path: str, anchor: str)
         (snapshot, path, anchor),
     )
     return [_section(r) for r in rows]
+
+
+def whole_section(db: sqlite3.Connection, snapshot: str, path: str, anchor: str) -> Section | None:
+    """All parts of one section joined, with sentences numbered across them."""
+    parts = section_parts(db, snapshot, path, anchor)
+    if not parts:
+        return None
+    return replace(
+        parts[0],
+        body="\n\n".join(p.body for p in parts),
+        sentences=[s for p in parts for s in p.sentences],
+    )
 
 
 def snapshot_sections(db: sqlite3.Connection, snapshot: str) -> list[Section]:

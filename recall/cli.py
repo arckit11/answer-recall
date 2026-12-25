@@ -81,7 +81,85 @@ def quota() -> None:
     typer.echo(f"{left:.2f} GPU hours left (Kaggle reports {platform:.2f})")
 
 
+@app.command()
+def search(
+    query: str,
+    snapshot: str = "S3",
+    mode: Annotated[str, typer.Option(help="keyword, vector, fused or reranked")] = "reranked",
+    keep: int = 6,
+) -> None:
+    """Search one snapshot and print what comes back."""
+    from recall.search.search import default_searcher
+
+    searcher = default_searcher()
+    ids = searcher.search(query, snapshot, keep=keep, mode=mode)  # type: ignore[arg-type]
+    for section in store.sections_by_ids(searcher.db, ids):
+        typer.echo(f"{section.id}  {section.title}\n    {section.url}")
+
+
+@app.command()
+def ask(question: str, snapshot: str = "S3") -> None:
+    """Answer one question with the small local model."""
+    from recall.agent import loop
+    from recall.agent.config import default_config
+    from recall.ledger.store import save_answer
+    from recall.llm.ollama import Ollama
+    from recall.search.search import default_searcher
+
+    config = default_config("local")
+
+    def show(step: dict[str, object]) -> None:
+        if step["kind"] == "tool":
+            typer.echo(f"  {step['name']} {step.get('input')}")
+
+    searcher = default_searcher()
+    trace = loop.answer(question, snapshot, Ollama(), searcher, config, on_step=show)
+    typer.echo(f"\n{config.settings.model} on docs as of {snapshot}: {trace['outcome']}")
+    typer.echo(trace["answer"])
+    final = trace["submission"] or {"claims": []}
+    for claim in final["claims"]:
+        for citation in claim["citations"]:
+            typer.echo(f'  "{citation["quotes"][0][:160]}"\n    {citation["url"]}')
+    save_answer(searcher.db, trace, searcher.embedder)
+
+
+stale_app = typer.Typer(no_args_is_help=True, help="Outdated answers.")
+app.add_typer(stale_app, name="stale")
+
+
+@stale_app.command("check")
+def stale_check(
+    old: Annotated[str, typer.Option("--from")] = "S2",
+    new: Annotated[str, typer.Option("--to")] = "S3",
+    backend: Annotated[str, typer.Option(help="local or fake")] = "local",
+) -> None:
+    """Check every saved answer from one snapshot against a newer one, and draft corrections."""
+    from recall.agent.config import default_config
+    from recall.llm.base import LLM, settings_for
+    from recall.llm.ollama import Ollama
+    from recall.llm.scripted import ScriptedAgent
+    from recall.search.search import default_searcher
+    from recall.stale import check
+
+    models = paths.read_config("models.yaml")
+    llm: LLM = Ollama() if backend == "local" else ScriptedAgent()
+    tally = check.check(
+        default_searcher(),
+        llm,
+        settings_for("local", models),
+        default_config("local", models),
+        old,
+        new,
+        typer.echo,
+    )
+    typer.echo(check.as_json(tally))
+
+
 def main() -> None:
+    from recall.evals.cli import cases_app, eval_app
+
+    app.add_typer(eval_app, name="eval")
+    app.add_typer(cases_app, name="cases")
     app()
 
 

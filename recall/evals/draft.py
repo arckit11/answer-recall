@@ -107,16 +107,10 @@ def sections_for(context: Context, ids: list[int]) -> list[Section]:
 
 
 def whole_section(context: Context, snapshot: str, key: list[str]) -> Section:
-    """All parts of one section joined, with sentences numbered across them."""
-    parts = store.section_parts(context.db, snapshot, key[0], key[1])
-    first = parts[0]
-    return Section(
-        **{
-            **first.__dict__,
-            "body": "\n\n".join(p.body for p in parts),
-            "sentences": [s for p in parts for s in p.sentences],
-        }
-    )
+    section = store.whole_section(context.db, snapshot, key[0], key[1])
+    if section is None:
+        raise KeyError(f"no section {key} in {snapshot}")
+    return section
 
 
 # ---- code checks on a draft -------------------------------------------------
