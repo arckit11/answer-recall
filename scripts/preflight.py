@@ -106,7 +106,8 @@ def local_model_on_gpu() -> tuple[bool, str]:
     assert isinstance(running, list)
     entry = next(m for m in running if m["name"] == model)
     on_gpu = entry["size_vram"] / entry["size"]
-    return on_gpu == 1, f"{model}: {on_gpu:.0%} on GPU at num_ctx {num_ctx}"
+    digest = str(entry["digest"])[:12]
+    return on_gpu == 1, f"{model} ({digest}): {on_gpu:.0%} on GPU at num_ctx {num_ctx}"
 
 
 def sqlite_features() -> tuple[bool, str]:

@@ -1,0 +1,1136 @@
+{
+ "models": [
+  {
+   "model": "qwen3.5:9b",
+   "num_ctx": 16384,
+   "pull_s": 53.8,
+   "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+   "load_s": 86.8,
+   "memory": {
+    "size_bytes": 7816536390,
+    "size_vram_bytes": 7816536390,
+    "context_length": 16384,
+    "gpus": [
+     {
+      "name": "Tesla T4",
+      "total_mib": 15360,
+      "used_mib": 8465
+     },
+     {
+      "name": "Tesla T4",
+      "total_mib": 15360,
+      "used_mib": 0
+     }
+    ]
+   },
+   "one_gpu_server": true,
+   "roles": {
+    "answer": {
+     "think": false,
+     "tool_calls": {
+      "attempted": 10,
+      "failures": [],
+      "prompt_tokens_per_s": 38.2,
+      "output_tokens_per_s": 32.6,
+      "calls": [
+       {
+        "prompt_eval_count": 296,
+        "prompt_eval_duration": 73508877000,
+        "eval_count": 40,
+        "eval_duration": 1228868000,
+        "total_duration": 74743390710,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 291,
+        "prompt_eval_duration": 336300000,
+        "eval_count": 40,
+        "eval_duration": 1205626000,
+        "total_duration": 1547401866,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 292,
+        "prompt_eval_duration": 340624000,
+        "eval_count": 41,
+        "eval_duration": 1231284000,
+        "total_duration": 1577108786,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 292,
+        "prompt_eval_duration": 352359000,
+        "eval_count": 39,
+        "eval_duration": 1172454000,
+        "total_duration": 1530414922,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 294,
+        "prompt_eval_duration": 373036000,
+        "eval_count": 40,
+        "eval_duration": 1217352000,
+        "total_duration": 1595813825,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 293,
+        "prompt_eval_duration": 374574000,
+        "eval_count": 40,
+        "eval_duration": 1223376000,
+        "total_duration": 1603445199,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 296,
+        "prompt_eval_duration": 377685000,
+        "eval_count": 42,
+        "eval_duration": 1296135000,
+        "total_duration": 1679614808,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 292,
+        "prompt_eval_duration": 345701000,
+        "eval_count": 42,
+        "eval_duration": 1307364000,
+        "total_duration": 1658302609,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 294,
+        "prompt_eval_duration": 379782000,
+        "eval_count": 41,
+        "eval_duration": 1277413000,
+        "total_duration": 1662435477,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 292,
+        "prompt_eval_duration": 345877000,
+        "eval_count": 40,
+        "eval_duration": 1265158000,
+        "total_duration": 1616426898,
+        "done_reason": "stop"
+       }
+      ]
+     },
+     "structured": {
+      "attempted": 10,
+      "failures": [],
+      "prompt_tokens_per_s": 879.5,
+      "output_tokens_per_s": 28.6,
+      "calls": [
+       {
+        "prompt_eval_count": 849,
+        "prompt_eval_duration": 941872000,
+        "eval_count": 70,
+        "eval_duration": 2280401000,
+        "total_duration": 3238781468,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 852,
+        "prompt_eval_duration": 956149000,
+        "eval_count": 71,
+        "eval_duration": 2342959000,
+        "total_duration": 3348315576,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 846,
+        "prompt_eval_duration": 929558000,
+        "eval_count": 71,
+        "eval_duration": 2396675000,
+        "total_duration": 3373140943,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 853,
+        "prompt_eval_duration": 968672000,
+        "eval_count": 71,
+        "eval_duration": 2429094000,
+        "total_duration": 3446786700,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 850,
+        "prompt_eval_duration": 974122000,
+        "eval_count": 71,
+        "eval_duration": 2469293000,
+        "total_duration": 3490350275,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 849,
+        "prompt_eval_duration": 975612000,
+        "eval_count": 72,
+        "eval_duration": 2529072000,
+        "total_duration": 3558091123,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 847,
+        "prompt_eval_duration": 951837000,
+        "eval_count": 108,
+        "eval_duration": 3880386000,
+        "total_duration": 4881455944,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 849,
+        "prompt_eval_duration": 992421000,
+        "eval_count": 73,
+        "eval_duration": 2618556000,
+        "total_duration": 3662940376,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 848,
+        "prompt_eval_duration": 964907000,
+        "eval_count": 72,
+        "eval_duration": 2627453000,
+        "total_duration": 3640956218,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 850,
+        "prompt_eval_duration": 1001882000,
+        "eval_count": 73,
+        "eval_duration": 2750237000,
+        "total_duration": 3800280103,
+        "done_reason": "stop"
+       }
+      ]
+     },
+     "throughput": {
+      "requests": 12,
+      "concurrency": 4,
+      "wall_s": 148.5,
+      "seconds_per_request": 12.38,
+      "mean_prompt_tokens": 5487,
+      "mean_output_tokens": 252,
+      "calls": [
+       {
+        "prompt_eval_count": 5489,
+        "prompt_eval_duration": 16144843000,
+        "eval_count": 264,
+        "eval_duration": 44843730000,
+        "total_duration": 61068139238,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 5483,
+        "prompt_eval_duration": 8166787000,
+        "eval_count": 258,
+        "eval_duration": 39874053000,
+        "total_duration": 76142122129,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 5488,
+        "prompt_eval_duration": 18674423000,
+        "eval_count": 263,
+        "eval_duration": 43943099000,
+        "total_duration": 67031364909,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 5488,
+        "prompt_eval_duration": 9231028000,
+        "eval_count": 220,
+        "eval_duration": 22110411000,
+        "total_duration": 52355095370,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 5486,
+        "prompt_eval_duration": 7803137000,
+        "eval_count": 250,
+        "eval_duration": 38039421000,
+        "total_duration": 46056109235,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 5486,
+        "prompt_eval_duration": 7892671000,
+        "eval_count": 226,
+        "eval_duration": 28468852000,
+        "total_duration": 36558895434,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 5486,
+        "prompt_eval_duration": 8244999000,
+        "eval_count": 257,
+        "eval_duration": 37850942000,
+        "total_duration": 46809202210,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 5487,
+        "prompt_eval_duration": 7097320000,
+        "eval_count": 284,
+        "eval_duration": 40465829000,
+        "total_duration": 47743016838,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 5488,
+        "prompt_eval_duration": 7989150000,
+        "eval_count": 257,
+        "eval_duration": 38425681000,
+        "total_duration": 46607333876,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 5485,
+        "prompt_eval_duration": 8864245000,
+        "eval_count": 245,
+        "eval_duration": 31642660000,
+        "total_duration": 45744172620,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 5488,
+        "prompt_eval_duration": 7592530000,
+        "eval_count": 245,
+        "eval_duration": 25021691000,
+        "total_duration": 32821174419,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 5486,
+        "prompt_eval_duration": 7369493000,
+        "eval_count": 249,
+        "eval_duration": 17091042000,
+        "total_duration": 24643126441,
+        "done_reason": "stop"
+       }
+      ]
+     }
+    }
+   },
+   "memory_after": {
+    "size_bytes": 7816536390,
+    "size_vram_bytes": 7816536390,
+    "context_length": 16384,
+    "gpus": [
+     {
+      "name": "Tesla T4",
+      "total_mib": 15360,
+      "used_mib": 8481
+     },
+     {
+      "name": "Tesla T4",
+      "total_mib": 15360,
+      "used_mib": 0
+     }
+    ]
+   }
+  },
+  {
+   "model": "gpt-oss:20b",
+   "num_ctx": 8192,
+   "pull_s": 102.3,
+   "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+   "load_s": 67.5,
+   "memory": {
+    "size_bytes": 12756786871,
+    "size_vram_bytes": 12756786871,
+    "context_length": 8192,
+    "gpus": [
+     {
+      "name": "Tesla T4",
+      "total_mib": 15360,
+      "used_mib": 12673
+     },
+     {
+      "name": "Tesla T4",
+      "total_mib": 15360,
+      "used_mib": 0
+     }
+    ]
+   },
+   "one_gpu_server": true,
+   "roles": {
+    "judge": {
+     "think": "low",
+     "tool_calls": {
+      "attempted": 10,
+      "failures": [],
+      "prompt_tokens_per_s": 29.8,
+      "output_tokens_per_s": 14.0,
+      "calls": [
+       {
+        "prompt_eval_count": 144,
+        "prompt_eval_duration": 46228967000,
+        "eval_count": 39,
+        "eval_duration": 19358462000,
+        "total_duration": 65595450712,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 139,
+        "prompt_eval_duration": 150265000,
+        "eval_count": 37,
+        "eval_duration": 847401000,
+        "total_duration": 1004299582,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 140,
+        "prompt_eval_duration": 125770000,
+        "eval_count": 38,
+        "eval_duration": 878321000,
+        "total_duration": 1011039086,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 140,
+        "prompt_eval_duration": 127564000,
+        "eval_count": 36,
+        "eval_duration": 830394000,
+        "total_duration": 964671739,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 142,
+        "prompt_eval_duration": 131273000,
+        "eval_count": 39,
+        "eval_duration": 907122000,
+        "total_duration": 1044891818,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 141,
+        "prompt_eval_duration": 118597000,
+        "eval_count": 39,
+        "eval_duration": 908274000,
+        "total_duration": 1032927546,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 144,
+        "prompt_eval_duration": 138110000,
+        "eval_count": 42,
+        "eval_duration": 979288000,
+        "total_duration": 1124561577,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 140,
+        "prompt_eval_duration": 125821000,
+        "eval_count": 38,
+        "eval_duration": 887126000,
+        "total_duration": 1019170592,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 142,
+        "prompt_eval_duration": 136876000,
+        "eval_count": 38,
+        "eval_duration": 890752000,
+        "total_duration": 1033926335,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 140,
+        "prompt_eval_duration": 130758000,
+        "eval_count": 39,
+        "eval_duration": 915306000,
+        "total_duration": 1052039927,
+        "done_reason": "stop"
+       }
+      ]
+     },
+     "structured": {
+      "attempted": 10,
+      "failures": [],
+      "prompt_tokens_per_s": 758.5,
+      "output_tokens_per_s": 39.3,
+      "calls": [
+       {
+        "prompt_eval_count": 787,
+        "prompt_eval_duration": 981601000,
+        "eval_count": 87,
+        "eval_duration": 2082476000,
+        "total_duration": 3088579103,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 788,
+        "prompt_eval_duration": 994390000,
+        "eval_count": 143,
+        "eval_duration": 3498104000,
+        "total_duration": 4513883879,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 789,
+        "prompt_eval_duration": 1009004000,
+        "eval_count": 143,
+        "eval_duration": 3549431000,
+        "total_duration": 4576661800,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 793,
+        "prompt_eval_duration": 1033183000,
+        "eval_count": 121,
+        "eval_duration": 3057472000,
+        "total_duration": 4110154251,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 794,
+        "prompt_eval_duration": 1032126000,
+        "eval_count": 96,
+        "eval_duration": 2401953000,
+        "total_duration": 3453393482,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 789,
+        "prompt_eval_duration": 1032805000,
+        "eval_count": 124,
+        "eval_duration": 3131059000,
+        "total_duration": 4181613211,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 791,
+        "prompt_eval_duration": 1058146999,
+        "eval_count": 126,
+        "eval_duration": 3234985000,
+        "total_duration": 4314937997,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 792,
+        "prompt_eval_duration": 1075632000,
+        "eval_count": 120,
+        "eval_duration": 3130858000,
+        "total_duration": 4227549179,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 791,
+        "prompt_eval_duration": 1087337000,
+        "eval_count": 178,
+        "eval_duration": 4744013000,
+        "total_duration": 5852500499,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 792,
+        "prompt_eval_duration": 1119012000,
+        "eval_count": 95,
+        "eval_duration": 2549431000,
+        "total_duration": 3689727534,
+        "done_reason": "stop"
+       }
+      ]
+     },
+     "throughput": {
+      "requests": 6,
+      "concurrency": 2,
+      "wall_s": 64.4,
+      "seconds_per_request": 10.73,
+      "mean_prompt_tokens": 3477,
+      "mean_output_tokens": 282,
+      "calls": [
+       {
+        "prompt_eval_count": 3475,
+        "prompt_eval_duration": 7027690000,
+        "eval_count": 526,
+        "eval_duration": 31796966000,
+        "total_duration": 41392130393,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 3478,
+        "prompt_eval_duration": 5485469000,
+        "eval_count": 251,
+        "eval_duration": 14896728000,
+        "total_duration": 20429978233,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 3477,
+        "prompt_eval_duration": 5014340000,
+        "eval_count": 231,
+        "eval_duration": 9842073000,
+        "total_duration": 14973575813,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 3477,
+        "prompt_eval_duration": 4599604000,
+        "eval_count": 175,
+        "eval_duration": 11301969000,
+        "total_duration": 16006566521,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 3476,
+        "prompt_eval_duration": 4577321000,
+        "eval_count": 247,
+        "eval_duration": 14088158000,
+        "total_duration": 18778578721,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 3480,
+        "prompt_eval_duration": 4426128000,
+        "eval_count": 263,
+        "eval_duration": 8406377000,
+        "total_duration": 12945180806,
+        "done_reason": "stop"
+       }
+      ]
+     }
+    },
+    "draft": {
+     "think": "medium",
+     "tool_calls": {
+      "attempted": 10,
+      "failures": [],
+      "prompt_tokens_per_s": 869.3,
+      "output_tokens_per_s": 38.2,
+      "calls": [
+       {
+        "prompt_eval_count": 144,
+        "prompt_eval_duration": 337447000,
+        "eval_count": 83,
+        "eval_duration": 2127063999,
+        "total_duration": 2576015638,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 139,
+        "prompt_eval_duration": 134788000,
+        "eval_count": 52,
+        "eval_duration": 1345279000,
+        "total_duration": 1487372659,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 140,
+        "prompt_eval_duration": 142173000,
+        "eval_count": 57,
+        "eval_duration": 1462736000,
+        "total_duration": 1611310720,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 140,
+        "prompt_eval_duration": 140661000,
+        "eval_count": 69,
+        "eval_duration": 1800672000,
+        "total_duration": 1948401436,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 142,
+        "prompt_eval_duration": 143809000,
+        "eval_count": 53,
+        "eval_duration": 1383683000,
+        "total_duration": 1536481326,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 141,
+        "prompt_eval_duration": 129920999,
+        "eval_count": 58,
+        "eval_duration": 1510592000,
+        "total_duration": 1647116289,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 144,
+        "prompt_eval_duration": 152550000,
+        "eval_count": 63,
+        "eval_duration": 1666339000,
+        "total_duration": 1825686212,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 140,
+        "prompt_eval_duration": 145102000,
+        "eval_count": 55,
+        "eval_duration": 1450741000,
+        "total_duration": 1603082598,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 142,
+        "prompt_eval_duration": 149085000,
+        "eval_count": 81,
+        "eval_duration": 2160999000,
+        "total_duration": 2316925436,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 140,
+        "prompt_eval_duration": 148718000,
+        "eval_count": 64,
+        "eval_duration": 1705687000,
+        "total_duration": 1860537312,
+        "done_reason": "stop"
+       }
+      ]
+     },
+     "structured": {
+      "attempted": 10,
+      "failures": [],
+      "prompt_tokens_per_s": 689.6,
+      "output_tokens_per_s": 36.5,
+      "calls": [
+       {
+        "prompt_eval_count": 793,
+        "prompt_eval_duration": 1155437000,
+        "eval_count": 271,
+        "eval_duration": 7515337000,
+        "total_duration": 8686637254,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 790,
+        "prompt_eval_duration": 1174996000,
+        "eval_count": 286,
+        "eval_duration": 8132676000,
+        "total_duration": 9340169915,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 790,
+        "prompt_eval_duration": 1181291000,
+        "eval_count": 210,
+        "eval_duration": 5922673000,
+        "total_duration": 7135836140,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 795,
+        "prompt_eval_duration": 1154394000,
+        "eval_count": 258,
+        "eval_duration": 7096231000,
+        "total_duration": 8279082903,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 788,
+        "prompt_eval_duration": 1137875000,
+        "eval_count": 516,
+        "eval_duration": 13907673000,
+        "total_duration": 15077266767,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 792,
+        "prompt_eval_duration": 1114898000,
+        "eval_count": 205,
+        "eval_duration": 5502560000,
+        "total_duration": 6648957057,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 792,
+        "prompt_eval_duration": 1116526000,
+        "eval_count": 517,
+        "eval_duration": 13950627000,
+        "total_duration": 15095925894,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 793,
+        "prompt_eval_duration": 1136106000,
+        "eval_count": 265,
+        "eval_duration": 7232678000,
+        "total_duration": 8401223135,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 791,
+        "prompt_eval_duration": 1147889000,
+        "eval_count": 264,
+        "eval_duration": 7285509000,
+        "total_duration": 8463675729,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 789,
+        "prompt_eval_duration": 1154897000,
+        "eval_count": 228,
+        "eval_duration": 6283335000,
+        "total_duration": 7468990896,
+        "done_reason": "stop"
+       }
+      ]
+     },
+     "throughput": {
+      "requests": 6,
+      "concurrency": 2,
+      "wall_s": 142.7,
+      "seconds_per_request": 23.79,
+      "mean_prompt_tokens": 3478,
+      "mean_output_tokens": 896,
+      "calls": [
+       {
+        "prompt_eval_count": 3475,
+        "prompt_eval_duration": 5464333000,
+        "eval_count": 881,
+        "eval_duration": 43605536000,
+        "total_duration": 49129667931,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 3479,
+        "prompt_eval_duration": 6872002000,
+        "eval_count": 552,
+        "eval_duration": 22257855000,
+        "total_duration": 31727158583,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 3480,
+        "prompt_eval_duration": 4660148000,
+        "eval_count": 1023,
+        "eval_duration": 46007988000,
+        "total_duration": 50778912514,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 3479,
+        "prompt_eval_duration": 4637269000,
+        "eval_count": 1416,
+        "eval_duration": 66867592000,
+        "total_duration": 71619902809,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 3480,
+        "prompt_eval_duration": 4756396000,
+        "eval_count": 623,
+        "eval_duration": 25624912000,
+        "total_duration": 30498703870,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 3478,
+        "prompt_eval_duration": 4684961000,
+        "eval_count": 883,
+        "eval_duration": 24913428000,
+        "total_duration": 29712461349,
+        "done_reason": "stop"
+       }
+      ]
+     }
+    }
+   },
+   "memory_after": {
+    "size_bytes": 12756786871,
+    "size_vram_bytes": 12756786871,
+    "context_length": 8192,
+    "gpus": [
+     {
+      "name": "Tesla T4",
+      "total_mib": 15360,
+      "used_mib": 12735
+     },
+     {
+      "name": "Tesla T4",
+      "total_mib": 15360,
+      "used_mib": 0
+     }
+    ]
+   }
+  },
+  {
+   "model": "qwen3.8:27b",
+   "num_ctx": 8192,
+   "pull_s": 148.8,
+   "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+   "load_s": 26.0,
+   "memory": {
+    "size_bytes": 17825550823,
+    "size_vram_bytes": 17825550823,
+    "context_length": 8192,
+    "gpus": [
+     {
+      "name": "Tesla T4",
+      "total_mib": 15360,
+      "used_mib": 9307
+     },
+     {
+      "name": "Tesla T4",
+      "total_mib": 15360,
+      "used_mib": 9499
+     }
+    ]
+   },
+   "one_gpu_server": false,
+   "roles": {
+    "check": {
+     "think": false,
+     "tool_calls": {
+      "attempted": 10,
+      "failures": [],
+      "prompt_tokens_per_s": 238.6,
+      "output_tokens_per_s": 27.1,
+      "calls": [
+       {
+        "prompt_eval_count": 296,
+        "prompt_eval_duration": 1787343000,
+        "eval_count": 41,
+        "eval_duration": 1535936000,
+        "total_duration": 3331159965,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 291,
+        "prompt_eval_duration": 1129326000,
+        "eval_count": 39,
+        "eval_duration": 1339980000,
+        "total_duration": 2475138229,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 292,
+        "prompt_eval_duration": 1100467000,
+        "eval_count": 40,
+        "eval_duration": 1343825000,
+        "total_duration": 2450080550,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 292,
+        "prompt_eval_duration": 1100579000,
+        "eval_count": 27,
+        "eval_duration": 991753000,
+        "total_duration": 2097837347,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 294,
+        "prompt_eval_duration": 1222588000,
+        "eval_count": 42,
+        "eval_duration": 1527025000,
+        "total_duration": 2755074846,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 293,
+        "prompt_eval_duration": 1233406000,
+        "eval_count": 45,
+        "eval_duration": 1696419000,
+        "total_duration": 2935486165,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 296,
+        "prompt_eval_duration": 1236979000,
+        "eval_count": 38,
+        "eval_duration": 1672295000,
+        "total_duration": 2915180111,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 292,
+        "prompt_eval_duration": 1115028000,
+        "eval_count": 41,
+        "eval_duration": 1507177000,
+        "total_duration": 2628098311,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 294,
+        "prompt_eval_duration": 1243843000,
+        "eval_count": 31,
+        "eval_duration": 1175670000,
+        "total_duration": 2425272967,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 292,
+        "prompt_eval_duration": 1118512000,
+        "eval_count": 44,
+        "eval_duration": 1513193000,
+        "total_duration": 2637143234,
+        "done_reason": "stop"
+       }
+      ]
+     },
+     "structured": {
+      "attempted": 10,
+      "failures": [],
+      "prompt_tokens_per_s": 280.8,
+      "output_tokens_per_s": 23.3,
+      "calls": [
+       {
+        "prompt_eval_count": 845,
+        "prompt_eval_duration": 2889809000,
+        "eval_count": 58,
+        "eval_duration": 2304040000,
+        "total_duration": 5336509320,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 848,
+        "prompt_eval_duration": 2936429000,
+        "eval_count": 67,
+        "eval_duration": 2943389000,
+        "total_duration": 6037742740,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 848,
+        "prompt_eval_duration": 2938298000,
+        "eval_count": 68,
+        "eval_duration": 2712844000,
+        "total_duration": 5820395041,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 847,
+        "prompt_eval_duration": 2954042000,
+        "eval_count": 68,
+        "eval_duration": 2762323000,
+        "total_duration": 5886865690,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 851,
+        "prompt_eval_duration": 3060218000,
+        "eval_count": 68,
+        "eval_duration": 2875681000,
+        "total_duration": 6093534104,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 847,
+        "prompt_eval_duration": 3029672000,
+        "eval_count": 69,
+        "eval_duration": 3111791000,
+        "total_duration": 6302529515,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 852,
+        "prompt_eval_duration": 3081789000,
+        "eval_count": 69,
+        "eval_duration": 3122680000,
+        "total_duration": 6364412569,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 851,
+        "prompt_eval_duration": 3078118000,
+        "eval_count": 69,
+        "eval_duration": 3012064000,
+        "total_duration": 6263277547,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 849,
+        "prompt_eval_duration": 3085799000,
+        "eval_count": 69,
+        "eval_duration": 3026545000,
+        "total_duration": 6262380159,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 848,
+        "prompt_eval_duration": 3161564000,
+        "eval_count": 70,
+        "eval_duration": 3115307000,
+        "total_duration": 6440526856,
+        "done_reason": "stop"
+       }
+      ]
+     },
+     "throughput": {
+      "requests": 4,
+      "concurrency": 1,
+      "wall_s": 167.0,
+      "seconds_per_request": 41.74,
+      "mean_prompt_tokens": 4095,
+      "mean_output_tokens": 315,
+      "calls": [
+       {
+        "prompt_eval_count": 4095,
+        "prompt_eval_duration": 14117323000,
+        "eval_count": 319,
+        "eval_duration": 25012211000,
+        "total_duration": 39296974235,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 4093,
+        "prompt_eval_duration": 14827903000,
+        "eval_count": 307,
+        "eval_duration": 28357627000,
+        "total_duration": 43501491854,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 4096,
+        "prompt_eval_duration": 14775521000,
+        "eval_count": 327,
+        "eval_duration": 25444625000,
+        "total_duration": 40533030777,
+        "done_reason": "stop"
+       },
+       {
+        "prompt_eval_count": 4097,
+        "prompt_eval_duration": 15127120000,
+        "eval_count": 306,
+        "eval_duration": 28175651000,
+        "total_duration": 43624126638,
+        "done_reason": "stop"
+       }
+      ]
+     }
+    }
+   },
+   "memory_after": {
+    "size_bytes": 17741738144,
+    "size_vram_bytes": 17741738144,
+    "context_length": 8192,
+    "gpus": [
+     {
+      "name": "Tesla T4",
+      "total_mib": 15360,
+      "used_mib": 9331
+     },
+     {
+      "name": "Tesla T4",
+      "total_mib": 15360,
+      "used_mib": 9541
+     }
+    ]
+   }
+  }
+ ],
+ "errors": [],
+ "started_at": "2026-12-25T21:38:44.577459+00:00",
+ "job_id": "speed-20261225-213837",
+ "gpus": [
+  {
+   "name": "Tesla T4",
+   "total_mib": 15360,
+   "used_mib": 0
+  },
+  {
+   "name": "Tesla T4",
+   "total_mib": 15360,
+   "used_mib": 0
+  }
+ ],
+ "ollama_version": "Warning: could not connect to a running Ollama instance\nWarning: client version is 0.40.26",
+ "install_s": 28.1,
+ "updated_at": "2026-12-25T22:03:46.281899+00:00",
+ "finished_at": "2026-12-25T22:03:46.281881+00:00",
+ "kaggle_status": "complete"
+}

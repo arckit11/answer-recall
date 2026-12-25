@@ -5,6 +5,7 @@ uv run python -m recall.jobs.speed run | submit | wait | report
 
 import argparse
 import json
+import re
 import shutil
 import tempfile
 import time
@@ -162,47 +163,63 @@ def project(result: dict[str, Any], speed: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def summary(result: dict[str, Any], projection: dict[str, Any]) -> str:
+def summary(result: dict[str, Any], projection: dict[str, Any], speed: dict[str, Any]) -> str:
     gpu_names = ", ".join(g["name"] for g in result.get("gpus", []))
+    # `ollama --version` with no server running wraps the number in warnings.
+    version = re.search(r"\d+\.\d+\.\d+", result.get("ollama_version", ""))
     lines = [
         "# Speed test",
         "",
         f"Job `{result['job_id']}`, status {result.get('kaggle_status')}, "
-        f"started {result['started_at']}. GPUs: {gpu_names}. {result.get('ollama_version', '')}",
+        f"started {result['started_at']}. GPUs: {gpu_names}. "
+        f"Ollama {version.group(0) if version else 'version not recorded'}.",
         "",
-        "| Model | Role | On GPU (GB) | Prompt tok/s | Output tok/s | Tool calls ok "
-        "| Structured ok | s per request |",
-        "|---|---|---|---|---|---|---|---|",
+        "Tokens per second are for one request at a time, on the structured-reply prompts. "
+        "Seconds per request is batch wall time divided by requests, at the concurrency shown.",
+        "",
+        "| Model | Role | Model size (GB) | GPU memory used (MiB) | Prompt tok/s | Output tok/s "
+        "| Tool calls ok | Structured ok | Concurrency | Batch tokens in / out "
+        "| s per request |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     problems = []
+    targets = {r: m["prompt_tokens"] for m in speed["models"] for r in m["role"]}
+    sizes = []
     for model in result["models"]:
         if "error" in model:
             problems.append(f"- `{model['model']}`: {model['error'].strip().splitlines()[-1]}")
         memory = model.get("memory")
-        vram = (
-            f"{memory['size_vram_bytes'] / 1e9:.1f} of {memory['size_bytes'] / 1e9:.1f}"
-            if memory
-            else "not measured"
-        )
+        size = used = "not measured"
+        if memory:
+            size = f"{memory['size_bytes'] / 1e9:.1f}"
+            if memory["size_vram_bytes"] < memory["size_bytes"]:
+                size += f" ({memory['size_vram_bytes'] / 1e9:.1f} on GPU)"
+            used = " + ".join(str(g["used_mib"]) for g in memory["gpus"] if g["used_mib"])
         for role, data in model.get("roles", {}).items():
-            cells = [f"`{model['model']}`", role, vram]
-            checks = [data.get("tool_calls"), data.get("structured")]
+            tools, structured = data.get("tool_calls"), data.get("structured")
             batch = data.get("throughput")
-            prompt = [c["prompt_tokens_per_s"] for c in checks if c and c["prompt_tokens_per_s"]]
-            output = [c["output_tokens_per_s"] for c in checks if c and c["output_tokens_per_s"]]
-            cells.append(f"{sum(prompt) / len(prompt):.0f}" if prompt else "not measured")
-            cells.append(f"{sum(output) / len(output):.1f}" if output else "not measured")
-            for check in checks:
+            cells = [f"`{model['model']}`", role, size, used]
+            for key in ("prompt_tokens_per_s", "output_tokens_per_s"):
+                cells.append(str(structured[key]) if structured else "not measured")
+            for check in (tools, structured):
                 cells.append(
                     f"{check['attempted'] - len(check['failures'])}/{check['attempted']}"
                     if check
                     else "not measured"
                 )
-            cells.append(f"{batch['seconds_per_request']}" if batch else "not measured")
+            if batch:
+                cells.append(str(batch["concurrency"]))
+                cells.append(f"{batch['mean_prompt_tokens']} / {batch['mean_output_tokens']}")
+                cells.append(str(batch["seconds_per_request"]))
+                sizes.append(f"{role} {batch['mean_prompt_tokens']} (set: {targets[role]})")
+            else:
+                cells += ["not measured"] * 3
             lines.append("| " + " | ".join(cells) + " |")
             for name in ("tool_calls", "structured"):
                 for failure in (data.get(name) or {}).get("failures", []):
                     problems.append(f"- `{model['model']}` {role} {name} {failure}")
+    if sizes:
+        lines += ["", "Mean batch prompt tokens against the size set: " + ", ".join(sizes) + "."]
     lines += ["", "## Digests", ""]
     lines += [f"- `{m['model']}`: `{m.get('digest', 'not measured')}`" for m in result["models"]]
     lines += ["", "## Projected GPU hours", ""]
@@ -229,7 +246,7 @@ def report() -> None:
     result = json.loads((OUT / "speed.json").read_text())
     projection = project(result, read_yaml("speed.yaml"))
     (OUT / "projection.json").write_text(json.dumps(projection, indent=2) + "\n")
-    text = summary(result, projection)
+    text = summary(result, projection, read_yaml("speed.yaml"))
     (OUT / "SUMMARY.md").write_text(text)
     print(text)
 

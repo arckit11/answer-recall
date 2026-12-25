@@ -5,8 +5,8 @@
       "purpose": "speed test",
       "started_at": "2026-12-25T21:38:37.245255+00:00",
       "reserved_hours": 2.0,
-      "ended_at": null,
-      "gpu_hours": null
+      "ended_at": "2026-12-25T22:03:46.281881+00:00",
+      "gpu_hours": 0.4171
     }
   ]
 }

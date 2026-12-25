@@ -1,0 +1,55 @@
+{
+  "job_id": "speed-20261225-213837",
+  "per_role": {
+    "answer": {
+      "seconds_per_request": 12.38,
+      "servers": 2
+    },
+    "judge": {
+      "seconds_per_request": 10.73,
+      "servers": 2
+    },
+    "draft": {
+      "seconds_per_request": 23.79,
+      "servers": 2
+    },
+    "check": {
+      "seconds_per_request": 41.74,
+      "servers": 1
+    }
+  },
+  "work": [
+    {
+      "work": "Draft and blind-check test cases",
+      "calls": {
+        "draft": 425,
+        "check": 425
+      },
+      "gpu_hours": 6.33
+    },
+    {
+      "work": "Agent answers",
+      "calls": {
+        "answer": 11700
+      },
+      "gpu_hours": 20.12
+    },
+    {
+      "work": "Judge",
+      "calls": {
+        "judge": 1500
+      },
+      "gpu_hours": 2.24
+    },
+    {
+      "work": "Outdated-answer runs",
+      "calls": {
+        "judge": 700
+      },
+      "gpu_hours": 1.04
+    }
+  ],
+  "assumed_jobs": 12,
+  "job_setup_gpu_hours": 0.57,
+  "total_gpu_hours": 30.3
+}

@@ -97,3 +97,40 @@ def test_kaggle_status_is_parsed() -> None:
     assert kaggle.parse_status('a/b has status "complete"') == "complete"
     with pytest.raises(kaggle.KaggleError):
         kaggle.parse_status("403 Forbidden")
+
+
+def test_summary_reports_clean_version_and_measured_prompt_size() -> None:
+    check = {
+        "attempted": 10,
+        "failures": ["3: no tool call"],
+        "prompt_tokens_per_s": 700.0,
+        "output_tokens_per_s": 30.0,
+    }
+    batch = {
+        "concurrency": 4,
+        "mean_prompt_tokens": 5000,
+        "mean_output_tokens": 250,
+        "seconds_per_request": 12.0,
+    }
+    result = {
+        "job_id": "j",
+        "started_at": "t",
+        "ollama_version": "Warning: no server\nWarning: client version is 1.2.3",
+        "models": [
+            {
+                "model": "m",
+                "roles": {
+                    "answer": {"tool_calls": check, "structured": check, "throughput": batch}
+                },
+            }
+        ],
+    }
+    plan = {"models": [{"role": ["answer"], "prompt_tokens": 4000}]}
+    projection = {"work": [], "assumed_jobs": 1, "job_setup_gpu_hours": 0, "total_gpu_hours": 0}
+
+    text = speed.summary(result, projection, plan)
+
+    assert "Ollama 1.2.3." in text
+    assert "answer 5000 (set: 4000)" in text
+    assert "9/10" in text
+    assert "3: no tool call" in text

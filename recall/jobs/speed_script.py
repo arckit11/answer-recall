@@ -113,7 +113,7 @@ def stop(server: "subprocess.Popen[bytes]") -> None:
 def filler(tokens: int) -> str:
     """Varied documentation-like text. The random head stops prompt caching flattering the speed."""
     lines = [f"Document set {uuid.uuid4().hex}."]
-    for i in range(max(tokens // 24, 1)):
+    for i in range(max(tokens // 33, 1)):
         lines.append(
             f"[{i + 1}] The controller in group {i % 17} reconciles object {i * 7} every "
             f"{5 + i % 55} seconds and records an event when the state changes."
