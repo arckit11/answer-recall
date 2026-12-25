@@ -1,0 +1,20 @@
+# Speed test on Kaggle. Models and num_ctx come from models.yaml.
+accelerator: NvidiaTeslaT4
+ollama_version: "0.40.26"
+reserve_hours: 2.0
+gpu_count: 2
+
+models:
+  - {role: [answer], gpus: 1, parallel: 4, prompt_tokens: 4000, num_predict: 500}
+  - {role: [judge, draft], gpus: 1, parallel: 2, prompt_tokens: 3000, num_predict: 1500}
+  - {role: [check], gpus: 2, parallel: 1, prompt_tokens: 3000, num_predict: 500}
+
+# Assumptions behind the hour projection. Call counts are the ones in BUILD_PLAN.md 3.4;
+# the split between roles and the turns per answer are our own guesses until Phase 4 measures them.
+projection:
+  jobs: 12
+  work:
+    - {name: Draft and blind-check test cases, calls: {draft: 425, check: 425}}
+    - {name: Agent answers, calls: {answer: 11700}}
+    - {name: Judge, calls: {judge: 1500}}
+    - {name: Outdated-answer runs, calls: {judge: 700}}

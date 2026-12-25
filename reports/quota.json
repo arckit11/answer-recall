@@ -1,0 +1,12 @@
+{
+  "jobs": [
+    {
+      "id": "speed-20261225-213837",
+      "purpose": "speed test",
+      "started_at": "2026-12-25T21:38:37.245255+00:00",
+      "reserved_hours": 2.0,
+      "ended_at": null,
+      "gpu_hours": null
+    }
+  ]
+}

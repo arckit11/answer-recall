@@ -1,0 +1,5 @@
+# Kaggle's free GPU allowance. `kaggle quota` is also consulted, and the lower figure wins.
+weekly_gpu_hours: 30
+reset_weekday: saturday
+reset_hour_utc: 0
+log: reports/quota.json
