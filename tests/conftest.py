@@ -8,6 +8,8 @@ from recall import paths
 from recall.corpus import ingest
 from recall.db import store
 from recall.search.embed import HashEmbedder
+from recall.search.rerank import OverlapReranker
+from recall.search.search import SearchConfig, Searcher
 
 FIXTURE = Path(__file__).parent / "fixtures" / "mini_corpus"
 FIXTURE_SNAPSHOTS = [
@@ -35,3 +37,9 @@ def mini_db_path(tmp_path_factory: pytest.TempPathFactory) -> Path:
 @pytest.fixture
 def mini_db(mini_db_path: Path) -> sqlite3.Connection:
     return store.connect(mini_db_path)
+
+
+@pytest.fixture
+def searcher(mini_db_path: Path) -> Searcher:
+    config = SearchConfig(keep=4)
+    return Searcher(mini_db_path, HashEmbedder(), OverlapReranker(), config)

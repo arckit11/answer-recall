@@ -1,0 +1,12 @@
+{
+  "id": "cases-1225-224032",
+  "name": "cases",
+  "purpose": "draft and check test questions",
+  "ref": "arkt03/answer-recall-cases-1225-224032",
+  "dataset": "arkt03/answer-recall-d-cases-1225-224032",
+  "git_sha": "12d6d1e74967fccc26a7503faa8641bb3b4fcde4",
+  "max_hours": 4.615,
+  "submitted_at": "2026-12-25T22:40:32.157584+00:00",
+  "projected_hours": 2.91,
+  "status": "submitted"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "pairs-1225-224103",
+  "name": "pairs",
+  "purpose": "draft and check outdated-answer pairs",
+  "ref": "arkt03/answer-recall-pairs-1225-224103",
+  "dataset": "arkt03/answer-recall-d-pairs-1225-224103",
+  "git_sha": "12d6d1e74967fccc26a7503faa8641bb3b4fcde4",
+  "max_hours": 6.895,
+  "submitted_at": "2026-12-25T22:41:03.207131+00:00",
+  "projected_hours": 4.43,
+  "status": "submitted"
+}
