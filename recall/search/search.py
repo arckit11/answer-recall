@@ -13,6 +13,7 @@ from recall.search.embed import Embedder
 from recall.search.rerank import Reranker
 
 Mode = Literal["keyword", "vector", "fused", "reranked"]
+MODES: tuple[Mode, ...] = ("keyword", "vector", "fused", "reranked")
 
 
 @dataclass(frozen=True)

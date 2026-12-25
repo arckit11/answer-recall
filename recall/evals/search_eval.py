@@ -12,9 +12,8 @@ from recall import paths
 from recall.db import store
 from recall.evals import fingerprint, stats
 from recall.evals.cases import Case
-from recall.search.search import Mode, Searcher
+from recall.search.search import MODES, Searcher
 
-MODES: tuple[Mode, ...] = ("keyword", "vector", "fused", "reranked")
 METRICS = ("recall@5", "recall@20", "mrr@10", "ndcg@10")
 Key = tuple[str, str]
 
