@@ -1,0 +1,306 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --ink: #16202b;
+  --muted: #526170;
+  --line: #d3dae1;
+  --accent: #3b4fc4;
+  --on-accent: #ffffff;
+  --strike: #b3261e;
+  --insert: #1b6e46;
+  --caution: #8a5300;
+  --mark: #fdf0c8;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #10161d;
+  --surface: #19212b;
+  --ink: #e6ebf0;
+  --muted: #9ba9b7;
+  --line: #2c3743;
+  --accent: #9daaf5;
+  --on-accent: #10161d;
+  --strike: #f2958d;
+  --insert: #7ccb9f;
+  --caution: #e3b25c;
+  --mark: #4a3c14;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-strike: var(--strike);
+  --color-insert: var(--insert);
+  --color-caution: var(--caution);
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  body {
+    margin: 0;
+  }
+  h1 {
+    font-size: 28px;
+    line-height: 1.25;
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+  h2 {
+    font-size: 21px;
+    line-height: 1.3;
+    font-weight: 600;
+    margin: 40px 0 12px;
+  }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 24px 0 8px;
+  }
+  p {
+    margin: 0 0 12px;
+  }
+  a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  table {
+    border-collapse: collapse;
+  }
+  del {
+    color: var(--strike);
+  }
+  ins {
+    color: var(--insert);
+    text-underline-offset: 3px;
+  }
+  blockquote,
+  figure {
+    margin: 0;
+  }
+  main ul {
+    list-style: disc;
+    padding-left: 20px;
+  }
+  main ol:not([class]) {
+    list-style: decimal;
+    padding-left: 24px;
+  }
+  progress {
+    accent-color: var(--accent);
+    height: 8px;
+  }
+}
+
+@layer components {
+  .muted {
+    color: var(--muted);
+  }
+  .small {
+    font-size: 13px;
+  }
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .button,
+  .field {
+    border: 1px solid var(--muted);
+    border-radius: 4px;
+    background: var(--surface);
+    padding: 6px 14px;
+    min-height: 36px;
+  }
+  .button {
+    cursor: pointer;
+  }
+  .button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+  }
+  .button:disabled {
+    cursor: progress;
+    opacity: 0.6;
+  }
+  .button[aria-pressed="true"] {
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  .panel {
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 16px;
+  }
+
+  /* Wide tables scroll inside themselves, never the page. */
+  .scroll {
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  .table {
+    width: 100%;
+    font-size: 15px;
+  }
+  .table th,
+  .table td {
+    text-align: left;
+    vertical-align: top;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .table thead th {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .table td.num,
+  .table th.num {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .table caption {
+    caption-side: top;
+    text-align: left;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 0 0 8px;
+  }
+
+  /* The evidence margin: answer in a reading column, each quote beside its claim. */
+  .claims {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .claim {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding: 16px;
+    row-gap: 8px;
+  }
+  .reading {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    line-height: 28px;
+    max-width: 68ch;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .claim-rule {
+    display: none;
+  }
+  .evidence {
+    border-left: 0;
+    padding-left: 16px;
+    overflow-wrap: anywhere;
+  }
+  .evidence blockquote {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    line-height: 24px;
+  }
+  .evidence figcaption {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 4px 0 8px;
+  }
+  @media (min-width: 900px) {
+    .claim {
+      grid-template-columns: minmax(0, 1.25fr) 40px minmax(0, 1fr);
+    }
+    .claim-rule {
+      display: block;
+      border-top: 1px solid var(--muted);
+      margin-top: 14px;
+      margin-inline: 6px;
+    }
+    .evidence {
+      padding-left: 0;
+    }
+  }
+
+  .source-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: var(--font-serif);
+    line-height: 26px;
+    max-height: 420px;
+    overflow: auto;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 16px;
+  }
+  .source-text mark {
+    background: var(--mark);
+    color: inherit;
+  }
+  .pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    max-height: 320px;
+    overflow: auto;
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    margin: 4px 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .correction del {
+    text-decoration: none;
+    background: linear-gradient(var(--strike), var(--strike)) no-repeat 0 55% / 0 1px;
+    animation: strike-draw 200ms ease-out forwards;
+  }
+  .correction ins {
+    animation: fade-in 200ms ease-out;
+  }
+  @keyframes strike-draw {
+    to {
+      background-size: 100% 1px;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+}

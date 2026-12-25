@@ -155,6 +155,26 @@ def stale_check(
     typer.echo(check.as_json(tally))
 
 
+@stale_app.command("import")
+def stale_import() -> None:
+    """Load the flagged answers of the measured dev run into the ledger."""
+    from recall.search.embed import FastEmbedder
+    from recall.stale.load import import_items
+
+    typer.echo(f"{import_items(store.connect(), FastEmbedder())} recall items added")
+
+
+@app.command()
+def serve() -> None:
+    """Run the web app on localhost."""
+    import uvicorn
+
+    from recall.api.main import create_app
+
+    port = int(paths.read_config("app.yaml")["api_port"])
+    uvicorn.run(create_app(), host="127.0.0.1", port=port)
+
+
 def main() -> None:
     from recall.evals.cli import cases_app, eval_app
 

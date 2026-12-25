@@ -59,6 +59,11 @@ def attempts_for(run: Data, cases: dict[str, Case], rows: list[Data]) -> tuple[l
                 "repeat": repeat,
                 "seed": repeat,
                 "question": case.question,
+                "expected": {
+                    "status": case.expect_status,
+                    "facts": [f.text for f in case.facts],
+                    "gold": [g.model_dump() for g in case.gold],
+                },
             }
             result = answers.get(key)
             if result is None or "trace" not in result:

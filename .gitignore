@@ -17,3 +17,4 @@ data/
 *.tmp
 test-results/
 playwright-report/
+dist-demo/

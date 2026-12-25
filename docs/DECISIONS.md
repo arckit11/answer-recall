@@ -17,3 +17,7 @@
 | 2026-12-26 | Text before the first heading has the anchor `_intro` | No anchor | Identity is path + anchor + part |
 | 2026-12-26 | A table row is one numbered item | One item per table | Quotes stay short |
 | 2026-12-26 | Files in a headless page bundle are include fragments, not pages | Ingest them as pages | They are not published as pages |
+| 2026-12-26 | The demo build uses hash routes and relative paths | Browser routes with a rewrite rule | A static host cannot rewrite deep links |
+| 2026-12-26 | Recharts draws the family dot plots; the small interval bars inside table rows are plain CSS | Recharts for both | A chart per row is heavy, and the numbers are already in the row |
+| 2026-12-26 | `openapi-typescript` sits in its own package, `web/typegen` | One `package.json` | It needs TypeScript 5 and the app uses 7 |
+| 2026-12-26 | Browser and API tests run against a temporary copy of the data with a scripted model (`tests/app_fixture.py`) | The real reports and cases | A test must never mark a real case reviewed or show scripted numbers as results |
