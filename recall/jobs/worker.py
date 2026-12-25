@@ -20,13 +20,13 @@ from recall.jobs import hosts
 from recall.jobs.work import Context, Data, Handler, Item
 from recall.llm.base import ContextOverflow
 from recall.llm.structured import BadReply
-from recall.search.search import default_searcher
+from recall.search.search import SearchConfig, Searcher, default_searcher
 
 
 def handlers() -> dict[str, Handler]:
-    from recall.evals import draft
+    from recall.evals import draft, runner
 
-    return {**draft.HANDLERS}
+    return {**draft.HANDLERS, **runner.HANDLERS}
 
 
 def read_results(path: Path | None) -> dict[str, dict[str, Data]]:
@@ -48,6 +48,10 @@ class Writer:
         self.path = path
         self.lock = threading.Lock()
         path.parent.mkdir(parents=True, exist_ok=True)
+        # A killed job can leave half a line; the next row must not be glued onto it.
+        if path.exists() and (written := path.read_bytes()) and not written.endswith(b"\n"):
+            with path.open("a") as handle:
+                handle.write("\n")
 
     def add(self, row: Data) -> None:
         with self.lock, self.path.open("a") as handle:
@@ -136,10 +140,19 @@ def run_job(
         started = now()
         with host.serve(stage["role"]) as served:
             stats["model"] = served.info
+            served.workers = int(stage.get("workers", served.workers))
             stats["setup_s"] = round(now() - started, 1)
             run_stage(context, stage, handler, items, served, writer, stats, deadline, now)
         stats["seconds"] = round(now() - started, 1)
     return report
+
+
+def plumbing_searcher() -> Searcher:
+    """No models at all, for running the job script in tests."""
+    from recall.search.embed import HashEmbedder
+    from recall.search.rerank import OverlapReranker
+
+    return Searcher(paths.db_path(), HashEmbedder(), OverlapReranker(), SearchConfig.load())
 
 
 def main() -> None:
@@ -147,12 +160,14 @@ def main() -> None:
     parser.add_argument("job", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--prior", type=Path)
-    parser.add_argument("--host", choices=["kaggle", "local"], default="local")
+    parser.add_argument("--host", choices=["kaggle", "local", "fake"], default="local")
     args = parser.parse_args()
 
     job = json.loads(args.job.read_text())
     models = job.get("models") or paths.read_config("models.yaml")
-    context = Context(default_searcher(), models, job, read_results(args.prior))
+    job["host"] = args.host
+    searcher = plumbing_searcher() if args.host == "fake" else default_searcher()
+    context = Context(searcher, models, job, read_results(args.prior))
     for stage, rows in read_results(args.out).items():
         context.results.setdefault(stage, {}).update(rows)
     host: hosts.Host
@@ -163,6 +178,10 @@ def main() -> None:
         meta["ollama_version"] = subprocess.run(
             ["ollama", "--version"], capture_output=True, text=True
         ).stdout.strip()
+    elif args.host == "fake":
+        from recall.llm.scripted import ScriptedAgent
+
+        host = hosts.FakeHost(ScriptedAgent(), models)
     else:
         host = hosts.LocalHost(models)
     try:

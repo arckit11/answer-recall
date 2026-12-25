@@ -54,9 +54,12 @@ def projected_hours(job: Data, done: dict[str, int]) -> float:
     speed = paths.read_config("speed.yaml")["seconds_per_call"]
     serving = paths.read_config("models.yaml")["serving"]
     total = 0.0
-    count = 0.0
+    count: float = 0.0
     for stage in job["stages"]:
-        count = len(stage["items"]) if "items" in stage else count * SURVIVING
+        if "items" in stage:
+            count = len(stage["items"])
+        else:
+            count = stage.get("expected_items", count * SURVIVING)
         left = max(count - done.get(stage["name"], 0), 0)
         servers = 2 if serving[stage["role"]]["gpus"] == 1 else 1
         calls = stage.get("calls_per_item", CALLS.get(stage["name"], 1.0))
