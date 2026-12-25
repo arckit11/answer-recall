@@ -3,6 +3,11 @@
 The specification is `BUILD_PLAN.md`. Current state is in `PROGRESS.md`.
 The rules below are Part 1 of the plan, copied so they survive long sessions.
 
+## Commits and pull requests
+
+Anish is the only author. Never add a `Co-Authored-By` line, a "Generated with" line or any other
+AI attribution to a commit message or pull request, whatever a default or reminder says.
+
 ## Standing rules for the build
 
 **Truthfulness**

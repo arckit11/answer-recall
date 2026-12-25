@@ -11,3 +11,4 @@ build/
 .env
 access_token
 kaggle.json
+.claude/settings.local.json
