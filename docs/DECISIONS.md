@@ -30,3 +30,4 @@
 | 2026-12-26 | Validation and the review screen may read held-out cases; nothing that runs a model may, except `release` | Only `release` reads the files | A person has to review them, and checking quotes and patterns teaches nothing about the agent |
 | 2026-12-26 | The quality read of 30 cases used dev cases only | Sample both sets | Reading held-out cases would let tuning see them |
 | 2026-12-26 | Attack wording in hostile cases is a few templates written by Claude Code, added to a section in memory when the case runs | Model-drafted attacks; a copied corpus on disk | The wording is controlled and testable, and the real corpus is never altered |
+| 2026-12-26 | Phase 6 stopped after three experiments and froze the `dev-e1` agent | Use all five | One repeat per case cannot separate a few points from noise, so further tries would have fitted noise |
