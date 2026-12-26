@@ -199,6 +199,7 @@ def test_a_report_is_rebuilt_with_the_search_the_job_ran(
 ) -> None:
     # Rebuilding with a stand-in embedder once dropped judged pairs from the dev figures.
     from recall.evals import experiments, reports_cli
+    from recall.stale import evaluate
 
     spec = tmp_path / "job.spec.json"
     spec.write_text(json.dumps({"stages": [{"handler": "stale_judge", "pairs": []}]}))
@@ -208,9 +209,7 @@ def test_a_report_is_rebuilt_with_the_search_the_job_ran(
     monkeypatch.setattr(experiments, "job_records", lambda name: [])
     monkeypatch.setattr(reports_cli, "read_results", lambda path: {})
     monkeypatch.setattr(reports_cli, "default_searcher", lambda: real)
-    monkeypatch.setattr(
-        reports_cli.evaluate, "report", lambda context, *a: used.append(context.searcher)
-    )
+    monkeypatch.setattr(evaluate, "report", lambda context, *a: used.append(context.searcher))
 
     reports_cli.stale_report("job", "dev", "job")
 
