@@ -20,10 +20,8 @@ export function Results() {
         {(data) => (
           <>
             <Harness data={data.harness} />
-            <div className="grid gap-x-8 min-[900px]:grid-cols-2">
-              <Heldout data={data.heldout} />
-              <Stale data={data.stale} />
-            </div>
+            <Heldout data={data.heldout} />
+            <Stale data={data.stale} />
             <Search data={data.search} />
             <Method data={data.method} />
           </>

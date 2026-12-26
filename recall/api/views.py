@@ -436,12 +436,21 @@ FROM recall_item r JOIN ledger_answer a ON a.id = r.answer_id
 """
 
 
+def _page_title(db: sqlite3.Connection, snapshot: str, path: str) -> str:
+    """The page's own title. A file name can be as vague as `intro.md`."""
+    found = db.execute(
+        "SELECT heading_trail FROM section WHERE snapshot_id = ? AND path = ? LIMIT 1",
+        (snapshot, path),
+    ).fetchone()
+    return str(json.loads(found[0])[0]) if found else page_name(path)
+
+
 def _row(db: sqlite3.Connection, item: sqlite3.Row) -> S.RecallRow:
     return S.RecallRow(
         id=item["id"],
         question=item["question"],
         verdict=item["verdict"],
-        page=page_name(item["path"] or ""),
+        page=_page_title(db, item["from_snapshot"], item["path"] or ""),
         triggers=item["trigger"].split(",") if item["trigger"] else [],
         decision=item["decision"],
         from_as_of=store.snapshot_as_of(db, item["from_snapshot"]),
