@@ -149,6 +149,27 @@ def search_quality(
     search_eval.write(default_searcher(), load_cases("dev"), "dev", typer.echo)
 
 
+@eval_app.command("stale")
+def stale_pairs(run_id: str = "stale-dev") -> None:
+    """Run outdated-answer detection and its baselines on the dev pairs, on Kaggle."""
+    from recall.evals import fingerprint
+    from recall.evals.cases import load_pairs
+    from recall.jobs import manage, pack
+    from recall.stale import evaluate
+
+    if not run_id.startswith("stale"):
+        raise typer.BadParameter("the run id must start with 'stale'")
+    pack.require_clean()
+    job = evaluate.build_job(run_id, load_pairs("dev"))
+    job["evidence_hash"] = fingerprint.evidence_hash()
+    experiments.spec_path(run_id).parent.mkdir(parents=True, exist_ok=True)
+    experiments.spec_path(run_id).write_text(json.dumps(job))
+    record = manage.submit(run_id, job)
+    record["evidence_hash"] = job["evidence_hash"]
+    manage.save_record(record)
+    typer.echo(f"submitted {record['id']}; then: recall job wait {record['id']}")
+
+
 @eval_app.command("release")
 def release(reason: str) -> None:
     """The one held-out run. Needs a clean tree and is logged."""
