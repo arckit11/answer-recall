@@ -10,8 +10,8 @@
 | 5. Harness | DONE (2026-12-26) |
 | 6. Tune, then test the harness | DONE (2026-12-27), with a bad result |
 | 7. Outdated answers | DONE (2026-12-26) |
-| 8. UI | TODO |
-| 9. CI and demo | TODO |
+| 8. UI | DONE (2026-12-27) |
+| 9. CI and demo | DONE (2026-12-27) |
 | 10. Final measurement and write-up | TODO |
 
 ## Phase 0
@@ -102,3 +102,19 @@
   unchanged agent against itself in 1000 of 1000 comparisons. The unchanged agent already fails
   four cases of the rule that allows no safety failure. The gate was not changed.
   `docs/LIMITATIONS.md` puts this first.
+
+## Phase 8
+
+- Playwright (24 tests) covers ask, compare, open a failure, approve a recall, review a case, both
+  themes, three widths and axe. No serious violations, also on the real saved runs.
+- Screens were looked at with real data. Fixed: a table cut off at 1280 px, a recall page named
+  after its file, run pickers that pushed a phone screen sideways, a tick reading
+  10.000000000000004, and catches shown in green although the gate blocks everything.
+
+## Phase 9
+
+- `make demo` in a fresh clone served the demo with no backend. The data had been hidden by an
+  ignore rule for `data/`; that is fixed.
+- CI passes on `main`.
+- On a throwaway local branch, since deleted: a changed prompt failed the evidence check (no run
+  for 45 of 45 gate cases) and a broken citation check failed the scripted gate (3 of 24 passed).
