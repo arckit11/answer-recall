@@ -95,6 +95,22 @@
       "reserved_hours": 3.07,
       "ended_at": "2026-12-26T19:23:15.322391+00:00",
       "gpu_hours": 0.0
+    },
+    {
+      "id": "dev-a1-1226-192507",
+      "purpose": "dev run dev-a1",
+      "started_at": "2026-12-26T19:25:07.638370+00:00",
+      "reserved_hours": 0.85,
+      "ended_at": null,
+      "gpu_hours": null
+    },
+    {
+      "id": "harness-base-a0f897-1226-192531",
+      "purpose": "harness self-test (harness-base)",
+      "started_at": "2026-12-26T19:25:31.739517+00:00",
+      "reserved_hours": 0.96,
+      "ended_at": null,
+      "gpu_hours": null
     }
   ]
 }

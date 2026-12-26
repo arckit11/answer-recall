@@ -1167,6 +1167,16 @@
             "type": "array",
             "title": "Baseline Safety Failures",
             "default": []
+          },
+          "first": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Harness"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",

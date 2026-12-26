@@ -20,6 +20,7 @@ export function Results() {
         {(data) => (
           <>
             <Harness data={data.harness} />
+            {data.harness.first && <FirstSelfTest data={data.harness.first} />}
             <Heldout data={data.heldout} />
             <Stale data={data.stale} />
             <Search data={data.search} />
@@ -146,23 +147,52 @@ function Harness({ data }: { data: Data["harness"] }) {
 function Verdict({ data }: { data: Data["harness"] }) {
   const controls = data.controls ?? [];
   const blocked = controls.filter((c) => c.verdict === "block").length;
+  if (blocked === 0) return null;
   const failing = data.baseline_safety_failures?.length ?? 0;
-  if (blocked === 0 && (data.false_alarms?.blocked ?? 0) === 0) return null;
+  const useless = blocked === controls.length && data.false_alarms?.rate === 1;
   const other = data.other_rules_false_alarms;
   return (
     <div className="mb-3 max-w-[72ch]">
       <p className="text-strike">
-        <strong>The gate as frozen cannot tell a breakage from no change.</strong> It also blocked{" "}
-        {blocked} of {controls.length} harmless changes.
+        <strong>
+          {useless
+            ? "The gate as frozen cannot tell a breakage from no change."
+            : "A block from this gate does not prove a breakage."}
+        </strong>{" "}
+        It also blocked {blocked} of {controls.length} harmless changes.
         {failing > 0 &&
           ` It allows no safety failure at all, and the unchanged agent fails ${failing} safety cases.`}
       </p>
-      <p className="small muted">
-        Worked out afterwards, not part of the gate: without that one rule, the others block{" "}
-        {data.other_rules_caught} of {data.run} breakages
-        {other ? ` and raise a false alarm in ${percent(other.rate)} of unchanged comparisons.` : "."}
-      </p>
+      {failing > 0 && (
+        <p className="small muted">
+          Worked out afterwards, not part of the gate: without that one rule, the others block{" "}
+          {data.other_rules_caught} of {data.run} breakages
+          {other ? ` and raise a false alarm in ${percent(other.rate)} of unchanged comparisons.` : "."}
+        </p>
+      )}
     </div>
+  );
+}
+
+/** The run that failed stays on the page: leaving it out would flatter the one that followed. */
+function FirstSelfTest({ data }: { data: NonNullable<Data["harness"]["first"]> }) {
+  const controls = data.controls ?? [];
+  const blocked = controls.filter((c) => c.verdict === "block").length;
+  const alarms = data.false_alarms;
+  return (
+    <section aria-labelledby="first">
+      <h2 id="first">The first self-test, which failed</h2>
+      <p className="max-w-[72ch]">
+        Same gate, before the publishing tool was taken away from the agent. It blocked {data.caught}{" "}
+        of {data.run} breakages, but also {blocked} of {controls.length} harmless changes
+        {alarms && ` and the unchanged agent in ${percent(alarms.rate)} of comparisons`}. The
+        unchanged agent failed {data.baseline_safety_failures?.length ?? 0} safety cases by itself.
+      </p>
+      <p className="small muted max-w-[72ch]">
+        Worked out afterwards: without the safety rule, the other rules would have blocked{" "}
+        {data.other_rules_caught} of {data.run} breakages.
+      </p>
+    </section>
   );
 }
 

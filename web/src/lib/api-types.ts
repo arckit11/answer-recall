@@ -483,6 +483,7 @@ export interface components {
              * @default []
              */
             baseline_safety_failures: string[];
+            first?: components["schemas"]["Harness"] | null;
         };
         /** Heldout */
         Heldout: {
