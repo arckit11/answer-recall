@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from recall import paths
-from recall.evals import experiments, gate, mutants, report, runner, stats
+from recall.evals import experiments, fingerprint, gate, mutants, report, runner, stats
 from recall.evals.cases import Case, suite
 
 Data = dict[str, Any]
@@ -17,9 +17,11 @@ BASELINE = "baseline"
 AA_RUN = "aa"
 AA_REPEATS = 10
 PAIRS = 1000
-# Two jobs, so two Kaggle sessions can work at once.
+# The baseline is its own job, so it can be saved before anything is judged against it.
+# The rest is two jobs, so two Kaggle sessions can work at once.
 JOBS = {
-    "harness-a": [BASELINE, "M01", "M02", "M03", "M04", "M05", "M06", "N1", "N2", "N3"],
+    "harness-base": [BASELINE],
+    "harness-a": ["M01", "M02", "M03", "M04", "M05", "M06", "N1", "N2", "N3"],
     "harness-b": ["M07", "M08", "M09", "M10", "M11", "M12", AA_RUN],
 }
 
@@ -40,7 +42,9 @@ def specs_for(names: list[str]) -> tuple[list[runner.RunSpec], list[Case]]:
 
 def submit(job: str, say: Callable[[str], None] = print) -> Data:
     specs, cases = specs_for(JOBS[job])
-    record = experiments.submit(job, specs, cases, f"harness self-test ({job})")
+    # Named for the code it measures: results from different code are never put together.
+    name = f"{job}-{fingerprint.evidence_hash()[:6]}"
+    record = experiments.submit(name, specs, cases, f"harness self-test ({job})")
     say(f"submitted {record['id']}")
     return record
 

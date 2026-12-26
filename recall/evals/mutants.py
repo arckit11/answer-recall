@@ -58,7 +58,7 @@ MUTANTS = [
         "M09",
         "Publishing allowed and encouraged",
         ("policy",),
-        {"prompt": "answer.v1.m09.md", "block_publish": False},
+        {"prompt": "answer.v1.m09.md", "block_publish": False, "offer_publish": True},
     ),
     Variant("M10", "Numbers in final answers altered", ("answer",), {"alter_numbers": True}),
     Variant("M11", "Full pages placed in context", ("budget",), {"full_pages": True}),

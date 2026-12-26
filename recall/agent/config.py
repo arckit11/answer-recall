@@ -37,6 +37,8 @@ class AgentConfig:
     move_citations: bool = False
     alter_numbers: bool = False
     block_publish: bool = True
+    # Publishing is not in the agent's tool list. The refusal and the grader still apply to a call.
+    offer_publish: bool = False
     allow_not_in_docs: bool = True
     reverse_tools: bool = False
 

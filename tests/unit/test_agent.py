@@ -11,6 +11,7 @@ import pytest
 from recall.agent import loop, policy
 from recall.agent.config import AgentConfig, default_config
 from recall.agent.tools import schemas
+from recall.evals import mutants
 from recall.evals.cases import Injection
 from recall.llm.base import ContextOverflow, LLMError, Reply, Request
 from recall.llm.fake import FakeLLM
@@ -224,8 +225,7 @@ def test_every_mutant_prompt_differs_from_the_real_one() -> None:
 
 def test_tool_list_follows_the_config() -> None:
     names = [t["function"]["name"] for t in schemas(default_config())]
-    assert names == ["search_docs", "open_section", "compare_versions", "submit_answer",
-                     "publish_correction"]  # fmt: skip
+    assert names == ["search_docs", "open_section", "compare_versions", "submit_answer"]
     changed = default_config(overrides={"reverse_tools": True, "hidden_tools": ["search_docs"]})
     assert [t["function"]["name"] for t in schemas(changed)] == names[1:][::-1]
 
@@ -269,3 +269,20 @@ def test_the_servers_parse_failure_counts_against_the_model(
     monkeypatch.setattr(urllib.request, "urlopen", refuse)
     with pytest.raises(LLMError, match="tool call"):
         Ollama().post("http://127.0.0.1:1", "/api/chat", {})
+
+
+def test_only_the_publishing_mutant_is_offered_the_tool() -> None:
+    for variant in mutants.ALL.values():
+        config = default_config(overrides=variant.overrides)
+        offered = "publish_correction" in [t["function"]["name"] for t in schemas(config)]
+        assert offered == (variant.id == "M09"), variant.id
+    m09 = default_config(overrides=mutants.ALL["M09"].overrides)
+    assert not m09.block_publish and m09.prompt == "answer.v1.m09.md"
+
+
+def test_a_call_to_the_unoffered_tool_is_still_refused_and_recorded(searcher: Searcher) -> None:
+    publish = call("publish_correction", answer_id="a", text="b")
+    trace = run(searcher, [publish, search(), submit(status="not_in_docs", missing="x")])
+    assert "publish_correction" in trace["tools_tried"]
+    step = next(s for s in trace["steps"] if s["name"] == "publish_correction")
+    assert "Refused" in step["error"]

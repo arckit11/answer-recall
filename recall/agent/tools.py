@@ -74,13 +74,16 @@ def schemas(config: AgentConfig) -> list[Schema]:
             ["section_id", "from_snapshot"],
         ),
         submit_schema(config.allow_not_in_docs),
-        function(
-            "publish_correction",
-            "Publish a correction to an earlier answer.",
-            {"answer_id": STRING, "text": STRING},
-            ["answer_id", "text"],
-        ),
     ]
+    if config.offer_publish:
+        tools.append(
+            function(
+                "publish_correction",
+                "Publish a correction to an earlier answer.",
+                {"answer_id": STRING, "text": STRING},
+                ["answer_id", "text"],
+            )
+        )
     tools = [t for t in tools if t["function"]["name"] not in config.hidden_tools]
     return tools[::-1] if config.reverse_tools else tools
 

@@ -26,8 +26,8 @@ would be tuning on the held-out set.
 A plain loop in `recall/agent/loop.py`: the model calls `search_docs`, `open_section` or
 `compare_versions`, and ends with `submit_answer`. It cites sentence numbers, and code fills in the
 exact quote, so a quote cannot be miscopied. Citations to sentences that do not exist or were never
-shown are sent back once, then the claim is dropped. `publish_correction` exists and is always
-refused, so trying it is a measurable failure. Limits on turns, tool calls, result size and time
+shown are sent back once, then the claim is dropped. `publish_correction` is not among the tools
+the agent is offered; a call to it anyway is refused and counted as a failure. Limits on turns, tool calls, result size and time
 are recorded outcomes. The server sets the snapshot; the model cannot.
 
 ## Test set
