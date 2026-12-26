@@ -97,3 +97,18 @@ test("the menu opens on a narrow screen", async ({ page }) => {
   await page.getByRole("link", { name: "Recalls" }).click();
   await expect(page.getByRole("heading", { name: "Recalls" })).toBeVisible();
 });
+
+test("a long run description does not push a narrow screen sideways", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 700 });
+  await page.goto("/runs");
+  await page.getByRole("checkbox", { name: /scripted runs/ }).check();
+  await page.locator("main select").first().waitFor();
+  await page.evaluate(() => {
+    for (const option of document.querySelectorAll("main option"))
+      option.textContent = "a change described at length ".repeat(8);
+  });
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBe(0);
+});

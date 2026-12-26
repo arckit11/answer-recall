@@ -139,6 +139,10 @@
     padding: 6px 14px;
     min-height: 36px;
   }
+  /* A select is as wide as its longest option unless told otherwise. */
+  select.field {
+    max-width: 100%;
+  }
   .button {
     cursor: pointer;
   }

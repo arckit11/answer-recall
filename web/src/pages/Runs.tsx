@@ -52,7 +52,7 @@ function CompareForm({ data }: { data: Data }) {
   // The demo only holds comparisons against the baseline.
   if (data.runs.length < 2 || (DEMO && !data.baseline)) return null;
   const select = (label: string, value: string, set: (v: string) => void, locked = false) => (
-    <label className="flex flex-col">
+    <label className="flex min-w-0 max-w-full flex-col">
       {label}
       <select className="field" value={value} disabled={locked} onChange={(e) => set(e.target.value)}>
         {data.runs.map((r) => (
