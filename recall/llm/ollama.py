@@ -80,6 +80,10 @@ class Ollama:
             detail = error.read().decode(errors="replace")[:500]
             if "context" in detail.lower() and "exceed" in detail.lower():
                 raise ContextOverflow(detail) from error
+            # The server's own parser failing on what the model wrote is the model's error,
+            # and its message does not say "tool call" as the agent loop expects.
+            if "XML syntax error" in detail:
+                raise LLMError(f"tool call could not be parsed: {detail}") from error
             raise LLMError(f"{path} returned {error.code}: {detail}") from error
         except (OSError, ValueError) as error:
             raise LLMError(f"{path} failed: {error}") from error

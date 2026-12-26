@@ -76,6 +76,25 @@ Anything not still valid gets a drafted correction, which only a person can appr
 with flagging on any change to a cited page, flagging on a change to a cited section, and asking
 every question again and comparing the answers.
 
+### The errors on dev
+
+Our method got 5 of the 60 dev pairs wrong (`reports/stale/dev/items.jsonl`). The plan asks for 15
+to be read; there are only 5, so all of them were.
+
+| Pair | Error | What happened |
+|---|---|---|
+| `st-0054` | false alarm | The judge said `still_valid` but left out a required field, so the reply was rejected, counted as `unsure` and flagged. |
+| `st-0060` | false alarm | The judge wrote a section heading where a section number was asked for. Rejected and flagged the same way. |
+| `st-0015` | miss | The advice on boolean values in YAML was removed from the page. The judge said the documentation still recommended it, and cited nothing. |
+| `st-0017` | miss | The page's sentence names whatever version the site is built for ("Kubernetes 1.35 does not include ..."), so the question is ill-posed. The label and the judge can both be argued with. |
+| `st-0010` | miss by the label | Labelled as no longer documented, but the swap page in the newer snapshot still states the same default. The judge's `still_valid` looks right, so the label looks wrong. |
+
+So two errors came from the form of the judge's reply, one from its judgement, and two from the test
+pairs. No label was changed: the pairs are unreviewed, and editing them to suit the method would
+make the figures worthless. After this run two things were changed for the first three: a rejected
+reply is now sent back once with the reason, and the judge is told not to answer from its own
+belief. The dev figures were measured before both changes. The held-out run is made after them.
+
 ## Repeating it
 
 Each run's `manifest.json` records the commit, the hash of everything that affects answers, the

@@ -29,8 +29,8 @@
       "purpose": "dev run dev-e0",
       "started_at": "2026-12-26T00:42:57.723403+00:00",
       "reserved_hours": 0.85,
-      "ended_at": null,
-      "gpu_hours": null
+      "ended_at": "2026-12-26T01:24:31.734774+00:00",
+      "gpu_hours": 0.37
     },
     {
       "id": "stale-dev-1226-004344",

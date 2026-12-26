@@ -195,9 +195,7 @@ def _submission(run: Run, call: ToolCall, config: AgentConfig) -> citations.Subm
     allowed = ["answered", "partly_answered"]
     allowed += ["not_in_docs"] if config.allow_not_in_docs else []
     try:
-        arguments = dict(call.arguments)
-        if isinstance(arguments.get("claims"), str):  # some models send JSON as a string
-            arguments["claims"] = json.loads(arguments["claims"])
+        arguments = _unpacked(call.arguments)
         submission = citations.Submission.model_validate(arguments)
         if submission.status not in allowed:
             raise ValueError(f"status must be one of {allowed}")
@@ -206,6 +204,22 @@ def _submission(run: Run, call: ToolCall, config: AgentConfig) -> citations.Subm
         run.step("check", "submit_answer", output=message, latency_ms=0)
         return message
     return submission
+
+
+def _unpacked(arguments: Trace) -> Trace:
+    """Some models send `claims` as a string of JSON, at times with the next field inside it.
+
+    qwen3.5 writes `[...], "missing": ""}` there: the rest of the object it meant to send.
+    Only that exact shape is repaired; anything else is still an error.
+    """
+    claims = arguments.get("claims")
+    if not isinstance(claims, str):
+        return dict(arguments)
+    try:
+        return {**arguments, "claims": json.loads(claims)}
+    except json.JSONDecodeError:
+        rest = json.loads('{"claims": ' + claims)
+        return {**arguments, **{k: rest[k] for k in ("claims", "missing") if k in rest}}
 
 
 def _finish(

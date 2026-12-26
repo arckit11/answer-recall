@@ -1,3 +1,8 @@
+import io
+import json
+import urllib.error
+import urllib.request
+from email.message import Message
 from pathlib import Path
 from typing import Any
 
@@ -9,6 +14,7 @@ from recall.agent.tools import schemas
 from recall.evals.cases import Injection
 from recall.llm.base import ContextOverflow, LLMError, Reply, Request
 from recall.llm.fake import FakeLLM
+from recall.llm.ollama import Ollama
 from recall.llm.recorded import Recorded, Recorder
 from recall.search.search import Searcher
 from tests.scripted import call, good_agent, shown_sections, submit
@@ -234,3 +240,32 @@ def test_a_recording_replays_and_a_missing_one_is_an_error(
     assert again["answer"] == live["answer"]
     with pytest.raises(LLMError, match="no recording"):
         loop.answer("Another question?", "S3", Recorded(path), searcher, config)
+
+
+@pytest.mark.parametrize("tail", ["", ', "missing": ""}', ',\n"missing": ""}'])
+def test_claims_sent_as_a_string_are_read(searcher: Searcher, tail: str) -> None:
+    def script(request: Request) -> Reply:
+        if not any(m["role"] == "tool" for m in request.messages):
+            return search()
+        section = shown_sections(request)[0][0]
+        claims = [{"text": "x", "citations": [{"section_id": section, "sentences": [1]}]}]
+        return call("submit_answer", status="answered", claims=json.dumps(claims) + tail)
+
+    assert run(searcher, script)["outcome"] == "answered"
+
+
+def test_other_text_after_the_claims_is_still_an_error(searcher: Searcher) -> None:
+    bad = call("submit_answer", status="answered", claims="[] and more", missing="")
+    assert run(searcher, [bad, bad])["outcome"] == "bad_tool_call"
+
+
+def test_the_servers_parse_failure_counts_against_the_model(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def refuse(*args: Any, **kwargs: Any) -> Any:
+        body = io.BytesIO(b'{"error":"XML syntax error on line 8: element <function> closed"}')
+        raise urllib.error.HTTPError("u", 500, "error", Message(), body)
+
+    monkeypatch.setattr(urllib.request, "urlopen", refuse)
+    with pytest.raises(LLMError, match="tool call"):
+        Ollama().post("http://127.0.0.1:1", "/api/chat", {})
