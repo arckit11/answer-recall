@@ -1,0 +1,90 @@
+{
+  "id": "stale-dev-e1-1226-012751",
+  "name": "stale-dev-e1",
+  "purpose": "outdated-answer pairs (stale-dev-e1)",
+  "ref": "arkt03/answer-recall-stale-dev-e1-1226-012751",
+  "dataset": "arkt03/answer-recall-d-stale-dev-e1-1226-012751",
+  "git_sha": "7441afa19663847fb6787f9f001bf5526fadf4fc",
+  "max_hours": 1.24,
+  "submitted_at": "2026-12-26T01:27:51.844311+00:00",
+  "projected_hours": 0.66,
+  "status": "complete",
+  "evidence_hash": "903d77057c777af6",
+  "gpu_hours": 0.283,
+  "new_results": 203,
+  "infrastructure_errors": 0,
+  "stages": {
+    "stale_answer": {
+      "planned": 60,
+      "done": 60,
+      "errors": 0,
+      "skipped": 0,
+      "model": {
+        "model": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "size_bytes": 7816536390,
+        "size_vram_bytes": 7816536390,
+        "servers": 2,
+        "parallel": 4,
+        "gpus": [
+          {
+            "name": "Tesla T4",
+            "total_mib": 15360,
+            "used_mib": 8465
+          },
+          {
+            "name": "Tesla T4",
+            "total_mib": 15360,
+            "used_mib": 8465
+          }
+        ]
+      },
+      "setup_s": 161.5,
+      "seconds": 496.0
+    },
+    "stale_judge": {
+      "planned": 143,
+      "done": 143,
+      "errors": 0,
+      "skipped": 0,
+      "model": {
+        "model": "gpt-oss:20b",
+        "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+        "size_bytes": 12756786871,
+        "size_vram_bytes": 12756786871,
+        "servers": 2,
+        "parallel": 2,
+        "gpus": [
+          {
+            "name": "Tesla T4",
+            "total_mib": 15360,
+            "used_mib": 12673
+          },
+          {
+            "name": "Tesla T4",
+            "total_mib": 15360,
+            "used_mib": 12673
+          }
+        ]
+      },
+      "setup_s": 206.2,
+      "seconds": 513.5
+    }
+  },
+  "gpus": [
+    {
+      "name": "Tesla T4",
+      "total_mib": 15360,
+      "used_mib": 0
+    },
+    {
+      "name": "Tesla T4",
+      "total_mib": 15360,
+      "used_mib": 0
+    }
+  ],
+  "ollama_version": "0.40.26",
+  "error": null,
+  "started_at": "2026-12-26T01:45:15.530299+00:00",
+  "finished_at": "2026-12-26T02:02:12.932017+00:00"
+}

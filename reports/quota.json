@@ -39,6 +39,22 @@
       "reserved_hours": 0.66,
       "ended_at": "2026-12-26T01:15:12.946448+00:00",
       "gpu_hours": 0.2997
+    },
+    {
+      "id": "dev-e1-1226-012727",
+      "purpose": "dev run dev-e1",
+      "started_at": "2026-12-26T01:27:27.867103+00:00",
+      "reserved_hours": 0.85,
+      "ended_at": "2026-12-26T02:09:28.894802+00:00",
+      "gpu_hours": 0.3771
+    },
+    {
+      "id": "stale-dev-e1-1226-012751",
+      "purpose": "outdated-answer pairs (stale-dev-e1)",
+      "started_at": "2026-12-26T01:27:51.844311+00:00",
+      "reserved_hours": 0.66,
+      "ended_at": "2026-12-26T02:09:35.603910+00:00",
+      "gpu_hours": 0.2826
     }
   ]
 }
