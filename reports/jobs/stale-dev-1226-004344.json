@@ -1,0 +1,13 @@
+{
+  "id": "stale-dev-1226-004344",
+  "name": "stale-dev",
+  "purpose": "outdated-answer pairs (stale-dev)",
+  "ref": "arkt03/answer-recall-stale-dev-1226-004344",
+  "dataset": "arkt03/answer-recall-d-stale-dev-1226-004344",
+  "git_sha": "21bbc23e13ae0bf1f59fa352bd33e9756915e0b4",
+  "max_hours": 1.24,
+  "submitted_at": "2026-12-26T00:43:44.263808+00:00",
+  "projected_hours": 0.66,
+  "status": "submitted",
+  "evidence_hash": "e6d82abea9fb0feb"
+}

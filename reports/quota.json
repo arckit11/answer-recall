@@ -31,6 +31,14 @@
       "reserved_hours": 0.85,
       "ended_at": null,
       "gpu_hours": null
+    },
+    {
+      "id": "stale-dev-1226-004344",
+      "purpose": "outdated-answer pairs (stale-dev)",
+      "started_at": "2026-12-26T00:43:44.263808+00:00",
+      "reserved_hours": 0.66,
+      "ended_at": null,
+      "gpu_hours": null
     }
   ]
 }

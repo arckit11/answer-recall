@@ -11,6 +11,7 @@ from recall.agent.config import default_config
 from recall.api import schemas as S
 from recall.api import views
 from recall.db import store
+from recall.ledger import otel
 from recall.ledger.store import save_answer
 from recall.llm.base import LLM
 from recall.search.search import Searcher
@@ -52,6 +53,7 @@ def stream(
 
             trace = loop.answer(question, snapshot, llm, searcher, config, on_step=step)
             save_answer(searcher.db, trace, searcher.embedder)
+            otel.export(trace, config.settings.model)
             submission = trace["submission"] or {}
             answer = S.SavedAnswer(
                 id="live",

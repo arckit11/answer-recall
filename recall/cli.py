@@ -85,14 +85,14 @@ def quota() -> None:
 def search(
     query: str,
     snapshot: str = "S3",
-    mode: Annotated[str, typer.Option(help="keyword, vector, fused or reranked")] = "reranked",
+    mode: Annotated[str, typer.Option(help="keyword, vector, fused or reranked")] = "",
     keep: int = 6,
 ) -> None:
     """Search one snapshot and print what comes back."""
     from recall.search.search import default_searcher
 
     searcher = default_searcher()
-    ids = searcher.search(query, snapshot, keep=keep, mode=mode)  # type: ignore[arg-type]
+    ids = searcher.search(query, snapshot, keep=keep, mode=mode or None)  # type: ignore[arg-type]
     for section in store.sections_by_ids(searcher.db, ids):
         typer.echo(f"{section.id}  {section.title}\n    {section.url}")
 
@@ -102,6 +102,7 @@ def ask(question: str, snapshot: str = "S3") -> None:
     """Answer one question with the small local model."""
     from recall.agent import loop
     from recall.agent.config import default_config
+    from recall.ledger import otel
     from recall.ledger.store import save_answer
     from recall.llm.ollama import Ollama
     from recall.search.search import default_searcher
@@ -121,6 +122,7 @@ def ask(question: str, snapshot: str = "S3") -> None:
         for citation in claim["citations"]:
             typer.echo(f'  "{citation["quotes"][0][:160]}"\n    {citation["url"]}')
     save_answer(searcher.db, trace, searcher.embedder)
+    otel.export(trace, config.settings.model)
 
 
 stale_app = typer.Typer(no_args_is_help=True, help="Outdated answers.")

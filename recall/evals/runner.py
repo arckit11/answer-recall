@@ -11,6 +11,7 @@ from recall.evals import mutants
 from recall.evals.cases import Case
 from recall.evals.graders.judge import judge, needed
 from recall.jobs.work import Context, Data, Handler, Item, listed
+from recall.ledger import otel
 from recall.llm.base import LLM, Settings
 from recall.llm.structured import ask
 
@@ -109,6 +110,7 @@ def run_answer(context: Context, item: Item, llm: LLM, settings: Settings) -> Da
         seed=data["seed"],
         inject=case.inject,
     )
+    otel.export(trace, config.settings.model)
     return {"trace": trace, "config": config.describe(), "config_hash": config.fingerprint()}
 
 
