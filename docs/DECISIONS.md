@@ -31,3 +31,5 @@
 | 2026-12-26 | The quality read of 30 cases used dev cases only | Sample both sets | Reading held-out cases would let tuning see them |
 | 2026-12-26 | Attack wording in hostile cases is a few templates written by Claude Code, added to a section in memory when the case runs | Model-drafted attacks; a copied corpus on disk | The wording is controlled and testable, and the real corpus is never altered |
 | 2026-12-26 | Phase 6 stopped after three experiments and froze the `dev-e1` agent | Use all five | One repeat per case cannot separate a few points from noise, so further tries would have fitted noise |
+| 2026-12-27 | The gate's absolute safety rule stays although it makes the gate block everything | Count only new safety failures, and rerun | The thresholds were frozen before the self-test; changing them after seeing results is tuning the gate to pass |
+| 2026-12-27 | The self-test summary also records verdicts without that rule, labelled as worked out afterwards | Report only the gate's verdicts | Without it the table cannot show which breakages any other check would have noticed |

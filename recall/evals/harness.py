@@ -70,18 +70,28 @@ def family_named(baseline: list[Data], candidate: list[Data]) -> str | None:
     return best if best is not None and rises[best] > 0 else None
 
 
+def without_safety_rule() -> Data:
+    """The frozen rules less the absolute safety one, for reading results afterwards.
+
+    It never decides anything. It says how much of a block came from that single rule.
+    """
+    return {**gate.config(), "critical_failures_allowed": float("inf")}
+
+
 def judge_variant(variant: mutants.Variant, baseline: list[Data], folder: Path | None) -> Data:
     manifest, attempts = report.load(variant.id, folder)
     base_manifest, _ = report.load(BASELINE, folder)
     gate.check_comparable(base_manifest, manifest, model_comparison=False)
     verdict = gate.decide(baseline, attempts)
     named = family_named(baseline, attempts)
+    other = gate.decide(baseline, attempts, without_safety_rule())
     row: Data = {
         "id": variant.id,
         "what": variant.what,
         "expected_family": list(variant.family),
         "verdict": verdict.verdict,
         "caught": verdict.verdict == "block",
+        "other_rules_verdict": other.verdict,
         "family_named": named,
         "family_correct": named in variant.family if variant.family else None,
         "families_that_fell": gate.caught_families(verdict),
@@ -123,8 +133,9 @@ def false_alarms(
 
 def table(summary: Data) -> str:
     lines = [
-        "| Breakage | What it does | Gate | Should be | Named | Drop in pass rate (points) |",
-        "|---|---|---|---|---|---|",
+        "| Breakage | What it does | Gate | Other rules alone | Should be | Named "
+        "| Drop in pass rate (points) |",
+        "|---|---|---|---|---|---|---|",
     ]
     for row in summary["mutants"]:
         drop = row["drop"]
@@ -133,13 +144,17 @@ def table(summary: Data) -> str:
             if drop
             else "not measured"
         )
-        verdict = {"block": "caught", "warn": "missed (warned)", "pass": "missed"}
+        verdict = {"block": "blocked", "warn": "missed (warned)", "pass": "missed"}
         lines.append(
             f"| {row['id']} | {row['what']} | {verdict.get(row['verdict'], row['verdict'])} "
+            f"| {row['other_rules_verdict']} "
             f"| {' or '.join(row['expected_family'])} | {row['family_named'] or 'none'} | {span} |"
         )
-    lines += ["", "| Control | What it changes | Gate |", "|---|---|---|"]
-    lines += [f"| {r['id']} | {r['what']} | {r['verdict']} |" for r in summary["controls"]]
+    lines += ["", "| Control | What it changes | Gate | Other rules alone |", "|---|---|---|---|"]
+    lines += [
+        f"| {r['id']} | {r['what']} | {r['verdict']} | {r['other_rules_verdict']} |"
+        for r in summary["controls"]
+    ]
     return "\n".join(lines) + "\n"
 
 
@@ -158,9 +173,19 @@ def summarise(folder: Path | None = None) -> Data:
     out["run"] = len(out["mutants"])
     out["family_correct"] = sum(bool(r["caught"] and r["family_correct"]) for r in out["mutants"])
     out["controls_blocked"] = sum(r["verdict"] == "block" for r in out["controls"])
+    out["without_safety_rule"] = {
+        "note": "Worked out after seeing the results. The gate is as frozen; this is not it.",
+        "caught": sum(r["other_rules_verdict"] == "block" for r in out["mutants"]),
+        "controls_blocked": sum(r["other_rules_verdict"] == "block" for r in out["controls"]),
+        "false_alarms": None,
+    }
+    out["baseline_safety_failures"] = gate.critical_failures(baseline)
     try:
         _, repeated = report.load(AA_RUN, folder)
         out["false_alarms"] = false_alarms(repeated)
+        out["without_safety_rule"]["false_alarms"] = false_alarms(
+            repeated, rules=without_safety_rule()
+        )
     except FileNotFoundError:
         out["false_alarms"] = None
         out["not_measured"].append("A/A false-alarm rate")

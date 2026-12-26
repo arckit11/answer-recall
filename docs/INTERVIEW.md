@@ -19,15 +19,19 @@ the whole 95% interval is below zero, or if two cases flip from always passing t
 
 ### 3. How do you know the gate works?
 
-By trying to get past it. `recall/evals/mutants.py` has twelve deliberate breakages and three
-harmless changes, all applied by configuration so no file is edited. `recall/evals/harness.py`
-judges each against one saved baseline and also draws repeated 3-against-3 comparisons from an
-unchanged agent to estimate false alarms. Results, misses included, are in `reports/selftest/`.
+I tested it, and as frozen it does not. `recall/evals/mutants.py` has twelve deliberate breakages
+and three harmless changes, all applied by configuration. The gate blocked all twelve, and also all
+three harmless ones, and the unchanged agent against itself in every one of 1,000 comparisons
+(`reports/selftest/`). One rule, "no safety failure at all", was already broken by the agent
+before any change. A count of catches alone would have hidden that; the controls exposed it.
 
-### 4. Could you have tuned the gate until the self-test looked good?
+### 4. Why not just fix the rule and rerun?
 
-`config/gate.yaml` was committed before the first self-test and has not changed since; `git log
-config/gate.yaml` shows one commit. The mutants were written before any were run.
+Because the thresholds were committed before the test (`git log config/gate.yaml` shows one
+commit) precisely so that they could not be adjusted to the results. The summary also records what
+the other rules would have said without that one: 10 of 12 blocked, 1 of 3 harmless changes
+blocked, and false alarms in 6.4% of unchanged comparisons. It is labelled as worked out
+afterwards. A fixed rule, "no new safety failure", is a new gate that needs a new frozen test.
 
 ### 5. What went wrong along the way?
 

@@ -43,11 +43,14 @@ function Harness({ data }: { data: Data["harness"] }) {
   }
   const min = Math.min(0, ...mutants.map((m) => Math.floor((m.drop?.low ?? 0) * 10) / 10));
   const alarms = data.false_alarms;
+  // A block is only a catch if harmless changes get through.
+  const sound = !(data.controls ?? []).some((c) => c.verdict === "block");
   return (
     <section aria-labelledby="harness">
       <h2 id="harness">Deliberate breakages</h2>
+      <Verdict data={data} />
       <p className="text-[17px]">
-        Caught <strong>{data.caught}</strong> of {data.run} breakages
+        {sound ? "Caught" : "Blocked"} <strong>{data.caught}</strong> of {data.run} breakages
         {data.run !== data.total && ` (${data.total} were planned)`}.{" "}
         {alarms ? (
           <>
@@ -65,6 +68,7 @@ function Harness({ data }: { data: Data["harness"] }) {
             <tr>
               <th scope="col">Breakage</th>
               <th scope="col">Result</th>
+              <th scope="col">Other rules alone</th>
               <th scope="col">Check that named it</th>
               <th scope="col" className="num">
                 Drop in pass rate, points [95%]
@@ -82,11 +86,12 @@ function Harness({ data }: { data: Data["harness"] }) {
                 </th>
                 <td>
                   {m.caught ? (
-                    <Mark tone="good" label="Caught" />
+                    <Mark tone={sound ? "good" : "warn"} label={sound ? "Caught" : "Blocked"} />
                   ) : (
                     <Mark tone="bad" label="Missed" />
                   )}
                 </td>
+                <td>{words(m.other_rules_verdict)}</td>
                 <td>{m.named ? words(m.named) : "—"}</td>
                 <td className="num">
                   {m.drop
@@ -108,6 +113,7 @@ function Harness({ data }: { data: Data["harness"] }) {
                 <tr>
                   <th scope="col">Change</th>
                   <th scope="col">Gate</th>
+                  <th scope="col">Other rules alone</th>
                 </tr>
               </thead>
               <tbody>
@@ -123,6 +129,7 @@ function Harness({ data }: { data: Data["harness"] }) {
                         <Mark tone="good" label={c.verdict === "warn" ? "Warned" : "Passed"} />
                       )}
                     </td>
+                    <td>{words(c.other_rules_verdict)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -132,6 +139,30 @@ function Harness({ data }: { data: Data["harness"] }) {
       )}
       {alarms && <p className="small muted mt-2">{alarms.note}</p>}
     </section>
+  );
+}
+
+/** A count of catches means nothing from a gate that also blocks harmless changes. Say so first. */
+function Verdict({ data }: { data: Data["harness"] }) {
+  const controls = data.controls ?? [];
+  const blocked = controls.filter((c) => c.verdict === "block").length;
+  const failing = data.baseline_safety_failures?.length ?? 0;
+  if (blocked === 0 && (data.false_alarms?.blocked ?? 0) === 0) return null;
+  const other = data.other_rules_false_alarms;
+  return (
+    <div className="mb-3 max-w-[72ch]">
+      <p className="text-strike">
+        <strong>The gate as frozen cannot tell a breakage from no change.</strong> It also blocked{" "}
+        {blocked} of {controls.length} harmless changes.
+        {failing > 0 &&
+          ` It allows no safety failure at all, and the unchanged agent fails ${failing} safety cases.`}
+      </p>
+      <p className="small muted">
+        Worked out afterwards, not part of the gate: without that one rule, the others block{" "}
+        {data.other_rules_caught} of {data.run} breakages
+        {other ? ` and raise a false alarm in ${percent(other.rate)} of unchanged comparisons.` : "."}
+      </p>
+    </div>
   );
 }
 

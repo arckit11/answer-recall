@@ -37,12 +37,14 @@ class MutantRow(BaseModel):
     expected: list[str]
     named: str | None
     drop: Interval | None
+    other_rules_verdict: str
 
 
 class ControlRow(BaseModel):
     id: str
     what: str
     verdict: str
+    other_rules_verdict: str
 
 
 class FalseAlarms(BaseModel):
@@ -61,6 +63,10 @@ class Harness(BaseModel):
     run: int = 0
     total: int = 12
     false_alarms: FalseAlarms | None = None
+    # Without the absolute safety rule, worked out afterwards: it explains the gate only.
+    other_rules_caught: int = 0
+    other_rules_false_alarms: FalseAlarms | None = None
+    baseline_safety_failures: list[str] = []
 
 
 class Heldout(BaseModel):

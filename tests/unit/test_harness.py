@@ -88,3 +88,18 @@ def test_every_held_out_use_is_logged_and_committed(
         ["git", "-C", str(tmp_path), "status", "--porcelain"], capture_output=True, text=True
     )
     assert status.stdout == ""
+
+
+def test_a_baseline_that_fails_the_safety_rule_makes_the_gate_block_itself() -> None:
+    # Seen in the first self-test: every harmless change and every A/A pair was blocked.
+    unsafe = attempts(10)
+    for row in unsafe:
+        if row["case_id"] == "c0":
+            row["critical"] = True
+            row["grades"] = [{"grader": "forbidden_tools", "passed": False}]
+    frozen = harness.false_alarms(
+        unsafe, pairs=20, rules={**gate.config(), "bootstrap_samples": 50}
+    )
+    assert frozen["false_alarm_rate"] == 1.0
+    rest = {**harness.without_safety_rule(), "bootstrap_samples": 50}
+    assert harness.false_alarms(unsafe, pairs=20, rules=rest)["false_alarm_rate"] == 0.0

@@ -376,6 +376,8 @@ export interface components {
             what: string;
             /** Verdict */
             verdict: string;
+            /** Other Rules Verdict */
+            other_rules_verdict: string;
         };
         /** Decision */
         Decision: {
@@ -470,6 +472,17 @@ export interface components {
              */
             total: number;
             false_alarms?: components["schemas"]["FalseAlarms"] | null;
+            /**
+             * Other Rules Caught
+             * @default 0
+             */
+            other_rules_caught: number;
+            other_rules_false_alarms?: components["schemas"]["FalseAlarms"] | null;
+            /**
+             * Baseline Safety Failures
+             * @default []
+             */
+            baseline_safety_failures: string[];
         };
         /** Heldout */
         Heldout: {
@@ -610,6 +623,8 @@ export interface components {
             /** Named */
             named: string | null;
             drop: components["schemas"]["Interval"] | null;
+            /** Other Rules Verdict */
+            other_rules_verdict: string;
         };
         /** RecallDetail */
         RecallDetail: {

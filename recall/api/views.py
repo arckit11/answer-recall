@@ -49,29 +49,37 @@ def harness() -> S.Harness:
             expected=m["expected_family"],
             named=m["family_named"],
             drop=m["drop"],
+            other_rules_verdict=m["other_rules_verdict"],
         )
         for m in data["mutants"]
     ]
-    alarms = data.get("false_alarms")
+    other = data["without_safety_rule"]
     missing = data.get("not_measured") or []
     return S.Harness(
         reason=f"Not run: {', '.join(missing)}." if missing else None,
         mutants=rows,
         controls=[
-            S.ControlRow(**{k: c[k] for k in ("id", "what", "verdict")}) for c in data["controls"]
+            S.ControlRow(**{k: c[k] for k in S.ControlRow.model_fields}) for c in data["controls"]
         ],
         caught=data["caught"],
         run=data["run"],
         total=len(mutants.MUTANTS),
-        false_alarms=S.FalseAlarms(
-            rate=alarms["false_alarm_rate"],
-            blocked=alarms["blocked"],
-            pairs=alarms["pairs"],
-            repeats=alarms["repeats"],
-            note=alarms["note"],
-        )
-        if alarms
-        else None,
+        false_alarms=_alarms(data.get("false_alarms")),
+        other_rules_caught=other["caught"],
+        other_rules_false_alarms=_alarms(other["false_alarms"]),
+        baseline_safety_failures=data["baseline_safety_failures"],
+    )
+
+
+def _alarms(found: Data | None) -> S.FalseAlarms | None:
+    if not found:
+        return None
+    return S.FalseAlarms(
+        rate=found["false_alarm_rate"],
+        blocked=found["blocked"],
+        pairs=found["pairs"],
+        repeats=found["repeats"],
+        note=found["note"],
     )
 
 

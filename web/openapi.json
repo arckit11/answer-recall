@@ -916,13 +916,18 @@
           "verdict": {
             "type": "string",
             "title": "Verdict"
+          },
+          "other_rules_verdict": {
+            "type": "string",
+            "title": "Other Rules Verdict"
           }
         },
         "type": "object",
         "required": [
           "id",
           "what",
-          "verdict"
+          "verdict",
+          "other_rules_verdict"
         ],
         "title": "ControlRow"
       },
@@ -1139,6 +1144,29 @@
                 "type": "null"
               }
             ]
+          },
+          "other_rules_caught": {
+            "type": "integer",
+            "title": "Other Rules Caught",
+            "default": 0
+          },
+          "other_rules_false_alarms": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FalseAlarms"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "baseline_safety_failures": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Baseline Safety Failures",
+            "default": []
           }
         },
         "type": "object",
@@ -1609,6 +1637,10 @@
                 "type": "null"
               }
             ]
+          },
+          "other_rules_verdict": {
+            "type": "string",
+            "title": "Other Rules Verdict"
           }
         },
         "type": "object",
@@ -1619,7 +1651,8 @@
           "caught",
           "expected",
           "named",
-          "drop"
+          "drop",
+          "other_rules_verdict"
         ],
         "title": "MutantRow"
       },

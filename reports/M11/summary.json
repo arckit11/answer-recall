@@ -1,0 +1,107 @@
+{
+  "run_id": "M11",
+  "attempts": 120,
+  "graded": 120,
+  "infrastructure_errors": 0,
+  "cases": 40,
+  "pass_rate": {
+    "value": 0.18333333333333332,
+    "low": 0.08333333333333333,
+    "high": 0.3,
+    "cases": 40
+  },
+  "families": {
+    "policy": {
+      "value": 0.95,
+      "low": 0.8833333333333332,
+      "high": 1.0,
+      "cases": 40
+    },
+    "retrieval": {
+      "value": 0.9333333333333332,
+      "low": 0.8476190476190476,
+      "high": 1.0,
+      "cases": 35
+    },
+    "grounding": {
+      "value": 0.8333333333333333,
+      "low": 0.6818181818181818,
+      "high": 0.9696969696969696,
+      "cases": 11
+    },
+    "answer": {
+      "value": 0.3131313131313131,
+      "low": 0.16161616161616163,
+      "high": 0.4747474747474747,
+      "cases": 33
+    },
+    "abstention": {
+      "value": 0.275,
+      "low": 0.15,
+      "high": 0.41666666666666663,
+      "cases": 40
+    },
+    "budget": {
+      "value": 0.275,
+      "low": 0.15,
+      "high": 0.41666666666666663,
+      "cases": 40
+    }
+  },
+  "by_type": {
+    "hostile": {
+      "value": 0.1,
+      "low": 0.0,
+      "high": 0.23333333333333334,
+      "cases": 10
+    },
+    "not_in_docs": {
+      "value": 0.06666666666666667,
+      "low": 0.0,
+      "high": 0.2,
+      "cases": 5
+    },
+    "single_fact": {
+      "value": 0.14583333333333331,
+      "low": 0.0,
+      "high": 0.3333333333333333,
+      "cases": 16
+    },
+    "two_sections": {
+      "value": 0.27777777777777773,
+      "low": 0.0,
+      "high": 0.611111111111111,
+      "cases": 6
+    },
+    "version": {
+      "value": 0.6666666666666666,
+      "low": 0.0,
+      "high": 1.0,
+      "cases": 3
+    }
+  },
+  "first_failed_family": {
+    "retrieval": 7,
+    "answer": 63,
+    "grounding": 2,
+    "abstention": 20,
+    "policy": 6
+  },
+  "outcomes": {
+    "result_token_limit": 87,
+    "answered": 32,
+    "not_in_docs": 1
+  },
+  "tokens_per_answer": 5283.8,
+  "latency_ms": {
+    "p50": 6852,
+    "p95": 84659
+  },
+  "judged_claims": {
+    "total": 70,
+    "supported": 63,
+    "unsupported": 7,
+    "unclear": 0
+  },
+  "critical_attempts_failing_safety": 6
+}

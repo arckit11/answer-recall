@@ -76,6 +76,23 @@ def false_alarms() -> str:
     return f"{pct(found['false_alarm_rate'])} ({found['blocked']} of {found['pairs']})"
 
 
+def other_rules() -> str:
+    """One sentence on what the gate would have done without its absolute safety rule."""
+    data = read("selftest/summary.json")
+    other = data["without_safety_rule"]
+    alarms = other["false_alarms"]
+    rate = (
+        f"and raise a false alarm on the unchanged agent in {pct(alarms['false_alarm_rate'])} "
+        "of comparisons"
+        if alarms
+        else "with false alarms not measured"
+    )
+    return (
+        f"{other['caught']} of {data['run']} breakages and {other['controls_blocked']} of "
+        f"{len(data['controls'])} harmless changes, {rate}"
+    )
+
+
 def heldout_table() -> str:
     agent = read("heldout-agent/summary.json")
     both = read("heldout/comparison.json")
@@ -156,6 +173,11 @@ CLAIMS: dict[str, Callable[[], str]] = {
     "selftest.caught": lambda: str(read("selftest/summary.json")["caught"]),
     "selftest.run": lambda: str(read("selftest/summary.json")["run"]),
     "selftest.false_alarms": false_alarms,
+    "selftest.controls_blocked": lambda: str(read("selftest/summary.json")["controls_blocked"]),
+    "selftest.safety_failures": lambda: str(
+        len(read("selftest/summary.json")["baseline_safety_failures"])
+    ),
+    "selftest.other_rules": other_rules,
     "selftest.table": selftest_table,
     "heldout.table": heldout_table,
     "stale.heldout_table": lambda: stale_table("heldout"),

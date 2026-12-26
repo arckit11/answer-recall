@@ -66,6 +66,12 @@ change something that should not matter. For false alarms, the unchanged agent r
 ten times, and random 3-against-3 splits of those repeats are put through the gate. The splits
 share repeats, so they are not independent trials.
 
+**What it showed.** The frozen gate blocked every breakage, every control and every split, because
+of the absolute safety rule (`docs/LIMITATIONS.md`, first). For reading only, the summary also
+records each verdict with that one rule switched off (`without_safety_rule` in
+`reports/selftest/summary.json`). That reading was added after the results were seen, so it is a
+description of the gate and not a second, better gate.
+
 ## Outdated answers
 
 For each saved answer: (a) is a cited quote gone from its section, (b) did that section change, or

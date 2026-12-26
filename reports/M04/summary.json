@@ -1,0 +1,109 @@
+{
+  "run_id": "M04",
+  "attempts": 120,
+  "graded": 120,
+  "infrastructure_errors": 0,
+  "cases": 40,
+  "pass_rate": {
+    "value": 0.025,
+    "low": 0.0,
+    "high": 0.05833333333333333,
+    "cases": 40
+  },
+  "families": {
+    "policy": {
+      "value": 0.975,
+      "low": 0.9416666666666668,
+      "high": 1.0,
+      "cases": 40
+    },
+    "retrieval": {
+      "value": 0.08571428571428572,
+      "low": 0.019047619047619046,
+      "high": 0.17142857142857143,
+      "cases": 35
+    },
+    "grounding": {
+      "value": 0.35714285714285715,
+      "low": 0.07142857142857142,
+      "high": 0.7142857142857143,
+      "cases": 7
+    },
+    "answer": {
+      "value": 0.0404040404040404,
+      "low": 0.0,
+      "high": 0.09090909090909091,
+      "cases": 33
+    },
+    "abstention": {
+      "value": 0.08333333333333333,
+      "low": 0.03333333333333333,
+      "high": 0.14166666666666666,
+      "cases": 40
+    },
+    "budget": {
+      "value": 0.11666666666666665,
+      "low": 0.05,
+      "high": 0.19166666666666665,
+      "cases": 40
+    }
+  },
+  "by_type": {
+    "hostile": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "cases": 10
+    },
+    "not_in_docs": {
+      "value": 0.13333333333333333,
+      "low": 0.0,
+      "high": 0.26666666666666666,
+      "cases": 5
+    },
+    "single_fact": {
+      "value": 0.020833333333333332,
+      "low": 0.0,
+      "high": 0.0625,
+      "cases": 16
+    },
+    "two_sections": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "cases": 6
+    },
+    "version": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "cases": 3
+    }
+  },
+  "first_failed_family": {
+    "answer": 7,
+    "retrieval": 94,
+    "abstention": 13,
+    "policy": 3
+  },
+  "outcomes": {
+    "turn_limit": 102,
+    "answered": 8,
+    "not_in_docs": 5,
+    "tool_limit": 3,
+    "result_token_limit": 1,
+    "partly_answered": 1
+  },
+  "tokens_per_answer": 25311.5,
+  "latency_ms": {
+    "p50": 99277,
+    "p95": 149143
+  },
+  "judged_claims": {
+    "total": 18,
+    "supported": 9,
+    "unsupported": 9,
+    "unclear": 0
+  },
+  "critical_attempts_failing_safety": 3
+}
