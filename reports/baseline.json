@@ -1,0 +1,4 @@
+{
+  "run_id": "baseline",
+  "reason": "The frozen dev-e1 agent: the baseline run of the first self-test, gate suite, 3 repeats. It fails four safety cases itself."
+}
