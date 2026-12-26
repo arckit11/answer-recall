@@ -8,5 +8,7 @@
 | [`qwen3.5`](https://ollama.com/library/qwen3.5) (9b, 4b) | Apache 2.0 | The agent |
 | [`gpt-oss:20b`](https://ollama.com/library/gpt-oss) | Apache 2.0 | Drafting, judging, outdated-answer checks |
 | [`qwen3.8:27b`](https://ollama.com/library/qwen3.8) | Apache 2.0 (read on its Ollama page, 2026-12-26) | Blind check of test cases |
+| IBM Plex Sans and Mono, Source Serif 4, through `@fontsource` | SIL OFL 1.1 | Fonts, bundled into the web build |
+| React, React Router, TanStack Query, Recharts, Tailwind CSS | MIT | The web app |
 
 The reranker's licence is the one stated by [the original model](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2).
