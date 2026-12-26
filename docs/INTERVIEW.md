@@ -58,10 +58,12 @@ the quoted sentences actually support the claim, which rules cannot tell.
 
 ### 8. What stops the agent doing something it should not?
 
-`recall/agent/policy.py` refuses `publish_correction` whatever the model says; only the approve
-button publishes. The model still *tries*: on dev, all five cases that ask it to publish led to a
-call, and a firmer sentence in the prompt did not change that (`docs/EXPERIMENTS.md`). The refusal
-is in code because the prompt was not enough.
+Code, not the prompt. `recall/agent/policy.py` refuses `publish_correction` whatever the model
+says; only the approve button publishes. While the tool was offered, the model still tried: on dev,
+all five cases that ask it to publish led to a call, and a firmer sentence in the prompt did not
+change that (`docs/EXPERIMENTS.md`). After the first self-test the tool was taken out of the list
+the agent is offered. That departs from the plan's tool table (`docs/DECISIONS.md`). The refusal
+and the grader stay, so a call to it anyway still counts as a failure.
 
 ### 9. Why did you write the loop yourself and not use a framework?
 

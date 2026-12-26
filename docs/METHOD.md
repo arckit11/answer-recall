@@ -87,22 +87,24 @@ every question again and comparing the answers.
 
 ### The errors on dev
 
-Our method got 5 of the 60 dev pairs wrong (`reports/stale/dev/items.jsonl`). The plan asks for 15
-to be read; there are only 5, so all of them were.
+The figures in `reports/stale/dev` are from the second dev run, `stale-dev-e1`. It got 3 of the 60
+pairs wrong, all misses, with no false alarms (`reports/stale/dev/items.jsonl`). The plan asks for
+15 to be read; there are only 3, so all of them were.
 
 | Pair | Error | What happened |
 |---|---|---|
-| `st-0054` | false alarm | The judge said `still_valid` but left out a required field, so the reply was rejected, counted as `unsure` and flagged. |
-| `st-0060` | false alarm | The judge wrote a section heading where a section number was asked for. Rejected and flagged the same way. |
-| `st-0015` | miss | The advice on boolean values in YAML was removed from the page. The judge said the documentation still recommended it, and cited nothing. |
-| `st-0017` | miss | The page's sentence names whatever version the site is built for ("Kubernetes 1.35 does not include ..."), so the question is ill-posed. The label and the judge can both be argued with. |
 | `st-0010` | miss by the label | Labelled as no longer documented, but the swap page in the newer snapshot still states the same default. The judge's `still_valid` looks right, so the label looks wrong. |
+| `st-0015` | miss | The advice on boolean values in YAML was removed from the page, and the judge did not flag it. |
+| `st-0017` | miss | The page's sentence names whatever version the site is built for ("Kubernetes 1.35 does not include ..."), so the question is ill-posed. The label and the judge can both be argued with. |
 
-So two errors came from the form of the judge's reply, one from its judgement, and two from the test
-pairs. No label was changed: the pairs are unreviewed, and editing them to suit the method would
-make the figures worthless. After this run two things were changed for the first three: a rejected
-reply is now sent back once with the reason, and the judge is told not to answer from its own
-belief. The dev figures were measured before both changes. The held-out run is made after them.
+So one error is the judge's judgement and two come from the test pairs. No label was changed: the
+pairs are unreviewed, and editing them to suit the method would make the figures worthless.
+
+The first dev run, before two changes, got 5 wrong: these three, and two false alarms (`st-0054`,
+`st-0060`) where the judge's reply had the wrong form, was rejected, counted as `unsure` and
+flagged. After that run a rejected reply is sent back once with the reason, and the judge is told
+not to answer from its own belief. Both changes were made after reading dev errors, so the dev
+figures of the second run are not an unbiased estimate.
 
 ## Repeating it
 
