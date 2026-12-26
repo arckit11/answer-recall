@@ -16,7 +16,10 @@ Keyword (FTS5 BM25, with a boost for exact code tokens such as `--grace-period`)
 (`bge-small-en-v1.5`, exact cosine scan) each return 40, always inside one snapshot, and are joined
 by reciprocal rank fusion. A cross-encoder reranker was measured and left off, because it did not
 raise Recall@5 on dev. The comparison is in `reports/search/dev.json`, and the fusion settings that
-were tried are in `reports/search/tuning.json`.
+were tried are in `reports/search/tuning.json`. On the held-out questions, run at the end, the
+reranked search scored higher than the fused one instead (`reports/search/heldout.json`). The
+interval on the difference includes zero on both sets, and the setting was not changed, since that
+would be tuning on the held-out set.
 
 ## Agent
 

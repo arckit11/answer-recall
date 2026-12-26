@@ -72,9 +72,11 @@ failed.
 ### 10. How does search work, and did the reranker help?
 
 FTS5 keyword search and vector search, each inside one snapshot, fused by reciprocal rank
-(`recall/search/search.py`). The cross-encoder did not help: Recall@5 was 0.915 fused and 0.884
-reranked, and it took over twenty times as long, so it is off (`reports/search/dev.json`). The
-interval on the difference includes zero, so the honest reading is "no evidence it helps".
+(`recall/search/search.py`). It is not settled whether the cross-encoder helps. On dev Recall@5 was
+0.915 fused and 0.884 reranked, so it was left off; on the held-out questions it was 0.852 fused
+and 0.907 reranked (`reports/search/`). Both intervals on the difference include zero, and the
+reranker is over twenty times slower. I did not switch it on after seeing the held-out figure,
+because that is tuning on the held-out set.
 
 ### 11. How do you find an answer that has gone out of date?
 

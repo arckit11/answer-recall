@@ -65,7 +65,16 @@ block <!-- claim:selftest.other_rules -->10 of 12 breakages and 1 of 3 harmless 
 
 ### Search, held-out questions
 
-<!-- claim:search.heldout_table -->not measured<!-- /claim -->
+<!-- claim:search.heldout_table -->
+54 heldout questions, 95% intervals.
+
+| Search | Recall@5 | Recall@20 | MRR@10 | Median time |
+|---|---|---|---|---|
+| keyword | 0.852 [0.759, 0.935] | 0.926 [0.852, 0.981] | 0.721 [0.621, 0.814] | 10 ms |
+| vector | 0.796 [0.694, 0.889] | 0.972 [0.926, 1.000] | 0.611 [0.504, 0.717] | 24 ms |
+| fused | 0.852 [0.759, 0.935] | 0.972 [0.926, 1.000] | 0.721 [0.624, 0.815] | 32 ms |
+| reranked | 0.907 [0.833, 0.972] | 0.991 [0.972, 1.000] | 0.779 [0.691, 0.863] | 872 ms |
+<!-- /claim -->
 
 GPU hours used so far: <!-- claim:gpu.hours -->10.6<!-- /claim -->.
 
