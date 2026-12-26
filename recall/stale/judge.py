@@ -41,8 +41,8 @@ def prompt(answer: StoredAnswer, candidate: Candidate) -> str:
         "verdict: 'still_valid' if a user acting on the old answer today would still be right; "
         "'outdated' if the current text says something different (a value, default, version, "
         "stage, name or step); 'no_longer_documented' if the current text no longer says it at "
-        "all; 'unsure' if you cannot tell. A change that does not affect this answer is "
-        "still_valid.\n"
+        "all, even if you believe it is still true; 'unsure' if you cannot tell. A change that "
+        "does not affect this answer is still_valid.\n"
         "section and sentences: the current sentences that decide it (section 0 and an empty list "
         "if there are none). reason: one sentence."
     )

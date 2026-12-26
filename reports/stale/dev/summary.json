@@ -1,0 +1,165 @@
+{
+  "split": "dev",
+  "run_id": "stale-dev",
+  "not_run": [],
+  "dataset_hash": "d6c9ccf9431a87c4",
+  "host": "kaggle",
+  "git_sha": "21bbc23e13ae0bf1f59fa352bd33e9756915e0b4",
+  "evidence_hash": "e6d82abea9fb0feb",
+  "job_ids": [
+    "stale-dev-1226-004344"
+  ],
+  "models": {
+    "qwen3.5:9b": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "gpt-oss:20b": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe"
+  },
+  "ollama_version": "0.40.26",
+  "gpus": [
+    "Tesla T4"
+  ],
+  "per_call_hours": {
+    "answer": 0.001985185185185185,
+    "judge": 0.000737512742099898
+  },
+  "pairs": 60,
+  "truly_outdated": 30,
+  "methods": {
+    "ours": {
+      "precision": {
+        "value": 0.9310344827586207,
+        "low": 0.8260869565217391,
+        "high": 1.0
+      },
+      "recall": {
+        "value": 0.9,
+        "low": 0.7777777777777778,
+        "high": 1.0
+      },
+      "f1": {
+        "value": 0.9152542372881356,
+        "low": 0.8292682926829268,
+        "high": 0.9824561403508771
+      },
+      "flagged": 29,
+      "per_1000_answers": {
+        "model_calls": 833.3,
+        "tokens": 1359033,
+        "gpu_hours": 0.615
+      }
+    },
+    "ours_without_new_text": {
+      "precision": {
+        "value": 0.9629629629629629,
+        "low": 0.875,
+        "high": 1.0
+      },
+      "recall": {
+        "value": 0.8666666666666667,
+        "low": 0.7307692307692307,
+        "high": 0.9696969696969697
+      },
+      "f1": {
+        "value": 0.912280701754386,
+        "low": 0.8219055772994129,
+        "high": 0.9818181818181818
+      },
+      "flagged": 27,
+      "per_1000_answers": {
+        "model_calls": 816.7,
+        "tokens": 1077133,
+        "gpu_hours": 0.602
+      }
+    },
+    "B1_page_changed": {
+      "precision": {
+        "value": 0.5,
+        "low": 0.36666666666666664,
+        "high": 0.6333333333333333
+      },
+      "recall": {
+        "value": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "f1": {
+        "value": 0.6666666666666666,
+        "low": 0.5365853658536586,
+        "high": 0.7755102040816326
+      },
+      "flagged": 60,
+      "per_1000_answers": {
+        "model_calls": 0.0,
+        "tokens": 0,
+        "gpu_hours": 0.0
+      }
+    },
+    "B2_section_changed": {
+      "precision": {
+        "value": 0.5263157894736842,
+        "low": 0.39655172413793105,
+        "high": 0.6551724137931034
+      },
+      "recall": {
+        "value": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "f1": {
+        "value": 0.6896551724137931,
+        "low": 0.5679012345679012,
+        "high": 0.7916666666666666
+      },
+      "flagged": 57,
+      "per_1000_answers": {
+        "model_calls": 0.0,
+        "tokens": 0,
+        "gpu_hours": 0.0
+      }
+    },
+    "B3_ask_again": {
+      "precision": {
+        "value": 0.5555555555555556,
+        "low": 0.4230769230769231,
+        "high": 0.6862745098039216
+      },
+      "recall": {
+        "value": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "f1": {
+        "value": 0.7142857142857143,
+        "low": 0.5945945945945946,
+        "high": 0.813953488372093
+      },
+      "flagged": 54,
+      "per_1000_answers": {
+        "model_calls": 3566.7,
+        "tokens": 9001283,
+        "gpu_hours": 2.243
+      }
+    }
+  },
+  "ours_f1_minus": {
+    "ours_without_new_text": {
+      "value": 0.0029735355337496827,
+      "low": -0.04603361631537867,
+      "high": 0.056295399515738476
+    },
+    "B1_page_changed": {
+      "value": 0.24858757062146897,
+      "low": 0.13235013366493922,
+      "high": 0.37645811240721094
+    },
+    "B2_section_changed": {
+      "value": 0.22559906487434245,
+      "low": 0.11026761775001204,
+      "high": 0.3520693938865139
+    },
+    "B3_ask_again": {
+      "value": 0.2009685230024213,
+      "low": 0.08789386401326693,
+      "high": 0.3285765708840042
+    }
+  }
+}

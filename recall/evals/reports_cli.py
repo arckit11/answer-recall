@@ -5,10 +5,11 @@ from typing import Any
 
 from recall import paths
 from recall.evals import baseline_nosearch, experiments, release
-from recall.evals.build import context_for
 from recall.evals.cases import Pair
 from recall.jobs import manage
+from recall.jobs.work import Context
 from recall.jobs.worker import read_results
+from recall.search.search import default_searcher
 from recall.stale import evaluate
 
 Data = dict[str, Any]
@@ -36,7 +37,10 @@ def stale_report(name: str, split: str, run_id: str) -> Data:
     results["stale_answer"] = results.get("stale_answer") or results.get("answer", {})
     meta = experiments.kaggle_meta(name)
     meta["per_call_hours"] = per_call_hours(name)
-    return evaluate.report(context_for(job), split, run_id, pairs, results, meta)
+    # Which pairs need a model is worked out again here, by searching. It has to be the same
+    # search the job ran, with the real embedder, or the two disagree about what was judged.
+    context = Context(default_searcher(), {}, job)
+    return evaluate.report(context, split, run_id, pairs, results, meta)
 
 
 def build(name: str) -> list[str]:

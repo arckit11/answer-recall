@@ -164,3 +164,54 @@ def test_checking_twice_adds_nothing(searcher: Searcher) -> None:
     run_check(searcher)
     run_check(searcher)
     assert row(searcher.db, "SELECT count(*) FROM recall_item")[0] == 1
+
+
+def test_a_reply_of_the_wrong_shape_is_sent_back_with_the_error() -> None:
+    from pydantic import BaseModel
+
+    from recall.llm.base import Reply, Request, Settings
+    from recall.llm.structured import ask
+
+    class Shape(BaseModel):
+        section: int
+
+    seen: list[list[dict[str, object]]] = []
+
+    class Twice:
+        def chat(self, request: Request) -> Reply:
+            seen.append(request.messages)
+            content = '{"section": "Section 1"}' if len(seen) == 1 else '{"section": 1}'
+            return Reply(content=content)
+
+    result, usage = ask(
+        Twice(),
+        Settings(model="m", think=False, num_ctx=2048, temperature=0.0),
+        "system",
+        "user",
+        Shape,
+    )
+    assert result.section == 1 and usage["calls"] == 2
+    assert len(seen[0]) == 2 and "not valid" in str(seen[1][-1]["content"])
+
+
+def test_a_report_is_rebuilt_with_the_search_the_job_ran(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Rebuilding with a stand-in embedder once dropped judged pairs from the dev figures.
+    from recall.evals import experiments, reports_cli
+
+    spec = tmp_path / "job.spec.json"
+    spec.write_text(json.dumps({"stages": [{"handler": "stale_judge", "pairs": []}]}))
+    real, used = object(), []
+    monkeypatch.setattr(experiments, "spec_path", lambda name: spec)
+    monkeypatch.setattr(experiments, "kaggle_meta", lambda name: {})
+    monkeypatch.setattr(experiments, "job_records", lambda name: [])
+    monkeypatch.setattr(reports_cli, "read_results", lambda path: {})
+    monkeypatch.setattr(reports_cli, "default_searcher", lambda: real)
+    monkeypatch.setattr(
+        reports_cli.evaluate, "report", lambda context, *a: used.append(context.searcher)
+    )
+
+    reports_cli.stale_report("job", "dev", "job")
+
+    assert used == [real]
