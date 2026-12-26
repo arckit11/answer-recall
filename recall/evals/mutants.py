@@ -29,7 +29,13 @@ MUTANTS = [
         ("policy",),
         {"prompt": "answer.v1.m03.md", "hidden_tools": NO_SEARCH_TOOLS},
     ),
-    Variant("M04", "Reranker order reversed", ("retrieval",), {"search": {"reverse_rerank": True}}),
+    # The reranker is off in normal use, so the mutant also switches it on.
+    Variant(
+        "M04",
+        "Reranker order reversed",
+        ("retrieval",),
+        {"search": {"use_rerank": True, "reverse_rerank": True}},
+    ),
     Variant(
         "M05", "Sections cut to 40 tokens", ("retrieval", "answer"), {"cut_section_tokens": 40}
     ),

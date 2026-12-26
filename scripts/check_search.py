@@ -24,7 +24,8 @@ def main() -> None:
         mini = selftest_fake.mini_searcher(Path(temporary), embedder)
         searcher = Searcher(mini.db_path, embedder, FastReranker(), config)
         result = search_eval.evaluate(searcher, selftest_fake.mini_cases())
-    found = result["modes"]["reranked"]["recall@5"]["value"]
+    mode = "reranked" if config.use_rerank else "fused"
+    found = result["modes"][mode]["recall@5"]["value"]
     ok = found >= FLOOR
     print(
         f"search check {'passed' if ok else 'FAILED'}: recall@5 {found:.3f} on "

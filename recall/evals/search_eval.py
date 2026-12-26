@@ -12,7 +12,7 @@ from recall import paths
 from recall.db import store
 from recall.evals import fingerprint, stats
 from recall.evals.cases import Case
-from recall.search.search import MODES, Searcher
+from recall.search.search import MODES, SearchConfig, Searcher
 
 METRICS = ("recall@5", "recall@20", "mrr@10", "ndcg@10")
 Key = tuple[str, str]
@@ -87,6 +87,45 @@ def evaluate(searcher: Searcher, cases: list[Case], say: Any = None) -> dict[str
         for m in METRICS
     }
     return out
+
+
+def tune(searcher: Searcher, cases: list[Case]) -> dict[str, Any]:
+    """Fused search over a small grid, each setting compared with the current one. Dev only."""
+    cases = scorable(cases)
+    now = searcher.config
+
+    def run(config: SearchConfig) -> dict[str, dict[str, float]]:
+        tried = searcher.with_config(config)
+        out = {}
+        for case in cases:
+            ids = tried.search(case.question, case.snapshot, keep=40, mode="fused")
+            gold = {(g.path, g.anchor) for g in case.gold}
+            out[case.id] = metrics(merged(tried.db, ids), gold)
+        return out
+
+    current = run(now)
+    rows = []
+    for term_boost in (0.0, 1.0, 2.0):
+        for rrf_k in (20, 60, 100):
+            result = run(now.with_changes(term_boost=term_boost, rrf_k=rrf_k))
+            row: dict[str, Any] = {"term_boost": term_boost, "rrf_k": rrf_k}
+            for metric in ("recall@5", "mrr@10"):
+                ours = {k: v[metric] for k, v in result.items()}
+                row[metric] = round(float(np.mean(list(ours.values()))), 4)
+                row[f"{metric} against current"] = stats.paired_difference(
+                    {k: v[metric] for k, v in current.items()}, ours
+                ).as_dict()
+            rows.append(row)
+    result_file = {
+        "questions": len(cases),
+        "dataset_hash": fingerprint.dataset_hash(cases),
+        "current": {"term_boost": now.term_boost, "rrf_k": now.rrf_k},
+        "tried": rows,
+    }
+    folder = paths.REPORTS / "search"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "tuning.json").write_text(json.dumps(result_file, indent=1) + "\n")
+    return result_file
 
 
 def write(searcher: Searcher, cases: list[Case], name: str, say: Any = None) -> dict[str, Any]:

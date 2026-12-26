@@ -21,3 +21,6 @@
 | 2026-12-26 | Recharts draws the family dot plots; the small interval bars inside table rows are plain CSS | Recharts for both | A chart per row is heavy, and the numbers are already in the row |
 | 2026-12-26 | `openapi-typescript` sits in its own package, `web/typegen` | One `package.json` | It needs TypeScript 5 and the app uses 7 |
 | 2026-12-26 | Browser and API tests run against a temporary copy of the data with a scripted model (`tests/app_fixture.py`) | The real reports and cases | A test must never mark a real case reviewed or show scripted numbers as results |
+| 2026-12-26 | Reranking is off (`use_rerank: false`) | Keep it on | On dev it did not raise Recall@5 and was far slower (`reports/search/dev.json`); the plan says to turn it off then |
+| 2026-12-26 | M04 switches the reranker on and sorts its scores the wrong way | Drop M04, or keep reranking on for it | With reranking off, reversing it alone would change nothing |
+| 2026-12-26 | Kept `rrf_k` and the exact-token boost after trying 9 settings on dev (`reports/search/tuning.json`) | Turn the boost off | No setting changed Recall@5; the small MRR gain without the boost is within noise |

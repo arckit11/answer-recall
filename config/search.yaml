@@ -7,4 +7,4 @@ rrf_k: 60
 rerank_top: 30
 keep: 6
 term_boost: 1
-use_rerank: true
+use_rerank: false   # reranking did not help on dev; reports/search/dev.json

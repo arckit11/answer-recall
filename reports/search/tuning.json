@@ -1,0 +1,154 @@
+{
+ "questions": 82,
+ "dataset_hash": "02fba6a449cf7608",
+ "current": {
+  "term_boost": 1,
+  "rrf_k": 60
+ },
+ "tried": [
+  {
+   "term_boost": 0.0,
+   "rrf_k": 20,
+   "recall@5": 0.9146,
+   "recall@5 against current": {
+    "value": 0.0,
+    "low": -0.036585365853658534,
+    "high": 0.036585365853658534
+   },
+   "mrr@10": 0.8686,
+   "mrr@10 against current": {
+    "value": 0.014837398373983741,
+    "low": 0.0006097560975609755,
+    "high": 0.03414634146341464
+   }
+  },
+  {
+   "term_boost": 0.0,
+   "rrf_k": 60,
+   "recall@5": 0.9146,
+   "recall@5 against current": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "mrr@10": 0.868,
+   "mrr@10 against current": {
+    "value": 0.014227642276422765,
+    "low": 0.0,
+    "high": 0.032520325203252036
+   }
+  },
+  {
+   "term_boost": 0.0,
+   "rrf_k": 100,
+   "recall@5": 0.9146,
+   "recall@5 against current": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "mrr@10": 0.868,
+   "mrr@10 against current": {
+    "value": 0.014227642276422765,
+    "low": 0.0,
+    "high": 0.032520325203252036
+   }
+  },
+  {
+   "term_boost": 1.0,
+   "rrf_k": 20,
+   "recall@5": 0.9146,
+   "recall@5 against current": {
+    "value": 0.0,
+    "low": -0.036585365853658534,
+    "high": 0.036585365853658534
+   },
+   "mrr@10": 0.8544,
+   "mrr@10 against current": {
+    "value": 0.0006097560975609755,
+    "low": -0.0012195121951219519,
+    "high": 0.003048780487804878
+   }
+  },
+  {
+   "term_boost": 1.0,
+   "rrf_k": 60,
+   "recall@5": 0.9146,
+   "recall@5 against current": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "mrr@10": 0.8538,
+   "mrr@10 against current": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "term_boost": 1.0,
+   "rrf_k": 100,
+   "recall@5": 0.9146,
+   "recall@5 against current": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "mrr@10": 0.8538,
+   "mrr@10 against current": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "term_boost": 2.0,
+   "rrf_k": 20,
+   "recall@5": 0.9146,
+   "recall@5 against current": {
+    "value": 0.0,
+    "low": -0.036585365853658534,
+    "high": 0.036585365853658534
+   },
+   "mrr@10": 0.8544,
+   "mrr@10 against current": {
+    "value": 0.0006097560975609755,
+    "low": -0.0012195121951219519,
+    "high": 0.003048780487804878
+   }
+  },
+  {
+   "term_boost": 2.0,
+   "rrf_k": 60,
+   "recall@5": 0.9146,
+   "recall@5 against current": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "mrr@10": 0.8538,
+   "mrr@10 against current": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "term_boost": 2.0,
+   "rrf_k": 100,
+   "recall@5": 0.9146,
+   "recall@5 against current": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "mrr@10": 0.8538,
+   "mrr@10 against current": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  }
+ ]
+}

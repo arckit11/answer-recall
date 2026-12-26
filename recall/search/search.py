@@ -109,5 +109,5 @@ def default_searcher(db_path: Path | str | None = None) -> Searcher:
     from recall.search.rerank import FastReranker
 
     config = SearchConfig.load()
-    reranker = FastReranker() if config.use_rerank else None
-    return Searcher(db_path or paths.db_path(), FastEmbedder(), reranker, config)
+    # Loaded even when `use_rerank` is off, for the search comparison and mutant M04.
+    return Searcher(db_path or paths.db_path(), FastEmbedder(), FastReranker(), config)

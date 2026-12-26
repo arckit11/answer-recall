@@ -5,7 +5,7 @@
 | 0. Preflight and skeleton | DONE (2026-12-26) |
 | 1. Corpus | DONE (2026-12-26) |
 | 2. Test set | DONE (2026-12-26) |
-| 3. Search | TODO |
+| 3. Search | DONE (2026-12-26) |
 | 4. Agent | TODO |
 | 5. Harness | TODO |
 | 6. Tune, then test the harness | TODO |
@@ -55,3 +55,17 @@
   "Feature state: removed". Fixed to match the website, and the database rebuilt. Draft jobs point
   at sections by row id, which the rebuild renumbered; the finished job was remapped once by path and
   heading, and `recall cases build` now refuses a database the job was not made from.
+
+## Phase 3
+
+- `recall eval search` on 82 dev questions (`reports/search/dev.json`):
+
+| Search | Recall@5 [95%] | MRR@10 | Median time |
+|---|---|---|---|
+| keyword | 0.872 [0.799, 0.933] | 0.800 | 9 ms |
+| vector | 0.872 [0.805, 0.933] | 0.770 | 24 ms |
+| fused | 0.915 [0.860, 0.963] | 0.854 | 32 ms |
+| reranked | 0.884 [0.823, 0.939] | 0.858 | 741 ms |
+
+- The reranker did not help, so it is off. Results never cross snapshots:
+  `tests/unit/test_search.py`.

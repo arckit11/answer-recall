@@ -134,12 +134,18 @@ def selftest(
 
 
 @eval_app.command("search")
-def search_quality() -> None:
+def search_quality(
+    tune: Annotated[bool, typer.Option(help="Try other fusion settings instead")] = False,
+) -> None:
     """Compare keyword, vector, fused and reranked search on the dev questions. No GPU is needed."""
     from recall.evals import search_eval
     from recall.evals.cases import load_cases
     from recall.search.search import default_searcher
 
+    if tune:
+        for row in search_eval.tune(default_searcher(), load_cases("dev"))["tried"]:
+            typer.echo(json.dumps(row))
+        return
     search_eval.write(default_searcher(), load_cases("dev"), "dev", typer.echo)
 
 
