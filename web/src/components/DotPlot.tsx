@@ -39,7 +39,8 @@ export function DotPlot({ rows, title, axis, min, max, format }: Props) {
     interval: row.interval,
   }));
   const step = (max - min) / 4;
-  const ticks = [0, 1, 2, 3, 4].map((i) => (min + i * step) * 100);
+  // Rounded, or a tick reads 10.000000000000004.
+  const ticks = [0, 1, 2, 3, 4].map((i) => Math.round((min + i * step) * 1000) / 10);
 
   return (
     <figure className="panel">

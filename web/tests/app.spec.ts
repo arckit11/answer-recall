@@ -57,6 +57,8 @@ test("compare two runs and open a failure", async ({ page }) => {
   await page.getByLabel("Include scripted runs that used no real model").check();
   await page.getByRole("button", { name: "Compare runs" }).click();
   await expect(page.getByText(/Blocked: overall fell/)).toBeVisible();
+  for (const tick of await page.locator(".recharts-cartesian-axis-tick-value").allTextContents())
+    expect(tick).not.toMatch(/\.\d\d/);
   await page.getByRole("link", { name: /^mini-/ }).first().click();
   await expect(page.getByText("First failing step").first()).toBeVisible();
   await page.getByRole("button", { name: "Show the baseline beside it" }).click();
