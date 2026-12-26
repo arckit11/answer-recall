@@ -35,7 +35,7 @@ Caught <!-- claim:selftest.caught -->not measured<!-- /claim --> of
 
 <!-- claim:search.heldout_table -->not measured<!-- /claim -->
 
-GPU hours used so far: <!-- claim:gpu.hours -->3.9<!-- /claim -->.
+GPU hours used so far: <!-- claim:gpu.hours -->6.0<!-- /claim -->.
 
 ## Run it
 

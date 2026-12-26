@@ -71,6 +71,22 @@
       "reserved_hours": 0.85,
       "ended_at": "2026-12-26T03:13:43.103372+00:00",
       "gpu_hours": 0.3809
+    },
+    {
+      "id": "harness-a-1226-032009",
+      "purpose": "harness self-test (harness-a)",
+      "started_at": "2026-12-26T03:20:09.308084+00:00",
+      "reserved_hours": 7.18,
+      "ended_at": null,
+      "gpu_hours": null
+    },
+    {
+      "id": "harness-b-1226-032035",
+      "purpose": "harness self-test (harness-b)",
+      "started_at": "2026-12-26T03:20:35.791156+00:00",
+      "reserved_hours": 6.55,
+      "ended_at": null,
+      "gpu_hours": null
     }
   ]
 }
