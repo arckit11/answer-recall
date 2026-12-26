@@ -4,7 +4,7 @@
 |---|---|
 | 0. Preflight and skeleton | DONE (2026-12-26) |
 | 1. Corpus | DONE (2026-12-26) |
-| 2. Test set | TODO |
+| 2. Test set | DONE (2026-12-26) |
 | 3. Search | TODO |
 | 4. Agent | TODO |
 | 5. Harness | TODO |
@@ -40,3 +40,18 @@
   because resolving `skew`, `param` and feature gates per commit changes text when the version moves.
 - No unknown shortcodes remain. Ten random S3 sections were read beside their source: shortcodes had
   become readable text, code blocks were intact and nothing was missing from the parts compared.
+
+## Phase 2
+
+- Built by two Kaggle jobs (`reports/jobs/cases-*`, `pairs-*`), no infrastructure errors.
+- `recall cases validate`: 0 problems. All 330 items are `unreviewed`.
+- Counts and rejection reasons: `datasets/README.md`. Two-section questions fell short of the plan's
+  21 dev and 14 held-out, and held-out pairs are one short of 80. Nothing was padded.
+- Quality read (plan 6.3 step 7): Claude Code read 30 random dev cases against their sections and
+  judged 3 wrong: one asked about a character in the page's example, one had several right answers,
+  one expected the stage "removed" for a stable feature. That is not over the limit of 3, so nothing
+  was redrafted. This is not a human review.
+- The third turned out to be a cleaning bug: a removed feature gate was rendered as
+  "Feature state: removed". Fixed to match the website, and the database rebuilt. Draft jobs point
+  at sections by row id, which the rebuild renumbered; the finished job was remapped once by path and
+  heading, and `recall cases build` now refuses a database the job was not made from.

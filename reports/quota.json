@@ -13,16 +13,16 @@
       "purpose": "draft and check test questions",
       "started_at": "2026-12-25T22:40:32.157584+00:00",
       "reserved_hours": 2.91,
-      "ended_at": null,
-      "gpu_hours": null
+      "ended_at": "2026-12-26T00:33:34.099438+00:00",
+      "gpu_hours": 1.6953
     },
     {
       "id": "pairs-1225-224103",
       "purpose": "draft and check outdated-answer pairs",
       "started_at": "2026-12-25T22:41:03.207131+00:00",
       "reserved_hours": 4.43,
-      "ended_at": null,
-      "gpu_hours": null
+      "ended_at": "2026-12-26T00:36:05.754831+00:00",
+      "gpu_hours": 1.7718
     }
   ]
 }

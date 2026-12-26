@@ -6,6 +6,7 @@ python -m recall.jobs.worker job.json --out results.jsonl --host kaggle|local
 import argparse
 import json
 import os
+import re
 import subprocess
 import threading
 import time
@@ -156,6 +157,12 @@ def plumbing_searcher() -> Searcher:
     return Searcher(paths.db_path(), HashEmbedder(), OverlapReranker(), SearchConfig.load())
 
 
+def version_number(printed: str) -> str | None:
+    """`ollama --version` also prints warnings when no server is running yet."""
+    found = re.findall(r"\d+\.\d+\.\d+", printed)
+    return found[-1] if found else None
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("job", type=Path)
@@ -176,9 +183,8 @@ def main() -> None:
     if args.host == "kaggle":
         host = hosts.KaggleHost(models, args.out.parent / "ollama.log")
         meta["gpus"] = hosts.gpus()
-        meta["ollama_version"] = subprocess.run(
-            ["ollama", "--version"], capture_output=True, text=True
-        ).stdout.strip()
+        printed = subprocess.run(["ollama", "--version"], capture_output=True, text=True).stdout
+        meta["ollama_version"] = version_number(printed)
     elif args.host == "fake":
         from recall.llm.scripted import ScriptedAgent
 

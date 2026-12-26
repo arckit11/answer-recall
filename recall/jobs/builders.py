@@ -10,9 +10,12 @@ from recall.jobs.work import Data
 def cases() -> Data:
     from recall.evals import sample
 
-    items = sample.question_items(store.connect())
+    db = store.connect()
+    items = sample.question_items(db)
     return {
         "purpose": "draft and check test questions",
+        # Question items point at sections by row id, so the results only fit this database.
+        "layout": store.layout_hash(db),
         "stages": [
             {"name": "draft_question", "role": "draft", "handler": "draft_question",
              "items": items},

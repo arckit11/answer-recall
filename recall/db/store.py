@@ -1,5 +1,6 @@
 """The SQLite file: connection, schema and the section reads that other modules share."""
 
+import hashlib
 import json
 import sqlite3
 from dataclasses import dataclass, replace
@@ -92,6 +93,14 @@ def whole_section(db: sqlite3.Connection, snapshot: str, path: str, anchor: str)
 def snapshot_sections(db: sqlite3.Connection, snapshot: str) -> list[Section]:
     rows = db.execute(_SELECT + "WHERE s.snapshot_id = ? ORDER BY s.id", (snapshot,))
     return [_section(r) for r in rows]
+
+
+def layout_hash(db: sqlite3.Connection) -> str:
+    """Changes whenever a section row id could point at different text."""
+    digest = hashlib.sha256()
+    for row in db.execute("SELECT id, chunk_hash FROM section ORDER BY id"):
+        digest.update(f"{row[0]}:{row[1]};".encode())
+    return digest.hexdigest()[:16]
 
 
 def snapshot_ids(db: sqlite3.Connection) -> list[str]:

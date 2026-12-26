@@ -107,19 +107,18 @@ def gate_state(name: str, site: Site) -> str:
         return f"Feature state: not recorded (feature gate {name})."
     stage = gate["stages"][-1]
     kind, since = str(stage["stage"]), str(stage.get("fromVersion", ""))
-    if gate.get("removed"):
-        until = stage.get("toVersion")
-        end = f" to v{until}" if until else ""
-        return (
-            f"Feature state: removed. The {name} feature gate was {kind} from "
-            f"Kubernetes v{since}{end}."
-        )
     default = "enabled" if stage.get("defaultValue") is True else "disabled"
     locked = " and locked" if stage.get("locked") else ""
-    return (
+    text = (
         f"Feature state: Kubernetes v{since}, {kind}, {default} by default{locked} "
         f"(feature gate {name})."
     )
+    # The website shows only the last stage. That the gate is gone is also true, so it follows.
+    if gate.get("removed"):
+        until = stage.get("toVersion")
+        after = f" after Kubernetes v{until}" if until else ""
+        text += f" The feature gate has since been removed{after}."
+    return text
 
 
 def feature_state(args: list[str], named: dict[str, str], meta: dict[str, Any], site: Site) -> str:

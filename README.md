@@ -15,7 +15,7 @@ Deliberate breakages caught: <!-- claim:selftest.caught -->not measured<!-- /cla
 <!-- claim:selftest.run -->not measured<!-- /claim -->. False alarms on an unchanged agent:
 <!-- claim:selftest.false_alarms -->not measured<!-- /claim -->.
 
-Test cases reviewed by a person: <!-- claim:testset.reviewed -->not measured<!-- /claim -->.
+Test cases reviewed by a person: <!-- claim:testset.reviewed -->0 of 330<!-- /claim -->.
 
 ## Data and licence
 

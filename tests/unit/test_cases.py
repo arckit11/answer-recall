@@ -1,3 +1,4 @@
+import json
 import sqlite3
 from pathlib import Path
 
@@ -108,3 +109,21 @@ def test_whole_section_joins_parts_and_numbers_across_them(mini_db: sqlite3.Conn
     parts = store.section_parts(mini_db, "S3", row["path"], row["anchor"])
     whole = store.whole_section(mini_db, "S3", row["path"], row["anchor"])
     assert whole and len(whole.sentences) == sum(len(p.sentences) for p in parts)
+
+
+def test_a_draft_job_is_refused_after_the_database_is_rebuilt(
+    tmp_path: Path, mini_db_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from recall import paths
+    from recall.db import store
+    from recall.evals import build
+
+    monkeypatch.setenv("RECALL_DB", str(mini_db_path))
+    monkeypatch.setattr(paths, "DATA", tmp_path)
+    (tmp_path / "jobs").mkdir()
+    spec = tmp_path / "jobs" / "cases.spec.json"
+    spec.write_text(json.dumps({"layout": "from-another-database"}))
+    with pytest.raises(ValueError, match="rebuilt"):
+        build.load_job("cases")
+    spec.write_text(json.dumps({"layout": store.layout_hash(store.connect())}))
+    assert build.load_job("cases")[0]["layout"]

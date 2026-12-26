@@ -182,7 +182,11 @@ def fill(text: str) -> tuple[str, list[str]]:
         if name not in CLAIMS:
             problems.append(f"unknown claim {name}")
             return match[0]
-        right = value_of(name)
+        try:
+            right = value_of(name)
+        except ValueError as error:
+            problems.append(str(error))
+            return match[0]
         if found != right:
             problems.append(f"claim {name} does not match the reports")
         return f"{match[1]}{right}{match[4]}"

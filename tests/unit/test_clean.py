@@ -52,7 +52,10 @@ def test_feature_state_looks_up_the_feature_gate(site: clean.Site) -> None:
 
 
 def test_removed_and_missing_feature_gates_say_so(site: clean.Site) -> None:
-    assert "removed" in run('{{< feature-state feature_gate_name="Old" >}}', site)
+    removed = run('{{< feature-state feature_gate_name="Old" >}}', site)
+    # The stage comes first, as on the website, so a stable feature never reads as removed.
+    assert removed.strip().startswith("Feature state: Kubernetes v")
+    assert "removed" in removed
     assert "not recorded" in run('{{< feature-state feature_gate_name="Nope" >}}', site)
 
 

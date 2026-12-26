@@ -50,6 +50,11 @@ def load_job(name: str) -> tuple[Data, dict[str, dict[str, Data]]]:
     from recall.jobs.worker import read_results
 
     spec = json.loads((paths.DATA / "jobs" / f"{name}.spec.json").read_text())
+    if "layout" in spec and spec["layout"] != store.layout_hash(store.connect()):
+        raise ValueError(
+            f"the {name} job points at sections by row id and the database has been rebuilt "
+            "since; its results would be matched to the wrong text"
+        )
     return spec, read_results(manage.results_path(name))
 
 
