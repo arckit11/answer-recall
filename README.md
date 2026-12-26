@@ -86,7 +86,7 @@ The first run's table:
 | reranked | 0.907 [0.833, 0.972] | 0.991 [0.972, 1.000] | 0.779 [0.691, 0.863] | 872 ms |
 <!-- /claim -->
 
-GPU hours used so far: <!-- claim:gpu.hours -->10.6<!-- /claim -->.
+GPU hours used so far: <!-- claim:gpu.hours -->11.4<!-- /claim -->.
 
 ## Run it
 
