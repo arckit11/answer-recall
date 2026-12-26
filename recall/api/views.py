@@ -37,7 +37,14 @@ def reports() -> Path:
 
 
 def harness() -> S.Harness:
-    data = read_json(reports() / "selftest" / "summary.json")
+    out = _selftest(reports() / "selftest" / "summary.json")
+    earlier = _selftest(reports() / "selftest-1" / "selftest" / "summary.json")
+    out.first = None if earlier.reason and not earlier.mutants else earlier
+    return out
+
+
+def _selftest(path: Path) -> S.Harness:
+    data = read_json(path)
     if data is None:
         return S.Harness(reason="The self-test has not been run.")
     rows = [

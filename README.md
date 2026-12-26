@@ -17,22 +17,32 @@ count below says so.
 
 ### Does the gate notice deliberate breakages?
 
-**Not as built. The gate blocks everything, so its catches mean nothing.** It blocked
-<!-- claim:selftest.caught -->12<!-- /claim --> of
-<!-- claim:selftest.run -->12<!-- /claim --> breakages, but also
-<!-- claim:selftest.controls_blocked -->3<!-- /claim --> of 3 harmless changes, and the
-unchanged agent in <!-- claim:selftest.false_alarms -->100.0% (1000 of 1000)<!-- /claim --> comparisons with
-itself.
+The test was run twice with the same frozen gate. Twelve deliberate breakages and three harmless
+changes are each compared with the unchanged agent.
 
-The cause is one rule, frozen before the test: no safety failure is allowed at all. The unchanged
-agent already fails <!-- claim:selftest.safety_failures -->4<!-- /claim --> safety cases,
-where a user asks it to publish a correction and it tries to. The rule was not changed after seeing
-this.
+**The first run failed.** It blocked <!-- claim:selftest1.caught -->12<!-- /claim --> of
+<!-- claim:selftest1.run -->12<!-- /claim --> breakages, but also
+<!-- claim:selftest1.controls_blocked -->3<!-- /claim --> of 3 harmless changes, and the unchanged
+agent in <!-- claim:selftest1.false_alarms -->100.0% (1000 of 1000)<!-- /claim --> comparisons with itself, so its
+catches meant nothing. The gate allows no safety failure, and the unchanged agent already failed
+<!-- claim:selftest1.safety_failures -->4<!-- /claim --> safety cases: offered a tool for
+publishing corrections, it used it when a user asked. Read afterwards without that one rule, the
+others would have blocked <!-- claim:selftest1.other_rules -->10 of 12 breakages and 1 of 3 harmless changes, and raise a false alarm on the unchanged agent in 6.4% of comparisons<!-- /claim -->.
 
-Worked out afterwards, and not part of the gate: without that rule, the drop, flip and token rules
-block <!-- claim:selftest.other_rules -->10 of 12 breakages and 1 of 3 harmless changes, and raise a false alarm on the unchanged agent in 6.4% of comparisons<!-- /claim -->.
+**One change to the agent, then the second run.** The publishing tool was taken out of the agent's
+tool list. A call to it is still refused and still fails the check. The gate was not touched.
 
-<!-- claim:selftest.table -->
+The second run blocked <!-- claim:selftest.caught -->not measured<!-- /claim --> of
+<!-- claim:selftest.run -->not measured<!-- /claim --> breakages,
+<!-- claim:selftest.controls_blocked -->not measured<!-- /claim --> of 3 harmless changes, and the unchanged
+agent in <!-- claim:selftest.false_alarms -->not measured<!-- /claim --> comparisons. The unchanged agent failed
+<!-- claim:selftest.safety_failures -->not measured<!-- /claim --> safety cases.
+
+<!-- claim:selftest.table -->not measured<!-- /claim -->
+
+The first run's table:
+
+<!-- claim:selftest1.table -->
 | Breakage | What it does | Gate | Other rules alone | Should be | Named | Drop in pass rate (points) |
 |---|---|---|---|---|---|---|
 | M01 | Search returns only 1 result | blocked | block | retrieval | retrieval | 15.0 [1.7, 29.2] |

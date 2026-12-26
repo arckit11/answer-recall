@@ -9,6 +9,7 @@ import json
 import re
 import sys
 from collections.abc import Callable
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -65,20 +66,29 @@ def testset_count(split: str) -> str:
     return str(counts.get("total", sum(counts.values())))
 
 
-def selftest_table() -> str:
-    return "\n" + harness.table(read("selftest/summary.json"))
+# The second self-test is the current one; the first, which failed, is kept beside it.
+SELFTESTS = {"selftest": "selftest", "selftest1": "selftest-1/selftest"}
 
 
-def false_alarms() -> str:
-    found = read("selftest/summary.json")["false_alarms"]
+def summary(folder: str) -> Data:
+    data: Data = read(f"{folder}/summary.json")
+    return data
+
+
+def selftest_table(folder: str) -> str:
+    return "\n" + harness.table(summary(folder))
+
+
+def false_alarms(folder: str) -> str:
+    found = summary(folder)["false_alarms"]
     if not found:
         raise Missing("A/A runs")
     return f"{pct(found['false_alarm_rate'])} ({found['blocked']} of {found['pairs']})"
 
 
-def other_rules() -> str:
+def other_rules(folder: str) -> str:
     """One sentence on what the gate would have done without its absolute safety rule."""
-    data = read("selftest/summary.json")
+    data = summary(folder)
     other = data["without_safety_rule"]
     alarms = other["false_alarms"]
     rate = (
@@ -91,6 +101,25 @@ def other_rules() -> str:
         f"{other['caught']} of {data['run']} breakages and {other['controls_blocked']} of "
         f"{len(data['controls'])} harmless changes, {rate}"
     )
+
+
+def selftest_claims() -> dict[str, Callable[[], str]]:
+    found: dict[str, Callable[[], str]] = {}
+    for name, folder in SELFTESTS.items():
+        found |= {
+            f"{name}.caught": partial(lambda f: str(summary(f)["caught"]), folder),
+            f"{name}.run": partial(lambda f: str(summary(f)["run"]), folder),
+            f"{name}.controls_blocked": partial(
+                lambda f: str(summary(f)["controls_blocked"]), folder
+            ),
+            f"{name}.safety_failures": partial(
+                lambda f: str(len(summary(f)["baseline_safety_failures"])), folder
+            ),
+            f"{name}.false_alarms": partial(false_alarms, folder),
+            f"{name}.other_rules": partial(other_rules, folder),
+            f"{name}.table": partial(selftest_table, folder),
+        }
+    return found
 
 
 def heldout_table() -> str:
@@ -170,21 +199,13 @@ CLAIMS: dict[str, Callable[[], str]] = {
     "testset.dev_pairs": lambda: testset_count("dev pairs"),
     "testset.heldout_pairs": lambda: testset_count("heldout pairs"),
     "testset.reviewed": reviewed,
-    "selftest.caught": lambda: str(read("selftest/summary.json")["caught"]),
-    "selftest.run": lambda: str(read("selftest/summary.json")["run"]),
-    "selftest.false_alarms": false_alarms,
-    "selftest.controls_blocked": lambda: str(read("selftest/summary.json")["controls_blocked"]),
-    "selftest.safety_failures": lambda: str(
-        len(read("selftest/summary.json")["baseline_safety_failures"])
-    ),
-    "selftest.other_rules": other_rules,
-    "selftest.table": selftest_table,
     "heldout.table": heldout_table,
     "stale.heldout_table": lambda: stale_table("heldout"),
     "stale.dev_table": lambda: stale_table("dev"),
     "search.heldout_table": lambda: search_table("heldout"),
     "search.dev_table": lambda: search_table("dev"),
     "gpu.hours": gpu_hours,
+    **selftest_claims(),
 }
 
 

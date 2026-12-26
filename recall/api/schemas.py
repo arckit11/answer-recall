@@ -67,6 +67,7 @@ class Harness(BaseModel):
     other_rules_caught: int = 0
     other_rules_false_alarms: FalseAlarms | None = None
     baseline_safety_failures: list[str] = []
+    first: "Harness | None" = None  # the earlier self-test, kept and shown although it failed
 
 
 class Heldout(BaseModel):
