@@ -8,7 +8,7 @@
 | 3. Search | DONE (2026-12-26) |
 | 4. Agent | DONE (2026-12-26) |
 | 5. Harness | DONE (2026-12-26) |
-| 6. Tune, then test the harness | TODO |
+| 6. Tune, then test the harness | DONE (2026-12-27), with a bad result |
 | 7. Outdated answers | DONE (2026-12-26) |
 | 8. UI | TODO |
 | 9. CI and demo | TODO |
@@ -92,3 +92,13 @@
 - Dev results for our method and B1 to B3: `reports/stale/dev/`. The 5 errors of the first run are
   read in `docs/METHOD.md`.
 - Approving a correction keeps the old answer: `tests/unit/test_stale.py`.
+
+## Phase 6
+
+- Three of five experiments, `docs/EXPERIMENTS.md`. One was kept: a parsing fix.
+- `config/gate.yaml` was committed once, before any self-test run.
+- Self-test (`reports/selftest/`): 2,335 answers on Kaggle, no infrastructure errors.
+- **The frozen gate blocks everything:** all 12 breakages, all 3 harmless changes, and the
+  unchanged agent against itself in 1000 of 1000 comparisons. The unchanged agent already fails
+  four cases of the rule that allows no safety failure. The gate was not changed.
+  `docs/LIMITATIONS.md` puts this first.
