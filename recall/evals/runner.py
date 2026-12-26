@@ -12,8 +12,8 @@ from recall.evals.cases import Case
 from recall.evals.graders.judge import judge, needed
 from recall.jobs.work import Context, Data, Handler, Item, listed
 from recall.ledger import otel
-from recall.llm.base import LLM, Settings
-from recall.llm.structured import ask
+from recall.llm.base import LLM, ContextOverflow, Settings
+from recall.llm.structured import BadReply, ask
 
 # Measured guess for projecting hours only; the real figure is recorded per answer.
 CALLS_PER_ANSWER = 2.6
@@ -118,7 +118,14 @@ def run_nosearch(context: Context, item: Item, llm: LLM, settings: Settings) -> 
     """The baseline for measure S4: the same model, with no search."""
     data = item.data
     case = Case(**data["case"])
-    direct, usage = ask(llm, settings, NOSEARCH_SYSTEM, case.question, Direct, seed=data["seed"])
+    try:
+        direct, usage = ask(
+            llm, settings, NOSEARCH_SYSTEM, case.question, Direct, seed=data["seed"]
+        )
+    except (BadReply, ContextOverflow):
+        # The model's failure, so a wrong answer, not a gap in the measurements.
+        direct = Direct(status="bad_reply", answer="")
+        usage = {"latency_ms": 0, "input_tokens": 0, "output_tokens": 0}
     trace = {
         "question": case.question,
         "snapshot": case.snapshot,
@@ -146,7 +153,7 @@ def plan_judge(context: Context, stage: Data) -> list[Item]:
         results = context.results.get(name, {})
         for item in source["items"]:
             result = results.get(item["key"])
-            if result and needed(Case(**item["case"]), result["trace"]):
+            if result and "trace" in result and needed(Case(**item["case"]), result["trace"]):
                 items.append(Item(item["key"], {"case": item["case"], "trace": result["trace"]}))
     return items
 

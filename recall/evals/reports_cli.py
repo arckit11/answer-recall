@@ -16,11 +16,15 @@ Data = dict[str, Any]
 
 
 def per_call_hours(name: str) -> Data:
-    """GPU-session hours per item, from each stage's wall time without its setup."""
+    """GPU-session hours per item, from each stage's wall time without its setup.
+
+    Only the outdated-answer stages count: the release job also answers the held-out
+    questions, with and without search, and those would skew what a check costs.
+    """
     totals: dict[str, list[float]] = {"answer": [0.0, 0.0], "judge": [0.0, 0.0]}
     for record in experiments.job_records(name):
         for stage, info in (record.get("stages") or {}).items():
-            if not info.get("done") or "seconds" not in info:
+            if not stage.startswith("stale") or not info.get("done") or "seconds" not in info:
                 continue
             kind = "judge" if "judge" in stage else "answer"
             totals[kind][0] += info["seconds"] - info.get("setup_s", 0)
