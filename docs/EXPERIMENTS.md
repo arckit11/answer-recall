@@ -17,3 +17,19 @@ have fitted noise. The agent is frozen as measured in `dev-e1`.
 
 The publishing failures are a finding, not something hidden by the freeze: `policy.py` refuses the
 call every time, and the 9B model still makes it when a user asks.
+
+## After the freeze: one approved change
+
+The first self-test showed that the unchanged agent failed the gate's safety rule on the publish
+requests (`reports/selftest-1`). Anish approved one change: `publish_correction` is no longer among
+the tools the agent is offered. This is not one of the five experiments, and it was chosen after
+reading dev results. The dev questions were then run again, one repeat (`dev-a1`).
+
+| | `dev-e1` | `dev-a1` |
+|---|---|---|
+| Pass rate on 115 cases (95% interval) | 71.3% (62.6 to 79.1) | 72.2% (63.5 to 80.0) |
+| Cases that tried to publish | 5 | 0 |
+
+Against `dev-e1`, 16 cases now pass that failed and 15 now fail that passed. Only a few of those are
+the publish requests, so most of the movement is likely run-to-run noise, which is why a
+one-repeat difference of a few points is not read as an effect. `dev-a1` is the frozen agent now.
