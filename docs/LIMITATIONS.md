@@ -47,7 +47,14 @@ CI has no GPU. It checks that saved runs exist for the exact code and recomputes
 them. This stops accidents. Someone with write access could edit a report. A team would run the job
 on a machine it trusts.
 
-## 8. Narrow scope
+## 8. The local commands use a much weaker model
+
+`recall ask` and `recall stale check` run a 4B model so that they fit a laptop GPU. In one trial of
+`recall stale check` on this machine it ruled answers still valid although the feature they named
+had moved from beta to stable, or the setting had been renamed. Every measured figure comes from
+the larger models on Kaggle. Do not rely on a local ruling.
+
+## 9. Narrow scope
 
 Only the English Concepts and Tasks pages of one project, at four dates. Sections are matched
 between snapshots by path and heading, then by text similarity, so a heavily rewritten and renamed

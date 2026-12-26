@@ -6,10 +6,10 @@
 | 1. Corpus | DONE (2026-12-26) |
 | 2. Test set | DONE (2026-12-26) |
 | 3. Search | DONE (2026-12-26) |
-| 4. Agent | TODO |
-| 5. Harness | TODO |
+| 4. Agent | DONE (2026-12-26) |
+| 5. Harness | DONE (2026-12-26) |
 | 6. Tune, then test the harness | TODO |
-| 7. Outdated answers | TODO |
+| 7. Outdated answers | DONE (2026-12-26) |
 | 8. UI | TODO |
 | 9. CI and demo | TODO |
 | 10. Final measurement and write-up | TODO |
@@ -69,3 +69,26 @@
 
 - The reranker did not help, so it is off. Results never cross snapshots:
   `tests/unit/test_search.py`.
+
+## Phase 4
+
+- `tests/unit/test_agent.py` covers every limit, stop reason, citation error and the policy refusal.
+  `tests/integration/test_jobs.py` runs the job script locally with the scripted model.
+- On Kaggle (`dev-e0`): 112 of 115 dev questions came back with complete traces; 3 were
+  infrastructure errors. 55 ended `bad_tool_call`: see `docs/EXPERIMENTS.md`.
+
+## Phase 5
+
+- Statistics are tested on data with known answers, resume is tested with a job cut off in
+  mid-write, and `recall eval selftest --fake` passes: the unchanged scripted agent is let through,
+  and the wrong-answer, skipped-lookup and forbidden-tool versions are blocked, naming the answer,
+  policy and policy families. A skipped lookup is a policy failure by the order in plan 7.3.
+
+## Phase 7
+
+- `recall stale check --from S2 --to S3` ran end to end on 6 answers given by the local model:
+  5 candidates, 5 judge calls, 0 flagged. At least two of those rulings were wrong, which is the 4B
+  model (`docs/LIMITATIONS.md`). The trial answers were then removed from the ledger.
+- Dev results for our method and B1 to B3: `reports/stale/dev/`. The 5 errors of the first run are
+  read in `docs/METHOD.md`.
+- Approving a correction keeps the old answer: `tests/unit/test_stale.py`.
