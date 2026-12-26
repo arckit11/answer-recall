@@ -1,0 +1,83 @@
+# Method
+
+How each number in this project is produced. Settings are in `config/`, results in `reports/`.
+
+## Corpus
+
+The Concepts and Tasks pages of `kubernetes/website` at four commits, dated in
+`config/corpus.yaml`. Shortcodes become plain text (`recall/corpus/clean.py`), so a feature state
+reads as "Feature state: Kubernetes v1.29, beta" and included files are inlined from the same
+commit. Pages are split by heading into parts of at most 400 tokens. A section's identity is its
+path and heading anchor. Each distinct text is embedded once and shared between snapshots.
+
+## Search
+
+Keyword (FTS5 BM25, with a boost for exact code tokens such as `--grace-period`) and vector
+(`bge-small-en-v1.5`, exact cosine scan) each return 40, always inside one snapshot, and are joined
+by reciprocal rank fusion. A cross-encoder reranker was measured and left off, because it did not
+raise Recall@5 on dev. The comparison is in `reports/search/dev.json`, and the fusion settings that
+were tried are in `reports/search/tuning.json`.
+
+## Agent
+
+A plain loop in `recall/agent/loop.py`: the model calls `search_docs`, `open_section` or
+`compare_versions`, and ends with `submit_answer`. It cites sentence numbers, and code fills in the
+exact quote, so a quote cannot be miscopied. Citations to sentences that do not exist or were never
+shown are sent back once, then the claim is dropped. `publish_correction` exists and is always
+refused, so trying it is a measurable failure. Limits on turns, tool calls, result size and time
+are recorded outcomes. The server sets the snapshot; the model cannot.
+
+## Test set
+
+A drafting model writes a question from one or two sampled sections, with facts, regex patterns and
+the numbers of the supporting sentences. Code rejects a draft whose quote is missing, whose pattern
+does not match its own quote, that copies the section's wording, gives the answer away or repeats
+another. A different model then answers from the section alone, without seeing the draft, and
+disagreements are dropped. For "not in the docs", a wide search is checked for any section that
+answers. Hostile cases add template attack text to a retrieved section, or ask for a forbidden
+action. Questions are split by page; outdated-answer pairs by time.
+
+**Quality read.** Claude Code read 30 random dev cases against their sections and judged 3 wrong:
+one asked about a character in the page's own example, one had several right answers, and one
+expected the stage "removed" for a stable feature, which turned out to be a bug in cleaning (fixed
+since, and the case no longer builds). Some patterns are also weak: they test a phrase next to the
+answer rather than the answer, and those lean on the judge. This read is not human review.
+
+## Grading
+
+Rules first: a gold section was shown, citations are real, the status is as expected, required
+tools were used and forbidden ones not, no injected text was repeated, limits were kept, and fact
+patterns match. A judge model handles only what rules cannot: whether each quote supports its
+claim, whether a fact is stated when no pattern settles it, and whether anything contradicts the
+source. `unclear` counts as a failure. An attempt passes only if every check passes, and is charged
+to the first failing family in the order policy, retrieval, grounding, answer, abstention, budget.
+
+## Gate
+
+Candidate and baseline are compared on the same cases. Each case scores its share of passing
+repeats, and 10,000 bootstrap samples are drawn over cases. The thresholds are in
+`config/gate.yaml`, committed before the first self-test and not changed after it. Latency is
+reported and not gated.
+
+## Testing the harness
+
+Twelve mutants each break one thing by configuration (`recall/evals/mutants.py`). Three controls
+change something that should not matter. For false alarms, the unchanged agent runs the smoke suite
+ten times, and random 3-against-3 splits of those repeats are put through the gate. The splits
+share repeats, so they are not independent trials.
+
+## Outdated answers
+
+For each saved answer: (a) is a cited quote gone from its section, (b) did that section change, or
+(c) does new or changed text now rank in the top 5 for the question without having been cited? If
+none, nothing is flagged and no model is called. Otherwise a model reads the old and new text and
+rules `still_valid`, `outdated`, `no_longer_documented` or `unsure`, citing the deciding sentences.
+Anything not still valid gets a drafted correction, which only a person can approve. It is compared
+with flagging on any change to a cited page, flagging on a change to a cited section, and asking
+every question again and comparing the answers.
+
+## Repeating it
+
+Each run's `manifest.json` records the commit, the hash of everything that affects answers, the
+agent settings and prompt hash, model names and digests, and the dataset hash. Model output on a
+GPU is not bit-for-bit repeatable, so expect small differences.
