@@ -12,7 +12,8 @@ build/
 access_token
 kaggle.json
 .claude/settings.local.json
-data/
+# The local database and downloads. web/demo/data is the committed demo and is not this.
+/data/
 *.db-journal
 *.tmp
 test-results/

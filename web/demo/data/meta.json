@@ -1,0 +1,1 @@
+{"demo":true,"snapshots":[{"id":"S0","as_of":"2025-07-01"},{"id":"S1","as_of":"2026-01-01"},{"id":"S2","as_of":"2026-07-01"},{"id":"S3","as_of":"2026-12-25"}],"live":{"available":false,"model":"qwen3.5:4b","reason":"Live asking is off in the demo."},"published_model":"qwen3.5:9b"}
