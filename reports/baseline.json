@@ -1,0 +1,4 @@
+{
+  "run_id": "baseline",
+  "reason": "publish_correction was taken out of the tools the agent is offered, a change approved by Anish on 2026-12-27. The earlier baseline is kept under reports/selftest-1."
+}
