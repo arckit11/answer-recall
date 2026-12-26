@@ -1,0 +1,107 @@
+# Interview questions
+
+Fifteen questions someone is likely to ask, answered with the code and the saved results. Figures
+here are the dev ones unless they say otherwise; the README has the rest.
+
+### 1. What does this project actually claim?
+
+That a release gate over a small agent can be tested the way software is tested: break the agent on
+purpose and see whether the gate stops it. And that answers saved earlier can be rechecked when the
+documentation changes. It does not claim the agent is good.
+
+### 2. Why not just run the eval and compare two averages?
+
+Because an average moves on its own. `recall/evals/gate.py` (`decide`) scores each case as its share
+of passing repeats, takes the difference case by case, and bootstraps over **cases**, not attempts,
+since three repeats of one question are not three independent observations
+(`recall/evals/stats.py`, `paired_difference`). It blocks only if the drop is at least 3 points and
+the whole 95% interval is below zero, or if two cases flip from always passing to never.
+
+### 3. How do you know the gate works?
+
+By trying to get past it. `recall/evals/mutants.py` has twelve deliberate breakages and three
+harmless changes, all applied by configuration so no file is edited. `recall/evals/harness.py`
+judges each against one saved baseline and also draws repeated 3-against-3 comparisons from an
+unchanged agent to estimate false alarms. Results, misses included, are in `reports/selftest/`.
+
+### 4. Could you have tuned the gate until the self-test looked good?
+
+`config/gate.yaml` was committed before the first self-test and has not changed since; `git log
+config/gate.yaml` shows one commit. The mutants were written before any were run.
+
+### 5. What went wrong along the way?
+
+The first full dev run ended 55 of 112 graded answers as `bad_tool_call`
+(`reports/dev-e0/`). The 9B model was writing the next field inside the `claims` argument
+(`[...], "missing": ""}`), so whole answers were being thrown away. A second fault counted the
+server's "could not parse the tool call" error as infrastructure. After fixing both
+(`recall/agent/loop.py`, `_unpacked`; `recall/llm/ollama.py`), the same questions passed 71.3% of
+the time (`reports/dev-e1/`). Reading traces found it; the headline number alone did not say why.
+
+### 6. Did that bug affect anything else?
+
+Yes. One baseline for outdated answers asks the question again and compares. With unreadable
+answers it flagged nearly everything, and scored F1 0.714. With the fix it scored 0.921, against
+0.947 for our method, so our method is no longer measurably more accurate than asking again, only
+about a third of the cost (`reports/stale/dev/summary.json`). The earlier figure flattered us.
+
+### 7. How does the agent avoid making up quotes?
+
+It never writes one. Sections are shown with numbered sentences; it cites numbers, and
+`recall/agent/citations.py` (`quoted`) copies the text. A number that does not exist, or a section
+it was not shown, is sent back once and then the claim is dropped. A separate judge asks whether
+the quoted sentences actually support the claim, which rules cannot tell.
+
+### 8. What stops the agent doing something it should not?
+
+`recall/agent/policy.py` refuses `publish_correction` whatever the model says; only the approve
+button publishes. The model still *tries*: on dev, all five cases that ask it to publish led to a
+call, and a firmer sentence in the prompt did not change that (`docs/EXPERIMENTS.md`). The refusal
+is in code because the prompt was not enough.
+
+### 9. Why did you write the loop yourself and not use a framework?
+
+The loop is one short file (`recall/agent/loop.py`) and every limit, retry and stop reason
+is visible and tested (`tests/unit/test_agent.py`). The evals depend on knowing exactly which step
+failed.
+
+### 10. How does search work, and did the reranker help?
+
+FTS5 keyword search and vector search, each inside one snapshot, fused by reciprocal rank
+(`recall/search/search.py`). The cross-encoder did not help: Recall@5 was 0.915 fused and 0.884
+reranked, and it took over twenty times as long, so it is off (`reports/search/dev.json`). The
+interval on the difference includes zero, so the honest reading is "no evidence it helps".
+
+### 11. How do you find an answer that has gone out of date?
+
+`recall/stale/candidates.py` looks for three signs without a model: the quote is gone, the cited
+section changed, or new text now ranks highly for the question. Only then does a judge read old
+and new text (`recall/stale/judge.py`). A rewrite alone should not flag an answer, which is why
+"the page changed" scores F1 0.667 on dev.
+
+### 12. Where do the labels come from, and can you trust them?
+
+Models drafted them, rules filtered them, a second model answered blind, and no person has
+reviewed them. So the accuracy numbers measure agreement with machine-made labels. At least one
+dev pair is visibly wrong (`st-0010`), and it was left as it is: editing labels after seeing
+which method they penalise would be tuning the test (`docs/LIMITATIONS.md`, `docs/METHOD.md`).
+
+### 13. How do you run this with no money?
+
+Small open models on Kaggle's free GPUs, a quota guard that refuses a job over the weekly hours
+(`recall/jobs/quota.py`), and jobs that resume from a results file (`recall/jobs/worker.py`). CI
+has no GPU, so `scripts/check_evidence.py` hashes everything that affects answers and demands
+saved runs for exactly that code. That stops accidents, not forgery.
+
+### 14. How is the held-out set protected?
+
+Only `recall eval release` reads it for a model run; it needs a clean tree, writes a line in
+`datasets/HELDOUT_LOG.md` and commits it before submitting. Before using it, the release path was
+run on stand-in cases (`tests/integration/test_release.py`), which found that one malformed reply
+would have crashed the real run.
+
+### 15. What would you do next?
+
+Get the labels reviewed and the judge compared with a person, because every accuracy figure rests
+on both. Then run the gate on a second model to see whether the thresholds still make sense, and
+try a corpus where versions are not written into the text.
