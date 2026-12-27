@@ -7,6 +7,9 @@ import { get, type Results as Data } from "../lib/api";
 import { count, day, percent, percentRange, pointRange, points, words } from "../lib/format";
 import { Scroll } from "../components/Scroll";
 
+/** Success measure S2 of the build plan, set before anything was measured. */
+const FALSE_ALARM_TARGET = 0.05;
+
 export function Results() {
   const query = useQuery({ queryKey: ["results"], queryFn: () => get<Data>("/api/results") });
   return (
@@ -62,6 +65,18 @@ function Harness({ data }: { data: Data["harness"] }) {
           "False alarms on an unchanged agent: not measured."
         )}
       </p>
+      {data.first && (
+        <p className="small muted max-w-[72ch]">
+          This is the second run. The agent was changed after the first one failed (below), so it is
+          not a blind test.
+        </p>
+      )}
+      {sound && alarms && alarms.rate > FALSE_ALARM_TARGET && (
+        <p className="small text-caution max-w-[72ch]">
+          False alarms are above the {percent(FALSE_ALARM_TARGET)} the plan aimed for, so a block is
+          a reason to look and not proof of a breakage.
+        </p>
+      )}
       {data.reason && <p className="small muted">{data.reason}</p>}
       <Scroll label="Breakages table">
         <table className="table">

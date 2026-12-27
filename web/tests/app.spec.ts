@@ -114,3 +114,21 @@ test("a long run description does not push a narrow screen sideways", async ({ p
   );
   expect(overflow).toBe(0);
 });
+
+test("a rerun self-test says it is not blind and owns up to false alarms", async ({ page }) => {
+  await page.route("**/api/results", async (route) => {
+    const body = await (await route.fetch()).json();
+    const run = {
+      mutants: [{ id: "M01", what: "Stand-in breakage", caught: true, other_rules_verdict: "block" }],
+      controls: [{ id: "N1", what: "Stand-in harmless change", verdict: "pass", other_rules_verdict: "pass" }],
+      false_alarms: { rate: 0.2, blocked: 2, pairs: 10, note: "Stand-in." },
+      caught: 1,
+      run: 1,
+      total: 1,
+    };
+    await route.fulfill({ json: { ...body, harness: { ...run, first: run } } });
+  });
+  await page.goto("/");
+  await expect(page.getByText("it is not a blind test")).toBeVisible();
+  await expect(page.getByText(/False alarms are above the .* the plan aimed for/)).toBeVisible();
+});
