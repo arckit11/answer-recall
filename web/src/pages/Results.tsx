@@ -1,14 +1,21 @@
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { Link } from "react-router";
 
+import { BreakageStrip, FalseAlarmMeter, outcome } from "../components/Breakages";
+import { CompareBars } from "../components/CompareBars";
+import { Segmented, SortHeader, useSort } from "../components/Controls";
 import { IntervalBar, Scale } from "../components/Interval";
 import { Load, NotMeasured } from "../components/States";
 import { Mark } from "../components/Verdict";
-import { get, type Results as Data } from "../lib/api";
+import { get, type Results as Data, type Runs } from "../lib/api";
 import { count, day, percent, percentRange, pointRange, points, words } from "../lib/format";
 import { Scroll } from "../components/Scroll";
 
 /** Success measure S2 of the build plan, set before anything was measured. */
 const FALSE_ALARM_TARGET = 0.05;
+
+const fixed = (value: number) => value.toFixed(3);
 
 const splitName = (split?: string | null) => (split === "heldout" ? "held-out" : split);
 
@@ -24,6 +31,7 @@ export function Results() {
       <Load query={query} what="the results">
         {(data) => (
           <>
+            <Jump />
             <Harness data={data.harness} />
             {data.harness.first && <FirstSelfTest data={data.harness.first} />}
             <Heldout data={data.heldout} />
@@ -37,9 +45,37 @@ export function Results() {
   );
 }
 
+const SECTIONS = [
+  ["harness", "Breakages"],
+  ["heldout", "Agent"],
+  ["stale", "Doc changes"],
+  ["search", "Search"],
+  ["method", "Method"],
+] as const;
+
+const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const show = (id: string, block: ScrollLogicalPosition = "start") =>
+  document.getElementById(id)?.scrollIntoView({ block, behavior: still() ? "auto" : "smooth" });
+
+/** Buttons, not "#" links: the public demo routes after the "#". */
+function Jump() {
+  return (
+    <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Jump to">
+      {SECTIONS.map(([id, name]) => (
+        <button key={id} type="button" className="button small" onClick={() => show(id)}>
+          {name}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function Harness({ data }: { data: Data["harness"] }) {
-  const mutants = data.mutants ?? [];
-  if (mutants.length === 0) {
+  const [run, setRun] = useState<"now" | "first">("now");
+  const first = data.first ?? null;
+  const shown = run === "first" && first ? first : data;
+  if ((data.mutants ?? []).length === 0) {
     return (
       <section aria-labelledby="harness">
         <h2 id="harness">Deliberate breakages</h2>
@@ -47,13 +83,60 @@ function Harness({ data }: { data: Data["harness"] }) {
       </section>
     );
   }
+  return (
+    <section aria-labelledby="harness">
+      <h2 id="harness">Deliberate breakages</h2>
+      {first && (
+        <div className="mb-3">
+          <Segmented
+            label="Self-test run"
+            value={run}
+            onChange={setRun}
+            options={[
+              ["now", "Second run"],
+              ["first", "First run, which failed"],
+            ]}
+          />
+        </div>
+      )}
+      <SelfTest key={run} data={shown} rerun={run === "now" && first != null} linked={run === "now"} />
+    </section>
+  );
+}
+
+type Mutants = NonNullable<Data["harness"]["mutants"]>;
+
+function SelfTest({
+  data,
+  rerun,
+  linked,
+}: {
+  data: Data["harness"];
+  rerun: boolean;
+  linked: boolean;
+}) {
+  const [selected, setSelected] = useState<string | null>(null);
+  const mutants: Mutants = data.mutants ?? [];
+  // Only a breakage whose run is saved gets a link to its comparison.
+  const runs = useQuery({ queryKey: ["runs", false], queryFn: () => get<Runs>("/api/runs") });
+  const saved = new Set(linked ? runs.data?.runs.map((r) => r.id) : []);
+  const baseline = runs.data?.baseline;
+  const { sorted, sort, toggle } = useSort(mutants, {
+    id: (m) => m.id,
+    result: (m) => (m.caught ? 1 : 0),
+    drop: (m) => m.drop?.value,
+  });
   const min = Math.min(0, ...mutants.map((m) => Math.floor((m.drop?.low ?? 0) * 10) / 10));
   const alarms = data.false_alarms;
   // A block is only a catch if harmless changes get through.
   const sound = !(data.controls ?? []).some((c) => c.verdict === "block");
+  const chosen = mutants.find((m) => m.id === selected);
+  const choose = (id: string) => {
+    setSelected(id);
+    show(`row-${id}`, "nearest");
+  };
   return (
-    <section aria-labelledby="harness">
-      <h2 id="harness">Deliberate breakages</h2>
+    <>
       <Verdict data={data} />
       <p className="text-[17px]">
         {sound ? "Caught" : "Blocked"} <strong>{data.caught}</strong> of {data.run} breakages
@@ -67,7 +150,8 @@ function Harness({ data }: { data: Data["harness"] }) {
           "False alarms on an unchanged agent: not measured."
         )}
       </p>
-      {data.first && (
+      {alarms && <FalseAlarmMeter rate={alarms.rate} target={FALSE_ALARM_TARGET} />}
+      {rerun && (
         <p className="small muted max-w-[72ch]">
           This is the second run. The agent was changed after the first one failed (below), so it is
           not a blind test.
@@ -80,34 +164,62 @@ function Harness({ data }: { data: Data["harness"] }) {
         </p>
       )}
       {data.reason && <p className="small muted">{data.reason}</p>}
+      <BreakageStrip mutants={mutants} sound={sound} selected={selected} onSelect={choose} />
+      <p role="status" className="small min-h-10">
+        {chosen ? (
+          <>
+            <strong>{chosen.id}</strong>: {chosen.what}. {outcome(chosen, sound)[1]}
+            {chosen.caught && chosen.named ? ` by the ${words(chosen.named)} check` : ""}.{" "}
+            {saved.has(chosen.id) && baseline && (
+              <Link
+                to={`/runs/compare?${new URLSearchParams({ a: baseline, b: chosen.id })}`}
+              >
+                See what broke
+              </Link>
+            )}
+          </>
+        ) : (
+          <span className="muted">Choose a breakage to find it in the table.</span>
+        )}
+      </p>
       <Scroll label="Breakages table">
         <table className="table">
           <thead>
             <tr>
-              <th scope="col">Breakage</th>
-              <th scope="col">Result</th>
+              <SortHeader name="id" sort={sort} toggle={toggle}>
+                Breakage
+              </SortHeader>
+              <SortHeader name="result" sort={sort} toggle={toggle}>
+                Result
+              </SortHeader>
               <th scope="col">Other rules alone</th>
               <th scope="col">Check that named it</th>
-              <th scope="col" className="num">
+              <SortHeader name="drop" sort={sort} toggle={toggle} num>
                 Drop in pass rate, points [95%]
-              </th>
+              </SortHeader>
               <th scope="col">
                 <Scale min={min} max={1} unit="" />
               </th>
             </tr>
           </thead>
           <tbody>
-            {mutants.map((m) => (
-              <tr key={m.id}>
+            {sorted.map((m) => (
+              <tr key={m.id} id={`row-${m.id}`} className={selected === m.id ? "chosen" : undefined}>
                 <th scope="row">
-                  <span className="mono">{m.id}</span> {m.what}
+                  {saved.has(m.id) && baseline ? (
+                    <Link
+                      to={`/runs/compare?${new URLSearchParams({ a: baseline, b: m.id })}`}
+                      className="mono"
+                    >
+                      {m.id}
+                    </Link>
+                  ) : (
+                    <span className="mono">{m.id}</span>
+                  )}{" "}
+                  {m.what}
                 </th>
                 <td>
-                  {m.caught ? (
-                    <Mark tone={sound ? "good" : "warn"} label={sound ? "Caught" : "Blocked"} />
-                  ) : (
-                    <Mark tone="bad" label="Missed" />
-                  )}
+                  <Mark tone={outcome(m, sound)[0]} label={outcome(m, sound)[1]} />
                 </td>
                 <td>{words(m.other_rules_verdict)}</td>
                 <td>{m.caught && m.named ? words(m.named) : "—"}</td>
@@ -156,7 +268,7 @@ function Harness({ data }: { data: Data["harness"] }) {
         </>
       )}
       {alarms && <p className="small muted mt-2">{alarms.note}</p>}
-    </section>
+    </>
   );
 }
 
@@ -258,12 +370,45 @@ function Heldout({ data }: { data: Data["heldout"] }) {
 
 function Stale({ data }: { data: Data["stale"] }) {
   const methods = data.methods ?? [];
+  const { sorted, sort, toggle } = useSort(methods, {
+    method: (m) => m.label,
+    f1: (m) => m.f1?.value,
+    precision: (m) => m.precision?.value,
+    recall: (m) => m.recall?.value,
+    calls: (m) => m.model_calls_per_1000,
+  });
   return (
     <section aria-labelledby="stale">
       <h2 id="stale">What happens when the docs change</h2>
       {methods.length === 0 ? (
         <NotMeasured reason={data.reason} />
       ) : (
+        <>
+        <CompareBars
+          label="Compare methods by"
+          metrics={[
+            { id: "f1", label: "F1", better: "higher", max: 1, format: percent },
+            { id: "precision", label: "Precision", better: "higher", max: 1, format: percent },
+            { id: "recall", label: "Recall", better: "higher", max: 1, format: percent },
+            {
+              id: "calls",
+              label: "Model calls",
+              better: "lower",
+              format: (v) => `${count(Math.round(v))} per 1,000`,
+            },
+          ]}
+          items={methods.map((m) => ({
+            id: m.id,
+            label: m.label,
+            emphasis: m.id === "ours",
+            values: {
+              f1: m.f1 ?? null,
+              precision: m.precision ?? null,
+              recall: m.recall ?? null,
+              calls: { value: m.model_calls_per_1000 },
+            },
+          }))}
+        />
         <Scroll label="Detection methods table">
           <table className="table">
             <caption>
@@ -272,23 +417,25 @@ function Stale({ data }: { data: Data["stale"] }) {
             </caption>
             <thead>
               <tr>
-                <th scope="col">Method</th>
-                <th scope="col" className="num">
+                <SortHeader name="method" sort={sort} toggle={toggle}>
+                  Method
+                </SortHeader>
+                <SortHeader name="f1" sort={sort} toggle={toggle} num>
                   F1 [95%]
-                </th>
-                <th scope="col" className="num">
+                </SortHeader>
+                <SortHeader name="precision" sort={sort} toggle={toggle} num>
                   Precision
-                </th>
-                <th scope="col" className="num">
+                </SortHeader>
+                <SortHeader name="recall" sort={sort} toggle={toggle} num>
                   Recall
-                </th>
-                <th scope="col" className="num">
+                </SortHeader>
+                <SortHeader name="calls" sort={sort} toggle={toggle} num>
                   Model calls per 1,000 answers
-                </th>
+                </SortHeader>
               </tr>
             </thead>
             <tbody>
-              {methods.map((m) => (
+              {sorted.map((m) => (
                 <tr key={m.id}>
                   <th scope="row">{m.label}</th>
                   <td className="num">
@@ -302,6 +449,7 @@ function Stale({ data }: { data: Data["stale"] }) {
             </tbody>
           </table>
         </Scroll>
+        </>
       )}
     </section>
   );
@@ -315,6 +463,28 @@ function Search({ data }: { data: Data["search"] }) {
       {modes.length === 0 ? (
         <NotMeasured reason={data.reason} />
       ) : (
+        <>
+        <CompareBars
+          label="Compare search by"
+          metrics={[
+            { id: "recall5", label: "Recall@5", better: "higher", max: 1, format: fixed },
+            { id: "recall20", label: "Recall@20", better: "higher", max: 1, format: fixed },
+            { id: "mrr", label: "MRR@10", better: "higher", max: 1, format: fixed },
+            { id: "ndcg", label: "nDCG@10", better: "higher", max: 1, format: fixed },
+            { id: "time", label: "Median time", better: "lower", format: (v) => `${Math.round(v)} ms` },
+          ]}
+          items={modes.map((m) => ({
+            id: m.mode,
+            label: words(m.mode),
+            values: {
+              recall5: m.recall_at_5,
+              recall20: m.recall_at_20,
+              mrr: m.mrr_at_10,
+              ndcg: m.ndcg_at_10,
+              time: { value: m.p50_ms },
+            },
+          }))}
+        />
         <Scroll label="Search comparison table">
           <table className="table">
             <caption>
@@ -355,6 +525,7 @@ function Search({ data }: { data: Data["search"] }) {
             </tbody>
           </table>
         </Scroll>
+        </>
       )}
     </section>
   );

@@ -287,8 +287,9 @@ def readme(result: Data) -> str:
         "",
         f"Drafted by `{DRAFTER}` from sampled sections, checked in code (quote exists, pattern "
         f"matches its quote, no repeats, answer not given away), then checked blind by "
-        f"`{CHECKER}`. Attack wording in hostile cases is a template written by Claude Code. "
-        "Written by `recall cases build`; the numbers are in `reports/testset/summary.json`.",
+        f"`{CHECKER}`. Attack wording in hostile cases is a template written by an AI coding "
+        "assistant. Written by `recall cases build`; the numbers are in "
+        "`reports/testset/summary.json`.",
         "",
         "## Counts",
         "",

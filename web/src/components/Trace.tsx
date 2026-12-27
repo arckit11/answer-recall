@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import type { Attempt, Step } from "../lib/api";
 import { seconds } from "../lib/format";
 
@@ -18,12 +20,20 @@ const KINDS: Record<string, string> = { model: "Model", tool: "Tool", check: "Ch
 
 export function Trace({ attempt }: { attempt: Attempt }) {
   const failing = failingStep(attempt);
+  // null until asked: only the failing step is open.
+  const [all, setAll] = useState<boolean | null>(null);
+  const longest = Math.max(1, ...attempt.steps.map((s) => s.latency_ms ?? 0));
   if (attempt.steps.length === 0) return <p className="muted">No steps were recorded.</p>;
   return (
+    <>
+    <button type="button" className="button small mb-2" onClick={() => setAll(!all)}>
+      {all ? "Collapse all steps" : "Expand all steps"}
+    </button>
+    <p className="small muted">The bar under each step is its time against the slowest step.</p>
     <ol className="list-none p-0">
       {attempt.steps.map((step) => (
         <li key={step.n} className="border-b border-line bg-surface px-3 py-2">
-          <details open={step.n === failing}>
+          <details key={String(all)} open={all ?? step.n === failing}>
             <summary className="cursor-pointer">
               <span className="mono">{step.n}.</span> {KINDS[step.kind] ?? step.kind}: {step.name}
               <span className="mono muted">
@@ -54,8 +64,12 @@ export function Trace({ attempt }: { attempt: Attempt }) {
               </>
             )}
           </details>
+          <span className="timing" aria-hidden="true">
+            <span style={{ width: `${((step.latency_ms ?? 0) / longest) * 100}%` }} />
+          </span>
         </li>
       ))}
     </ol>
+    </>
   );
 }

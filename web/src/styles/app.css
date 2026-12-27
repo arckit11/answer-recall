@@ -259,6 +259,214 @@
     }
   }
 
+  .claim:hover,
+  .claim:focus-within {
+    background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  }
+  .claim:hover .claim-rule,
+  .claim:focus-within .claim-rule {
+    border-top: 2px solid var(--accent);
+  }
+
+  h2,
+  tr[id] {
+    scroll-margin-top: 80px;
+  }
+  .table tbody tr:hover,
+  .table tbody tr.chosen {
+    background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  }
+  .table tbody tr.chosen {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  .button:not(:disabled):hover,
+  .chip:not(:disabled):hover,
+  .strip button:hover,
+  .segmented button:not([aria-pressed="true"]):hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .button.primary:not(:disabled):hover {
+    color: var(--on-accent);
+    filter: brightness(1.1);
+  }
+  .sort {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    font-weight: inherit;
+    font-family: var(--font-sans);
+    text-align: inherit;
+  }
+  .sort:hover {
+    color: var(--accent);
+  }
+
+  .segmented {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .segmented button,
+  .chip,
+  .strip button {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface);
+    padding: 4px 12px;
+    min-height: 32px;
+    cursor: pointer;
+  }
+  .segmented button[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+  }
+  .chip {
+    font-size: 13px;
+    text-align: left;
+  }
+  .chip:disabled {
+    cursor: progress;
+    opacity: 0.6;
+  }
+
+  .strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 8px;
+  }
+  .strip button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    min-width: 104px;
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  .strip button[aria-pressed="true"] {
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+
+  .meter {
+    position: relative;
+    height: 10px;
+    background: var(--line);
+  }
+  .meter-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: var(--insert);
+  }
+  .meter-fill.over {
+    background: var(--caution);
+  }
+  .meter-target {
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    width: 2px;
+    background: var(--ink);
+  }
+
+  /* Label, bar and value in a row; on a phone the bar takes its own line. */
+  .bars {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  main ul.bars {
+    list-style: none;
+    padding-left: 0;
+  }
+  .bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2px 12px;
+    padding: 5px 0;
+  }
+  .bar-track {
+    position: relative;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: 14px;
+  }
+  .bar-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: 0 4px 4px 0;
+    background: var(--muted);
+  }
+  .bar.emphasis .bar-fill {
+    background: var(--accent);
+  }
+  .bar.emphasis .bar-label {
+    font-weight: 600;
+  }
+  .bar-interval {
+    position: absolute;
+    top: 6px;
+    height: 2px;
+    background: var(--ink);
+  }
+  .bar-value {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  @media (min-width: 720px) {
+    .bar {
+      grid-template-columns: 16rem minmax(0, 1fr) 11rem;
+    }
+    .bar-track {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+
+  main ol.progress {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .progress li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 3px 0;
+  }
+  .progress li::before {
+    content: "";
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+  }
+  .progress li.done::before {
+    background: var(--accent);
+  }
+
+  .timing {
+    display: block;
+    height: 3px;
+    margin-top: 4px;
+    background: var(--line);
+  }
+  .timing span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+  }
+
   .source-text {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -289,6 +497,43 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* A short rise, never a fade: the text stays readable while it moves. */
+  main > * {
+    animation: rise 220ms ease-out;
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(6px);
+    }
+  }
+  .bar-fill,
+  .bar-interval,
+  .meter-fill {
+    animation: grow 500ms ease-out;
+    transform-origin: left;
+    transition:
+      width 450ms ease,
+      left 450ms ease;
+  }
+  @keyframes grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  .progress li.running::before {
+    animation: pulse 1s ease-in-out infinite alternate;
+  }
+  @keyframes pulse {
+    to {
+      transform: scale(1.5);
+    }
+  }
+  /* Tints only. A button that fades between its two colours is unreadable half-way. */
+  .table tbody tr,
+  .claim {
+    transition: background-color 150ms;
+  }
+
   .correction del {
     text-decoration: none;
     background: linear-gradient(var(--strike), var(--strike)) no-repeat 0 55% / 0 1px;

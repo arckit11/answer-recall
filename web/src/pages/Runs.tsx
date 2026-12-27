@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router";
 
+import { SearchBox, Segmented, SortHeader, useSort } from "../components/Controls";
 import { Empty, Load } from "../components/States";
 import { GateMark, Mark } from "../components/Verdict";
 import { DEMO, get, type RunRow, type Runs as Data } from "../lib/api";
@@ -32,7 +33,7 @@ export function Runs() {
           ) : (
             <>
               <CompareForm data={data} />
-              <Table rows={data.runs} />
+              <Filtered rows={data.runs} />
             </>
           )
         }
@@ -74,27 +75,73 @@ function CompareForm({ data }: { data: Data }) {
   );
 }
 
+type Gate = "all" | "block" | "warn" | "pass";
+
+function Filtered({ rows }: { rows: RunRow[] }) {
+  const [text, setText] = useState("");
+  const [gate, setGate] = useState<Gate>("all");
+  const wanted = text.trim().toLowerCase();
+  const found = rows.filter(
+    (r) =>
+      (gate === "all" || (!r.is_baseline && r.verdict === gate)) &&
+      `${r.id} ${r.changed}`.toLowerCase().includes(wanted),
+  );
+  const tally = (verdict: string) => rows.filter((r) => !r.is_baseline && r.verdict === verdict).length;
+  return (
+    <>
+      <div className="mb-3 flex flex-wrap items-end gap-3">
+        <SearchBox label="Find a run" value={text} onChange={setText} />
+        <Segmented
+          label="Gate verdict"
+          value={gate}
+          onChange={setGate}
+          options={[
+            ["all", `All ${rows.length}`],
+            ["block", `Blocked ${tally("block")}`],
+            ["warn", `Warned ${tally("warn")}`],
+            ["pass", `Passed ${tally("pass")}`],
+          ]}
+        />
+      </div>
+      <p role="status" className="small muted">
+        Showing {found.length} of {rows.length} runs.
+      </p>
+      {found.length === 0 ? <Empty>No run matches.</Empty> : <Table rows={found} />}
+    </>
+  );
+}
+
 function Table({ rows }: { rows: RunRow[] }) {
+  const { sorted, sort, toggle } = useSort(rows, {
+    run: (r) => r.id,
+    date: (r) => r.date,
+    passing: (r) => r.pass_rate?.value,
+    tokens: (r) => r.tokens_per_answer,
+  });
   return (
     <Scroll label="Runs table">
       <table className="table">
         <thead>
           <tr>
-            <th scope="col">Run</th>
+            <SortHeader name="run" sort={sort} toggle={toggle}>
+              Run
+            </SortHeader>
             <th scope="col">What changed</th>
-            <th scope="col">Date</th>
+            <SortHeader name="date" sort={sort} toggle={toggle}>
+              Date
+            </SortHeader>
             <th scope="col">Commit</th>
-            <th scope="col" className="num">
+            <SortHeader name="passing" sort={sort} toggle={toggle} num>
               Cases passing [95%]
-            </th>
-            <th scope="col" className="num">
+            </SortHeader>
+            <SortHeader name="tokens" sort={sort} toggle={toggle} num>
               Tokens per answer
-            </th>
+            </SortHeader>
             <th scope="col">Gate</th>
           </tr>
         </thead>
         <tbody>
-          {rows.map((r) => (
+          {sorted.map((r) => (
             <tr key={r.id}>
               <th scope="row">
                 <Link to={`/runs/${r.id}`} className="mono">

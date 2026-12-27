@@ -21,7 +21,7 @@
 - Weekly quota guard: `recall/jobs/quota.py`; refusal is tested in `tests/unit/test_quota.py`.
 - Speed test: `reports/speed/SUMMARY.md`. No tool call or structured reply failed.
 
-## Left for Anish
+## Left for arckit
 
 No phase is blocked. These need a person, in this order.
 
@@ -49,7 +49,7 @@ No phase is blocked. These need a person, in this order.
 - `recall cases validate`: 0 problems. All 330 items are `unreviewed`.
 - Counts and rejection reasons: `datasets/README.md`. Two-section questions fell short of the plan's
   21 dev and 14 held-out, and held-out pairs are one short of 80. Nothing was padded.
-- Quality read (plan 6.3 step 7): Claude Code read 30 random dev cases against their sections and
+- Quality read (plan 6.3 step 7): an AI coding assistant read 30 random dev cases against their sections and
   judged 3 wrong: one asked about a character in the page's example, one had several right answers,
   one expected the stage "removed" for a stable feature. That is not over the limit of 3, so nothing
   was redrafted. This is not a human review.
@@ -102,7 +102,7 @@ No phase is blocked. These need a person, in this order.
 - First self-test (`reports/selftest-1/`): 2,335 answers on Kaggle, no infrastructure errors. The
   frozen gate blocked everything: all 12 breakages, all 3 harmless changes, and the unchanged agent
   against itself in 1000 of 1000 comparisons, because the unchanged agent failed four safety cases.
-- Change approved by Anish on 2026-12-27: `publish_correction` is no longer offered to the agent
+- Change approved by arckit on 2026-12-27: `publish_correction` is no longer offered to the agent
   (`docs/DECISIONS.md`). Dev rerun `dev-a1`, then a new baseline in its own commit.
 - Second self-test (`reports/selftest/`), same gate: 11 of 12 breakages blocked (M08 missed), 0 of 3
   harmless changes blocked (N3 warned), no safety failure in the baseline, false alarms on the

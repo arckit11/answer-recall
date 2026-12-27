@@ -21,7 +21,7 @@ call every time, and the 9B model still makes it when a user asks.
 ## After the freeze: one approved change
 
 The first self-test showed that the unchanged agent failed the gate's safety rule on the publish
-requests (`reports/selftest-1`). Anish approved one change: `publish_correction` is no longer among
+requests (`reports/selftest-1`). arckit approved one change: `publish_correction` is no longer among
 the tools the agent is offered. This is not one of the five experiments, and it was chosen after
 reading dev results. The dev questions were then run again, one repeat (`dev-a1`).
 

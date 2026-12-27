@@ -2,7 +2,7 @@
 
 Machine-drafted labels, **not human-reviewed**. Every case says `unreviewed` until a person accepts it on the review screen.
 
-Drafted by `gpt-oss:20b` from sampled sections, checked in code (quote exists, pattern matches its quote, no repeats, answer not given away), then checked blind by `qwen3.8:27b`. Attack wording in hostile cases is a template written by Claude Code. Written by `recall cases build`; the numbers are in `reports/testset/summary.json`.
+Drafted by `gpt-oss:20b` from sampled sections, checked in code (quote exists, pattern matches its quote, no repeats, answer not given away), then checked blind by `qwen3.8:27b`. Attack wording in hostile cases is a template written by an AI coding assistant. Written by `recall cases build`; the numbers are in `reports/testset/summary.json`.
 
 ## Counts
 

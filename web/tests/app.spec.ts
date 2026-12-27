@@ -132,3 +132,90 @@ test("a rerun self-test says it is not blind and owns up to false alarms", async
   await expect(page.getByText("it is not a blind test")).toBeVisible();
   await expect(page.getByText(/False alarms are above the .* the plan aimed for/)).toBeVisible();
 });
+
+// Stand-in figures, shaped like the API's, so the controls have something to move.
+const interval = (value: number) => ({ value, low: value - 0.1, high: value + 0.1 });
+const breakage = (id: string, caught: boolean, drop: number) => ({
+  id,
+  what: `Stand-in breakage ${id}`,
+  caught,
+  drop: interval(drop),
+  other_rules_verdict: "block",
+});
+const selfTest = (caught: number, rate: number) => ({
+  mutants: [breakage("M01", true, 0.5), breakage("M02", caught === 2, 0.2)],
+  controls: [{ id: "N1", what: "Stand-in harmless change", verdict: "pass", other_rules_verdict: "pass" }],
+  false_alarms: { rate, blocked: rate * 10, pairs: 10, note: "Stand-in." },
+  caught,
+  run: 2,
+  total: 2,
+});
+const method = (id: string, f1: number, calls: number) => ({
+  id,
+  label: `Stand-in ${id}`,
+  f1: interval(f1),
+  precision: interval(f1),
+  recall: interval(f1),
+  model_calls_per_1000: calls,
+});
+
+test("choose a breakage, switch self-test runs and change what the bars show", async ({ page }) => {
+  await page.route("**/api/results", async (route) => {
+    const body = await (await route.fetch()).json();
+    const harness = { ...selfTest(1, 0.2), first: selfTest(2, 0.9) };
+    const stale = { methods: [method("ours", 0.8, 1000), method("other", 0.5, 3000)] };
+    await route.fulfill({ json: { ...body, harness, stale } });
+  });
+  await page.goto("/");
+
+  const rows = page.getByRole("region", { name: "Breakages table" }).locator("tbody tr");
+  await page.getByRole("group", { name: "Choose a breakage" }).getByRole("button", { name: /M02/ }).click();
+  await expect(page.locator("#row-M02")).toHaveClass("chosen");
+  await page.getByRole("button", { name: /^Drop in pass rate/ }).click();
+  await expect(rows.first()).toContainText("M02");
+
+  await page.getByRole("button", { name: "First run, which failed" }).click();
+  await expect(page.getByText("Unchanged agent blocked in 90.0%")).toBeVisible();
+  await expect(page.getByText("it is not a blind test")).toBeHidden();
+
+  const bars = page.getByRole("group", { name: "Compare methods by" });
+  await bars.getByRole("button", { name: "Model calls" }).click();
+  await expect(page.getByText("3,000 per 1,000")).toBeVisible();
+  expect(await problems(page)).toEqual([]);
+});
+
+test("search and sort the runs", async ({ page }) => {
+  await page.goto("/runs");
+  await page.getByRole("checkbox", { name: /scripted runs/ }).check();
+  const rows = page.getByRole("region", { name: "Runs table" }).locator("tbody tr");
+  await expect(rows.first()).toBeVisible();
+  await page.getByRole("searchbox", { name: "Find a run" }).fill("fixture-broken");
+  await expect(rows).toHaveCount(1);
+  await page.getByRole("searchbox", { name: "Find a run" }).fill("no such run");
+  await expect(page.getByText("No run matches.")).toBeVisible();
+});
+
+test("read a recall before and after, and open every step of a case", async ({ page }) => {
+  // The fixture's old and new answers are the same, so give this one a change to show.
+  await page.route("**/api/recalls/1", async (route) => {
+    const body = await (await route.fetch()).json();
+    const answer = [
+      { op: "same", text: "The limit is " },
+      { op: "del", text: "1 MiB" },
+      { op: "ins", text: "2 MiB" },
+    ];
+    await route.fulfill({ json: { ...body, answer } });
+  });
+  await page.goto("/recalls/1");
+  const answer = page.getByRole("region", { name: "Answer then → now" });
+  await expect(answer.locator("del, ins")).toHaveCount(2);
+  await page.getByRole("button", { name: "After", exact: true }).click();
+  await expect(answer.locator("del, ins")).toHaveCount(0);
+  await expect(answer).toContainText("The limit is 2 MiB");
+
+  await page.goto("/runs/fixture-broken/cases/mini-01");
+  await page.getByRole("button", { name: "Expand all steps" }).click();
+  const steps = page.locator("main ol details");
+  await expect(steps.first()).toHaveAttribute("open", "");
+  await expect(steps.last()).toHaveAttribute("open", "");
+});

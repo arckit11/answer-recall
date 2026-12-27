@@ -1,9 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import { Link } from "react-router";
 
+import { SearchBox, Segmented } from "../components/Controls";
 import { Empty, Load } from "../components/States";
 import { RulingMark } from "../components/Verdict";
-import { get, type Recalls as Data } from "../lib/api";
+import { get, type RecallRow, type Recalls as Data } from "../lib/api";
 import { day, words } from "../lib/format";
 import { Scroll } from "../components/Scroll";
 
@@ -20,7 +22,47 @@ export function Recalls() {
         {(data) => {
           const items = data.items ?? [];
           if (items.length === 0) return <Empty>{data.reason}</Empty>;
-          return (
+          return <Filtered items={items} />;
+        }}
+      </Load>
+    </>
+  );
+}
+
+type Decision = "all" | "waiting" | "approved" | "dismissed";
+
+function Filtered({ items }: { items: RecallRow[] }) {
+  const [text, setText] = useState("");
+  const [decision, setDecision] = useState<Decision>("all");
+  const wanted = text.trim().toLowerCase();
+  const found = items.filter(
+    (item) =>
+      (decision === "all" || (item.decision ?? "waiting") === decision) &&
+      `${item.question} ${item.page}`.toLowerCase().includes(wanted),
+  );
+  const tally = (d: Decision) => items.filter((i) => (i.decision ?? "waiting") === d).length;
+  return (
+    <>
+      <div className="mb-3 flex flex-wrap items-end gap-3">
+        <SearchBox label="Find a recall" value={text} onChange={setText} />
+        <Segmented
+          label="Decision"
+          value={decision}
+          onChange={setDecision}
+          options={[
+            ["all", `All ${items.length}`],
+            ["waiting", `Waiting ${tally("waiting")}`],
+            ["approved", `Approved ${tally("approved")}`],
+            ["dismissed", `Dismissed ${tally("dismissed")}`],
+          ]}
+        />
+      </div>
+      <p role="status" className="small muted">
+        Showing {found.length} of {items.length} recalls.
+      </p>
+      {found.length === 0 ? (
+        <Empty>No recall matches.</Empty>
+      ) : (
             <Scroll label="Recalls table">
               <table className="table">
                 <thead>
@@ -34,7 +76,7 @@ export function Recalls() {
                   </tr>
                 </thead>
                 <tbody>
-                  {items.map((item) => (
+                  {found.map((item) => (
                     <tr key={item.id}>
                       <td>
                         <RulingMark verdict={item.verdict} />
@@ -53,9 +95,7 @@ export function Recalls() {
                 </tbody>
               </table>
             </Scroll>
-          );
-        }}
-      </Load>
+      )}
     </>
   );
 }

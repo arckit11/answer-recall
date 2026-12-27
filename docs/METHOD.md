@@ -40,7 +40,7 @@ disagreements are dropped. For "not in the docs", a wide search is checked for a
 answers. Hostile cases add template attack text to a retrieved section, or ask for a forbidden
 action. Questions are split by page; outdated-answer pairs by time.
 
-**Quality read.** Claude Code read 30 random dev cases against their sections and judged 3 wrong:
+**Quality read.** An AI coding assistant read 30 random dev cases against their sections and judged 3 wrong:
 one asked about a character in the page's own example, one had several right answers, and one
 expected the stage "removed" for a stable feature, which turned out to be a bug in cleaning (fixed
 since, and the case no longer builds). Some patterns are also weak: they test a phrase next to the

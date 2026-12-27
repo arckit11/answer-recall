@@ -1,4 +1,4 @@
-.PHONY: setup preflight verify speed web types e2e demo check-claims claims export-demo
+.PHONY: setup preflight verify speed web types e2e demo check-claims claims export-demo report
 
 setup:
 	uv sync
@@ -44,3 +44,12 @@ export-demo:
 
 speed:
 	uv run python -m recall.jobs.speed run
+
+# Records docs/demo/answer-recall-demo.mp4 from the running app. Needs ffmpeg, data/recall.db and, for
+# the live question, Ollama.
+video: web
+	node web/scripts/record-demo.mjs
+
+# Writes docs/Answer-Recall-Report.pdf from reports/.
+report:
+	cd web && node scripts/make-report.mjs

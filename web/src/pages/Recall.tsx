@@ -1,11 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 import { Link, useParams } from "react-router";
 
-import { Diff } from "../components/Diff";
+import { Segmented } from "../components/Controls";
+import { Diff, type View } from "../components/Diff";
 import { Claims, Sources } from "../components/Evidence";
 import { Load } from "../components/States";
 import { RulingMark } from "../components/Verdict";
-import { DEMO, get, post, type RecallDetail } from "../lib/api";
+import { DEMO, get, post, type RecallDetail, type Recalls } from "../lib/api";
 import { day, words } from "../lib/format";
 
 export function Recall() {
@@ -16,18 +18,39 @@ export function Recall() {
   });
   return (
     <>
-      <p className="small">
+      <div className="small flex flex-wrap items-center justify-between gap-3">
         <Link to="/recalls">All recalls</Link>
-      </p>
+        <Steps id={id} />
+      </div>
       <Load query={query} what="this recall">
-        {(data) => <Detail data={data} />}
+        {(data) => <Detail key={id} data={data} />}
       </Load>
     </>
   );
 }
 
+/** Previous and next, in the order of the list. */
+function Steps({ id }: { id: string }) {
+  const query = useQuery({ queryKey: ["recalls"], queryFn: () => get<Recalls>("/api/recalls") });
+  const items = query.data?.items ?? [];
+  const at = items.findIndex((item) => String(item.id) === id);
+  if (at < 0) return null;
+  const before = items[at - 1];
+  const after = items[at + 1];
+  return (
+    <span className="flex items-center gap-4">
+      {before && <Link to={`/recalls/${before.id}`}>← Previous</Link>}
+      <span className="muted">
+        {at + 1} of {items.length}
+      </span>
+      {after && <Link to={`/recalls/${after.id}`}>Next →</Link>}
+    </span>
+  );
+}
+
 function Detail({ data }: { data: RecallDetail }) {
   const { row } = data;
+  const [view, setView] = useState<View>("changes");
   return (
     <>
       <p className="text-[17px]">
@@ -37,11 +60,23 @@ function Detail({ data }: { data: RecallDetail }) {
         </span>
       </p>
       <h1 className="font-serif">{row.question}</h1>
+      <div className="mt-3">
+      <Segmented
+        label="Show the text"
+        value={view}
+        onChange={setView}
+        options={[
+          ["changes", "Changes"],
+          ["before", "Before"],
+          ["after", "After"],
+        ]}
+      />
+      </div>
       <div className="grid gap-4 min-[900px]:grid-cols-2">
         <section aria-labelledby="answer">
           <h2 id="answer">Answer then → now</h2>
           <div className="panel">
-            <Diff segments={data.answer} />
+            <Diff segments={data.answer} view={view} />
           </div>
           {!data.has_draft && (
             <p className="small muted">No corrected answer was drafted, so the old one is shown.</p>
@@ -51,7 +86,7 @@ function Detail({ data }: { data: RecallDetail }) {
           <h2 id="docs">Docs then → now</h2>
           <div className="panel">
             {data.docs.length > 0 ? (
-              <Diff segments={data.docs} />
+              <Diff segments={data.docs} view={view} />
             ) : (
               <p className="muted">No text to compare.</p>
             )}

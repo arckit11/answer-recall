@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 
 import { Outcome } from "../components/Evidence";
 import { useMeta } from "../components/Layout";
@@ -16,6 +16,38 @@ export function Ask() {
         {(data) => (data.live.available ? <Live meta={data} /> : <FromSaved meta={data} />)}
       </Load>
     </>
+  );
+}
+
+const EXAMPLES = [
+  "How much data can a ConfigMap store, can it exceed 1 MiB?",
+  "What happens to a Pod that uses more memory than its limit?",
+  "How does a Service find the Pods it sends traffic to?",
+];
+
+/** The real steps as they arrive, the last one still running, and the time so far. */
+function Progress({ steps }: { steps: string[] }) {
+  const [seconds, setSeconds] = useState(0);
+  useEffect(() => {
+    const started = Date.now();
+    const timer = setInterval(() => setSeconds(Math.floor((Date.now() - started) / 1000)), 500);
+    return () => clearInterval(timer);
+  }, []);
+  const all = steps.length === 0 ? ["Reading the question…"] : steps;
+  return (
+    <div className="panel mt-4">
+      {/* Hidden from screen readers, which would otherwise hear every second. */}
+      <p className="small muted" aria-hidden="true">
+        Working for {seconds} s
+      </p>
+      <ol className="progress">
+        {all.map((step, i) => (
+          <li key={i} className={i === all.length - 1 ? "running" : "done"}>
+            {step}
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
@@ -78,15 +110,22 @@ function Live({ meta }: { meta: Meta }) {
           {busy ? "Working…" : "Ask"}
         </button>
       </form>
+      <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Try one of these">
+        <span className="small muted">Try:</span>
+        {EXAMPLES.map((example) => (
+          <button
+            key={example}
+            type="button"
+            className="chip"
+            disabled={busy}
+            onClick={() => setQuestion(example)}
+          >
+            {example}
+          </button>
+        ))}
+      </div>
       <div aria-live="polite">
-        {busy && (
-          <ol className="mt-4">
-            {steps.length === 0 && <li className="muted">Reading the question…</li>}
-            {steps.map((step, i) => (
-              <li key={i}>{step}</li>
-            ))}
-          </ol>
-        )}
+        {busy && <Progress steps={steps} />}
         {error && (
           <p role="alert" className="panel text-strike mt-4">
             The answer could not be produced: {error}

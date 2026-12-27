@@ -13,6 +13,9 @@ count below says so.
 
 ![The results page: a table of deliberate breakages and whether the gate blocked each](docs/images/results.png)
 
+[Watch the demo video](docs/demo/answer-recall-demo.mp4): the app answering a question, recalling an
+outdated answer and showing a blocked breakage. `make video` records it again.
+
 ## Results
 
 **Reviewed by a person:** <!-- claim:testset.reviewed -->0 of 330<!-- /claim --> test cases.
