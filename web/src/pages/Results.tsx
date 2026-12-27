@@ -10,6 +10,8 @@ import { Scroll } from "../components/Scroll";
 /** Success measure S2 of the build plan, set before anything was measured. */
 const FALSE_ALARM_TARGET = 0.05;
 
+const splitName = (split?: string | null) => (split === "heldout" ? "held-out" : split);
+
 export function Results() {
   const query = useQuery({ queryKey: ["results"], queryFn: () => get<Data>("/api/results") });
   return (
@@ -108,7 +110,7 @@ function Harness({ data }: { data: Data["harness"] }) {
                   )}
                 </td>
                 <td>{words(m.other_rules_verdict)}</td>
-                <td>{m.named ? words(m.named) : "—"}</td>
+                <td>{m.caught && m.named ? words(m.named) : "—"}</td>
                 <td className="num">
                   {m.drop
                     ? `${(m.drop.value * 100).toFixed(1)} [${(m.drop.low * 100).toFixed(1)}, ${(m.drop.high * 100).toFixed(1)}]`
@@ -265,7 +267,7 @@ function Stale({ data }: { data: Data["stale"] }) {
         <Scroll label="Detection methods table">
           <table className="table">
             <caption>
-              Finding outdated answers on {data.pairs} {data.split} pairs, {data.truly_outdated} of
+              Finding outdated answers on {data.pairs} {splitName(data.split)} pairs, {data.truly_outdated} of
               them truly outdated
             </caption>
             <thead>
@@ -316,7 +318,7 @@ function Search({ data }: { data: Data["search"] }) {
         <Scroll label="Search comparison table">
           <table className="table">
             <caption>
-              {data.questions} {data.split} questions with known source sections, 95% intervals
+              {data.questions} {splitName(data.split)} questions with known source sections, 95% intervals
             </caption>
             <thead>
               <tr>

@@ -152,7 +152,9 @@ def table(summary: Data) -> str:
         lines.append(
             f"| {row['id']} | {row['what']} | {verdict.get(row['verdict'], row['verdict'])} "
             f"| {row['other_rules_verdict']} "
-            f"| {' or '.join(row['expected_family'])} | {row['family_named'] or 'none'} | {span} |"
+            # A miss was not named by any check, whatever family happened to move most.
+            f"| {' or '.join(row['expected_family'])} "
+            f"| {(row['family_named'] if row['caught'] else None) or 'none'} | {span} |"
         )
     lines += ["", "| Control | What it changes | Gate | Other rules alone |", "|---|---|---|---|"]
     lines += [

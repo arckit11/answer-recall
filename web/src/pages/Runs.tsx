@@ -57,7 +57,7 @@ function CompareForm({ data }: { data: Data }) {
       <select className="field" value={value} disabled={locked} onChange={(e) => set(e.target.value)}>
         {data.runs.map((r) => (
           <option key={r.id} value={r.id}>
-            {r.id}: {r.changed}
+            {r.changed.startsWith(`${r.id}:`) ? r.changed : `${r.id}: ${r.changed}`}
           </option>
         ))}
       </select>

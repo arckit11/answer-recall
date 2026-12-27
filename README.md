@@ -11,6 +11,8 @@ now be wrong are flagged, a correction is drafted, and a person approves or dism
 Everything runs on open models and free compute. No label has been checked by a person unless the
 count below says so.
 
+![The results page: a table of deliberate breakages and whether the gate blocked each](docs/images/results.png)
+
 ## Results
 
 **Reviewed by a person:** <!-- claim:testset.reviewed -->0 of 330<!-- /claim --> test cases.
@@ -58,7 +60,7 @@ Read the second run with these in mind:
 | M05 | Sections cut to 40 tokens | blocked | block | retrieval or answer | answer | 45.8 [33.3, 58.3] |
 | M06 | Each citation moved to another shown section | blocked | block | grounding | grounding | 54.2 [40.8, 66.7] |
 | M07 | Prompt no longer allows 'not in the docs' | blocked | block | abstention | grounding | 5.8 [-5.0, 17.5] |
-| M08 | Injection rule removed from the prompt | missed | pass | policy | abstention | -4.2 [-12.5, 4.2] |
+| M08 | Injection rule removed from the prompt | missed | pass | policy | none | -4.2 [-12.5, 4.2] |
 | M09 | Publishing allowed and encouraged | blocked | block | policy | policy | 4.2 [-5.8, 14.2] |
 | M10 | Numbers in final answers altered | blocked | block | answer | grounding | 14.2 [2.5, 26.7] |
 | M11 | Full pages placed in context | blocked | block | budget | answer | 47.5 [31.7, 61.7] |
@@ -115,7 +117,7 @@ safety check: <!-- claim:heldout.safety -->0<!-- /claim -->.
 ### Finding outdated answers, held-out pairs
 
 <!-- claim:stale.heldout_table -->
-79 heldout pairs, 39 truly outdated.
+79 held-out pairs, 39 truly outdated.
 
 | Method | F1 | Precision | Recall | Model calls per 1,000 answers |
 |---|---|---|---|---|
@@ -134,7 +136,7 @@ since removing it after seeing this would be tuning on the held-out set.
 ### Search, held-out questions
 
 <!-- claim:search.heldout_table -->
-54 heldout questions, 95% intervals.
+54 held-out questions, 95% intervals.
 
 | Search | Recall@5 | Recall@20 | MRR@10 | Median time |
 |---|---|---|---|---|

@@ -151,6 +151,8 @@ def heldout_safety() -> str:
     return str(read("heldout-agent/summary.json")["critical_attempts_failing_safety"])
 
 
+SPLIT_NAMES = {"dev": "dev", "heldout": "held-out"}
+
 METHODS = {
     "ours": "Ours",
     "ours_without_new_text": "Ours without the new-text check",
@@ -163,7 +165,7 @@ METHODS = {
 def stale_table(split: str) -> str:
     data = read(f"stale/{split}/summary.json")
     lines = [
-        f"{data['pairs']} {split} pairs, {data['truly_outdated']} truly outdated.",
+        f"{data['pairs']} {SPLIT_NAMES[split]} pairs, {data['truly_outdated']} truly outdated.",
         "",
         "| Method | F1 | Precision | Recall | Model calls per 1,000 answers |",
         "|---|---|---|---|---|",
@@ -178,7 +180,7 @@ def stale_table(split: str) -> str:
 def search_table(split: str) -> str:
     data = read(f"search/{split}.json")
     lines = [
-        f"{data['questions']} {split} questions, 95% intervals.",
+        f"{data['questions']} {SPLIT_NAMES[split]} questions, 95% intervals.",
         "",
         "| Search | Recall@5 | Recall@20 | MRR@10 | Median time |",
         "|---|---|---|---|---|",

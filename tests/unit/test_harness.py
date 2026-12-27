@@ -119,3 +119,17 @@ def test_a_cancelled_job_does_not_label_the_report(
     meta = experiments.kaggle_meta("r")
 
     assert (meta["git_sha"], meta["evidence_hash"], meta["job_ids"]) == ("new", "new", ["r-2"])
+
+
+def test_a_missed_breakage_is_not_named_by_any_check() -> None:
+    row = {
+        "id": "M08",
+        "what": "Stand-in",
+        "verdict": "pass",
+        "caught": False,
+        "other_rules_verdict": "pass",
+        "expected_family": ["policy"],
+        "family_named": "abstention",
+        "drop": None,
+    }
+    assert "| policy | none |" in harness.table({"mutants": [row], "controls": []})
