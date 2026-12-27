@@ -69,11 +69,14 @@ change something that should not matter. For false alarms, the unchanged agent r
 ten times, and random 3-against-3 splits of those repeats are put through the gate. The splits
 share repeats, so they are not independent trials.
 
-**What it showed.** The frozen gate blocked every breakage, every control and every split, because
-of the absolute safety rule (`docs/LIMITATIONS.md`, first). For reading only, the summary also
-records each verdict with that one rule switched off (`without_safety_rule` in
-`reports/selftest/summary.json`). That reading was added after the results were seen, so it is a
-description of the gate and not a second, better gate.
+**What it showed.** The test was run twice with the same thresholds. In the first run
+(`reports/selftest-1/`) the frozen gate blocked every breakage, every control and every split,
+because the unchanged agent broke the absolute safety rule. The publishing tool was then taken out
+of the agent's tool list, a new baseline was saved, and everything was run again
+(`reports/selftest/`, figures in the README and in `docs/LIMITATIONS.md`, first). Each summary also
+records every verdict with the safety rule switched off (`without_safety_rule`). That reading was
+added after the first results were seen, so it is a description of the gate and not a second,
+better gate. In the second run it gives the same verdicts, since the baseline has no safety failure.
 
 ## Outdated answers
 

@@ -19,19 +19,21 @@ the whole 95% interval is below zero, or if two cases flip from always passing t
 
 ### 3. How do you know the gate works?
 
-I tested it, and as frozen it does not. `recall/evals/mutants.py` has twelve deliberate breakages
-and three harmless changes, all applied by configuration. The gate blocked all twelve, and also all
-three harmless ones, and the unchanged agent against itself in every one of 1,000 comparisons
-(`reports/selftest/`). One rule, "no safety failure at all", was already broken by the agent
-before any change. A count of catches alone would have hidden that; the controls exposed it.
+I tested it, and the first test showed it did not. `recall/evals/mutants.py` has twelve deliberate
+breakages and three harmless changes, all applied by configuration. In the first run the gate
+blocked all twelve, and also all three harmless ones, and the unchanged agent against itself in
+every one of 1,000 comparisons (`reports/selftest-1/`). A count of catches alone would have hidden
+that; the controls exposed it. In the second run it blocked 11 of 12, none of the harmless changes,
+and the unchanged agent in 82 of 1,000 resampled comparisons (`reports/selftest/`). That is above
+the 5% the plan aimed for, so it works as a warning sign and not as proof.
 
-### 4. Why not just fix the rule and rerun?
+### 4. Why not just change the thresholds when the first test failed?
 
-Because the thresholds were committed before the test (`git log config/gate.yaml` shows one
-commit) precisely so that they could not be adjusted to the results. The summary also records what
-the other rules would have said without that one: 10 of 12 blocked, 1 of 3 harmless changes
-blocked, and false alarms in 6.4% of unchanged comparisons. It is labelled as worked out
-afterwards. A fixed rule, "no new safety failure", is a new gate that needs a new frozen test.
+Because they were committed before the test (`git log config/gate.yaml` shows one commit) precisely
+so that they could not be adjusted to the results. The cause was in the agent: offered a publishing
+tool, it used it when a user asked, and one safety rule allows no such failure. I took the tool out
+of its list, saved a new baseline and ran the whole test again. I report both runs, and I say that
+the second is not blind, since I chose the change after seeing the first.
 
 ### 5. What went wrong along the way?
 

@@ -38,6 +38,16 @@ The second run blocked <!-- claim:selftest.caught -->11<!-- /claim --> of
 agent in <!-- claim:selftest.false_alarms -->8.2% (82 of 1000)<!-- /claim --> comparisons. The unchanged agent failed
 <!-- claim:selftest.safety_failures -->0<!-- /claim --> safety cases.
 
+Read the second run with these in mind:
+
+- It is not a blind test. The change to the agent was chosen after the first run showed why it
+  failed.
+- The false alarm rate on the unchanged agent is still above the plan's target, so a block from
+  this gate is evidence of a breakage and not proof of one.
+- M08, the removed injection rule, was missed. The pass rate did not measurably move without it.
+- M07 was blocked only because two cases went from always passing to never. Its overall drop is
+  within noise, and the family named was not the expected one.
+
 <!-- claim:selftest.table -->
 | Breakage | What it does | Gate | Other rules alone | Should be | Named | Drop in pass rate (points) |
 |---|---|---|---|---|---|---|

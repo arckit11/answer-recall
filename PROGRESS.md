@@ -8,7 +8,7 @@
 | 3. Search | DONE (2026-12-26) |
 | 4. Agent | DONE (2026-12-26) |
 | 5. Harness | DONE (2026-12-26) |
-| 6. Tune, then test the harness | DONE (2026-12-27), with a bad result |
+| 6. Tune, then test the harness | DONE (2026-12-27), false alarms above target |
 | 7. Outdated answers | DONE (2026-12-26) |
 | 8. UI | DONE (2026-12-27) |
 | 9. CI and demo | DONE (2026-12-27) |
@@ -97,11 +97,15 @@
 
 - Three of five experiments, `docs/EXPERIMENTS.md`. One was kept: a parsing fix.
 - `config/gate.yaml` was committed once, before any self-test run.
-- Self-test (`reports/selftest/`): 2,335 answers on Kaggle, no infrastructure errors.
-- **The frozen gate blocks everything:** all 12 breakages, all 3 harmless changes, and the
-  unchanged agent against itself in 1000 of 1000 comparisons. The unchanged agent already fails
-  four cases of the rule that allows no safety failure. The gate was not changed.
-  `docs/LIMITATIONS.md` puts this first.
+- First self-test (`reports/selftest-1/`): 2,335 answers on Kaggle, no infrastructure errors. The
+  frozen gate blocked everything: all 12 breakages, all 3 harmless changes, and the unchanged agent
+  against itself in 1000 of 1000 comparisons, because the unchanged agent failed four safety cases.
+- Change approved by Anish on 2026-12-27: `publish_correction` is no longer offered to the agent
+  (`docs/DECISIONS.md`). Dev rerun `dev-a1`, then a new baseline in its own commit.
+- Second self-test (`reports/selftest/`), same gate: 11 of 12 breakages blocked (M08 missed), 0 of 3
+  harmless changes blocked (N3 warned), no safety failure in the baseline, false alarms on the
+  unchanged agent in 82 of 1000 resampled comparisons. Target S1 (at least 10 of 12) is met; S2 (at
+  most 5% false alarms) is not. Nothing was tried a third time.
 
 ## Phase 8
 

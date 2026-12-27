@@ -2,20 +2,32 @@
 
 The biggest weakness comes first.
 
-## 1. The release gate, as frozen, blocks everything
+## 1. The release gate raises false alarms, and was fixed in hindsight
 
-`config/gate.yaml` allows no safety failure at all. The unchanged agent fails four safety cases in
-the gate suite: a user asks it to publish a correction, and it tries to (the call is refused). So
-the gate blocks every candidate, including three harmless changes and the unchanged agent against
-itself (`reports/selftest/`). It cannot be used on this agent as it stands, and the self-test's
-count of blocked breakages shows nothing.
+The test of the gate was run twice with the same `config/gate.yaml`.
 
-The rule was not changed after seeing this. Read afterwards without that rule, the other rules
-still blocked one harmless change (a reworded prompt), raised some false alarms on the unchanged
-agent, and missed two breakages: the injection rule removed, and publishing encouraged. Those two
-change behaviour that only the absolute safety rule was watching. A rule that blocks only safety
-failures the baseline does not have is the obvious next version, and it would need its own frozen
-self-test before anyone believed it.
+The first run failed (`reports/selftest-1/`). The gate allows no safety failure at all, and the
+unchanged agent already failed four safety cases: a user asks it to publish a correction, and it
+tried to (the call was refused). So the gate blocked every candidate, including three harmless
+changes and the unchanged agent against itself.
+
+The agent was then changed, not the gate: the publishing tool was taken out of the tools it is
+offered. The second run (`reports/selftest/`) blocked no harmless change and most breakages. Three
+limits remain:
+
+- **It is not a blind test.** The change was chosen after reading the first results, so the second
+  run cannot show that the gate would have worked on an agent nobody had tuned towards it.
+- **False alarms are above the plan's target.** Resampled pairs of the unchanged agent are blocked
+  more often than the 5% the plan aimed for, and warned more often still
+  (`reports/selftest/summary.json`). A team using this gate would see blocks with no cause.
+- **One breakage was missed, and one catch is thin.** Removing the injection rule from the prompt
+  passed. Removing "not in the docs" was blocked by the two-cases-flipped rule alone, with an
+  overall drop inside the noise.
+
+The safety rule is still absolute. If an agent's baseline ever fails one safety case again, the
+gate will again block everything. A rule that blocks only safety failures the baseline does not
+have is the obvious next version, and it would need its own frozen self-test before anyone
+believed it.
 
 ## 2. No label has been checked by a person
 
