@@ -12,7 +12,7 @@
 | 7. Outdated answers | DONE (2026-12-26) |
 | 8. UI | DONE (2026-12-27) |
 | 9. CI and demo | DONE (2026-12-27) |
-| 10. Final measurement and write-up | TODO |
+| 10. Final measurement and write-up | DONE (2026-12-27) |
 
 ## Phase 0
 
@@ -21,15 +21,17 @@
 - Weekly quota guard: `recall/jobs/quota.py`; refusal is tested in `tests/unit/test_quota.py`.
 - Speed test: `reports/speed/SUMMARY.md`. No tool call or structured reply failed.
 
-## Carry forward
+## Left for Anish
 
-- **GPU hours:** the projection is 30.3, above the weekly 30. Expect a second week, and spend in the
-  order given in Part 3.4. The call counts behind it are assumptions; re-project after Phase 4.
-- The projection's test prompts were longer than set (see the summary), and it ignores prompt caching
-  between turns, so it probably leans high.
-- API port is 8010, not 8000 (`config/app.yaml`).
-- `recall quota` and the other `recall` commands do not exist yet.
-- Local model speed was not measured; preflight only checks that it fits the GPU.
+No phase is blocked. These need a person, in this order.
+
+1. Review the held-out questions and pairs at `/review`, then label the 60 judge verdicts in
+   `datasets/judge_calibration.jsonl`. Until then no accuracy figure is human-checked and the judge's
+   error rate is not measured.
+2. If labels change, regrade the saved answers and say how many labels changed.
+3. On GitHub: make the `ci` checks required on `main`, enable Pages from Actions, run `pages.yml`.
+4. Optional clean-up: the private `answer-recall-*` datasets and notebooks on Kaggle, and
+   `data/recall.old.db` on this computer (a database kept from before the cleaning fix).
 
 ## Phase 1
 
@@ -109,7 +111,7 @@
 
 ## Phase 8
 
-- Playwright (24 tests) covers ask, compare, open a failure, approve a recall, review a case, both
+- Playwright (25 tests) covers ask, compare, open a failure, approve a recall, review a case, both
   themes, three widths and axe. No serious violations, also on the real saved runs.
 - Screens were looked at with real data. Fixed: a table cut off at 1280 px, a recall page named
   after its file, run pickers that pushed a phone screen sideways, a tick reading
@@ -122,3 +124,15 @@
 - CI passes on `main`.
 - On a throwaway local branch, since deleted: a changed prompt failed the evidence check (no run
   for 45 of 45 gate cases) and a broken citation check failed the scripted gate (3 of 24 passed).
+
+## Phase 10
+
+- `recall eval release` ran once to completion (job `release-1227-023848`, no infrastructure
+  errors), after both self-tests. An earlier job was cancelled while queued and produced no answers;
+  both lines are in `datasets/HELDOUT_LOG.md`.
+- Held-out results with intervals are in the README, from `reports/heldout*/`,
+  `reports/stale/heldout/` and `reports/search/heldout.json`. Nothing was changed because of them.
+- Not measured: the judge against a person (no labels yet), and anything needing reviewed cases.
+- A fault found while reporting: the cancelled job's record had lent the held-out reports its commit
+  and code hash. Fixed with a test, and the reports rebuilt from the saved results.
+- A fresh clone ran `make demo` and served the final figures with no console errors.
