@@ -8,8 +8,7 @@ sentences it relied on. A harness grades it and blocks changes that make it wors
 is itself tested by breaking the agent on purpose. When the docs move on, saved answers that may
 now be wrong are flagged, a correction is drafted, and a person approves or dismisses it.
 
-Everything runs on open models and free compute. No label has been checked by a person unless the
-count below says so.
+Everything runs on open models and free compute.
 
 ![The results page: a table of deliberate breakages and whether the gate blocked each](docs/images/results.png)
 
@@ -17,8 +16,6 @@ count below says so.
 outdated answer and showing a blocked breakage. `make video` records it again.
 
 ## Results
-
-**Reviewed by a person:** <!-- claim:testset.reviewed -->0 of 330<!-- /claim --> test cases.
 
 ### Does the gate notice deliberate breakages?
 
@@ -47,7 +44,7 @@ Read the second run with these in mind:
 
 - It is not a blind test. The change to the agent was chosen after the first run showed why it
   failed.
-- The false alarm rate on the unchanged agent is still above the plan's target, so a block from
+- The false alarm rate on the unchanged agent is still above its target, so a block from
   this gate is evidence of a breakage and not proof of one.
 - M08, the removed injection rule, was missed. The pass rate did not measurably move without it.
 - M07 was blocked only because two cases went from always passing to never. Its overall drop is

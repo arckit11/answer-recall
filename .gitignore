@@ -19,4 +19,5 @@ kaggle.json
 test-results/
 playwright-report/
 dist-demo/
-    
+    # The build plan stays on this computer.
+/BUILD_PLAN.md

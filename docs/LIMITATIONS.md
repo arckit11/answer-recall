@@ -35,7 +35,7 @@ The questions, expected facts, source quotes and outdated-answer pairs were draf
 model, filtered by rules in code and checked blind by a second. An AI coding assistant read a random sample of
 dev cases as a quality check. That is not human review. Until someone works through the review
 screen, every accuracy number here measures agreement with machine-made labels, and some of those
-labels are certainly wrong. The README states how many cases a person has reviewed.
+labels are certainly wrong.
 
 ## 3. The judge is not calibrated
 

@@ -1,6 +1,6 @@
 # Answer Recall
 
-The specification is `BUILD_PLAN.md`. Current state is in `PROGRESS.md`.
+The specification is `BUILD_PLAN.md`, kept locally and not in Git. Current state is in `PROGRESS.md`.
 The rules below are Part 1 of the plan, copied so they survive long sessions.
 
 ## Commits and pull requests
