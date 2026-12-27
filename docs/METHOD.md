@@ -109,6 +109,24 @@ flagged. After that run a rejected reply is sent back once with the reason, and 
 not to answer from its own belief. Both changes were made after reading dev errors, so the dev
 figures of the second run are not an unbiased estimate.
 
+## The held-out run
+
+Run once, with `recall eval release`, after every setting was fixed and both self-tests were
+reported: the agent and the same model with no search, three repeats of each question, then the
+outdated-answer pairs with our method and the three baselines. Each use is a line in
+`datasets/HELDOUT_LOG.md`, committed before the job starts. The first line is a job that was
+cancelled while still queued, so it produced no answers. The search comparison, which needs no
+model, had already been run on the same questions.
+
+"Right answer" in the comparison with no search means the expected status and every expected fact.
+It is a smaller test than "passed every check", which also asks for real quotes that support each
+claim, so the two figures for the agent differ.
+
+On the held-out pairs our method did better without its new-text check than with it, by less than
+the interval on the difference (`reports/stale/heldout/summary.json`). On dev the two scored the
+same. The check is kept: dropping it after seeing this would be choosing a method on the held-out
+set.
+
 ## Repeating it
 
 Each run's `manifest.json` records the commit, the hash of everything that affects answers, the

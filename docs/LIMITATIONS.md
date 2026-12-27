@@ -87,3 +87,12 @@ Only the English Concepts and Tasks pages of one project, at four dates. Section
 between snapshots by path and heading, then by text similarity, so a heavily rewritten and renamed
 section can look removed. Outdated-answer detection only looks at answers this system saved, with
 their quotes, and nothing about it has been tried on another corpus.
+
+## 11. Weak spots the held-out run showed
+
+Questions that need two sections passed far less often than the rest, on few cases
+(`reports/heldout-agent/summary.json`). Retrieval was the check that failed first most often. In
+outdated-answer detection, the check for new text did not help, and asking every question again
+was nearly as accurate at about three times the model calls
+(`reports/stale/heldout/summary.json`). None of these was acted on, since the held-out set is for
+measuring.

@@ -49,7 +49,9 @@ the time (`reports/dev-e1/`). Reading traces found it; the headline number alone
 Yes. One baseline for outdated answers asks the question again and compares. With unreadable
 answers it flagged nearly everything, and scored F1 0.714. With the fix it scored 0.921, against
 0.947 for our method, so our method is no longer measurably more accurate than asking again, only
-about a third of the cost (`reports/stale/dev/summary.json`). The earlier figure flattered us.
+about a third of the cost (`reports/stale/dev/summary.json`). The earlier figure flattered us. The
+held-out pairs agreed: 0.921 for our method and 0.900 for asking again, an interval on the
+difference that includes zero (`reports/stale/heldout/summary.json`).
 
 ### 7. How does the agent avoid making up quotes?
 
@@ -87,7 +89,9 @@ because that is tuning on the held-out set.
 `recall/stale/candidates.py` looks for three signs without a model: the quote is gone, the cited
 section changed, or new text now ranks highly for the question. Only then does a judge read old
 and new text (`recall/stale/judge.py`). A rewrite alone should not flag an answer, which is why
-"the page changed" scores F1 0.667 on dev.
+"the page changed" scores F1 0.667 on dev and 0.661 on held-out. The third sign, new text, has not
+earned its place: on held-out the method scored 0.949 without it and 0.921 with it, a gap inside
+the noise. I left it in, because removing it then would have been tuning on the held-out set.
 
 ### 12. Where do the labels come from, and can you trust them?
 
