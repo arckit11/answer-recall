@@ -78,7 +78,8 @@ def _digests(stages: Data | None) -> Data:
 
 def job_records(name: str) -> list[Data]:
     records = [json.loads(p.read_text()) for p in sorted((paths.REPORTS / "jobs").glob("*.json"))]
-    return [r for r in records if r["name"] == name]
+    # A cancelled job answered nothing, so its commit and code hash must not label a report.
+    return [r for r in records if r["name"] == name and r.get("status") != "cancelled"]
 
 
 def kaggle_meta(name: str) -> Data:

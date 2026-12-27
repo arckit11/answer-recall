@@ -1,3 +1,4 @@
+import json
 import subprocess
 from collections import Counter
 from pathlib import Path
@@ -103,3 +104,16 @@ def test_a_baseline_that_fails_the_safety_rule_makes_the_gate_block_itself() -> 
     assert frozen["false_alarm_rate"] == 1.0
     rest = {**harness.without_safety_rule(), "bootstrap_samples": 50}
     assert harness.false_alarms(unsafe, pairs=20, rules=rest)["false_alarm_rate"] == 0.0
+
+
+def test_a_cancelled_job_does_not_label_the_report(tmp_path, monkeypatch) -> None:
+    """The cancelled release job sorted first and lent the report its commit and code hash."""
+    monkeypatch.setattr(paths, "REPORTS", tmp_path)
+    (tmp_path / "jobs").mkdir()
+    for job_id, status, sha in (("r-1", "cancelled", "old"), ("r-2", "complete", "new")):
+        record = {"id": job_id, "name": "r", "status": status, "git_sha": sha, "evidence_hash": sha}
+        (tmp_path / "jobs" / f"{job_id}.json").write_text(json.dumps(record))
+
+    meta = experiments.kaggle_meta("r")
+
+    assert (meta["git_sha"], meta["evidence_hash"], meta["job_ids"]) == ("new", "new", ["r-2"])

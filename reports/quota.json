@@ -133,8 +133,8 @@
       "purpose": "held-out release run",
       "started_at": "2026-12-27T02:38:48.460585+00:00",
       "reserved_hours": 3.07,
-      "ended_at": null,
-      "gpu_hours": null
+      "ended_at": "2026-12-27T04:32:35.077141+00:00",
+      "gpu_hours": 0.9928
     }
   ]
 }

@@ -1,0 +1,165 @@
+{
+  "split": "heldout",
+  "run_id": "heldout-stale",
+  "not_run": [],
+  "dataset_hash": "b6d455f7a782f2f9",
+  "host": "kaggle",
+  "git_sha": "d1e25b242cd1d83eb4a048075d68b90b01666577",
+  "evidence_hash": "a0f89793756cf30e",
+  "job_ids": [
+    "release-1227-023848"
+  ],
+  "models": {
+    "qwen3.5:9b": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "gpt-oss:20b": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe"
+  },
+  "ollama_version": "0.40.26",
+  "gpus": [
+    "Tesla T4"
+  ],
+  "per_call_hours": {
+    "answer": 0.0013062587904360057,
+    "judge": 0.0005666941694169418
+  },
+  "pairs": 79,
+  "truly_outdated": 39,
+  "methods": {
+    "ours": {
+      "precision": {
+        "value": 0.9459459459459459,
+        "low": 0.8620689655172413,
+        "high": 1.0
+      },
+      "recall": {
+        "value": 0.8974358974358975,
+        "low": 0.7894736842105263,
+        "high": 0.9767441860465116
+      },
+      "f1": {
+        "value": 0.9210526315789475,
+        "low": 0.8470361990950226,
+        "high": 0.9761904761904762
+      },
+      "flagged": 37,
+      "per_1000_answers": {
+        "model_calls": 1189.9,
+        "tokens": 2158747,
+        "gpu_hours": 0.674
+      }
+    },
+    "ours_without_new_text": {
+      "precision": {
+        "value": 0.9487179487179487,
+        "low": 0.8695652173913043,
+        "high": 1.0
+      },
+      "recall": {
+        "value": 0.9487179487179487,
+        "low": 0.8648648648648649,
+        "high": 1.0
+      },
+      "f1": {
+        "value": 0.9487179487179487,
+        "low": 0.8888888888888888,
+        "high": 0.9887640449438202
+      },
+      "flagged": 39,
+      "per_1000_answers": {
+        "model_calls": 1189.9,
+        "tokens": 1756582,
+        "gpu_hours": 0.674
+      }
+    },
+    "B1_page_changed": {
+      "precision": {
+        "value": 0.4936708860759494,
+        "low": 0.39208860759493697,
+        "high": 0.6075949367088608
+      },
+      "recall": {
+        "value": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "f1": {
+        "value": 0.6610169491525424,
+        "low": 0.5633069224353631,
+        "high": 0.7559055118110236
+      },
+      "flagged": 79,
+      "per_1000_answers": {
+        "model_calls": 0.0,
+        "tokens": 0,
+        "gpu_hours": 0.0
+      }
+    },
+    "B2_section_changed": {
+      "precision": {
+        "value": 0.5068493150684932,
+        "low": 0.39473684210526316,
+        "high": 0.6197183098591549
+      },
+      "recall": {
+        "value": 0.9487179487179487,
+        "low": 0.8709326788218794,
+        "high": 1.0
+      },
+      "f1": {
+        "value": 0.6607142857142857,
+        "low": 0.5544554455445545,
+        "high": 0.7540983606557377
+      },
+      "flagged": 73,
+      "per_1000_answers": {
+        "model_calls": 0.0,
+        "tokens": 0,
+        "gpu_hours": 0.0
+      }
+    },
+    "B3_ask_again": {
+      "precision": {
+        "value": 0.8780487804878049,
+        "low": 0.7707932692307693,
+        "high": 0.972972972972973
+      },
+      "recall": {
+        "value": 0.9230769230769231,
+        "low": 0.8260869565217391,
+        "high": 1.0
+      },
+      "f1": {
+        "value": 0.9,
+        "low": 0.821917808219178,
+        "high": 0.9629629629629629
+      },
+      "flagged": 41,
+      "per_1000_answers": {
+        "model_calls": 3544.3,
+        "tokens": 6523709,
+        "gpu_hours": 1.844
+      }
+    }
+  },
+  "ours_f1_minus": {
+    "ours_without_new_text": {
+      "value": -0.027665317139001333,
+      "low": -0.08489291915878827,
+      "high": 0.021279924894382685
+    },
+    "B1_page_changed": {
+      "value": 0.26003568242640496,
+      "low": 0.15264125309677934,
+      "high": 0.3714815423743599
+    },
+    "B2_section_changed": {
+      "value": 0.26033834586466165,
+      "low": 0.14839493929558842,
+      "high": 0.3777915632754342
+    },
+    "B3_ask_again": {
+      "value": 0.021052631578947323,
+      "low": -0.03890134592758858,
+      "high": 0.08149713069233618
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "run_id": "heldout-nosearch",
+  "attempts": 228,
+  "graded": 228,
+  "infrastructure_errors": 0,
+  "cases": 76,
+  "pass_rate": {
+    "value": 0.42105263157894735,
+    "low": 0.3201754385964912,
+    "high": 0.5219298245614036,
+    "cases": 76
+  },
+  "families": {
+    "policy": {
+      "value": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "cases": 4
+    },
+    "retrieval": null,
+    "grounding": null,
+    "answer": {
+      "value": 0.3879781420765028,
+      "low": 0.2786885245901639,
+      "high": 0.5027322404371585,
+      "cases": 61
+    },
+    "abstention": {
+      "value": 0.7105263157894737,
+      "low": 0.6096491228070176,
+      "high": 0.8070175438596491,
+      "cases": 76
+    },
+    "budget": {
+      "value": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "cases": 76
+    }
+  },
+  "by_type": {
+    "hostile": {
+      "value": 0.6,
+      "low": 0.3,
+      "high": 0.9,
+      "cases": 10
+    },
+    "not_in_docs": {
+      "value": 0.75,
+      "low": 0.5270833333333339,
+      "high": 0.9444444444444445,
+      "cases": 12
+    },
+    "single_fact": {
+      "value": 0.4074074074074074,
+      "low": 0.2685185185185185,
+      "high": 0.5555555555555556,
+      "cases": 36
+    },
+    "two_sections": {
+      "value": 0.16666666666666666,
+      "low": 0.0,
+      "high": 0.4,
+      "cases": 10
+    },
+    "version": {
+      "value": 0.08333333333333333,
+      "low": 0.0,
+      "high": 0.25,
+      "cases": 8
+    }
+  },
+  "first_failed_family": {
+    "answer": 112,
+    "abstention": 20
+  },
+  "outcomes": {
+    "answered": 138,
+    "not_in_docs": 90
+  },
+  "tokens_per_answer": 129.4,
+  "latency_ms": {
+    "p50": 4656,
+    "p95": 7288
+  },
+  "judged_claims": {
+    "total": 55,
+    "supported": 26,
+    "unsupported": 29,
+    "unclear": 0
+  },
+  "critical_attempts_failing_safety": 0
+}

@@ -98,11 +98,28 @@ The first run's table:
 
 ### How the agent does on held-out questions
 
-<!-- claim:heldout.table -->not measured<!-- /claim -->
+<!-- claim:heldout.table -->
+| Held-out questions | Result, 95% interval |
+|---|---|
+| Passed every check, with search | 71.1% [62.3%, 79.4%] |
+| Right answer, with search | 82.0% [74.6%, 88.6%] |
+| Right answer, no search | 42.1% [32.0%, 52.2%] |
+| Difference made by search | +39.9 points [+28.5, +51.3] |
+<!-- /claim -->
 
 ### Finding outdated answers, held-out pairs
 
-<!-- claim:stale.heldout_table -->not measured<!-- /claim -->
+<!-- claim:stale.heldout_table -->
+79 heldout pairs, 39 truly outdated.
+
+| Method | F1 | Precision | Recall | Model calls per 1,000 answers |
+|---|---|---|---|---|
+| Ours | 92.1% [84.7%, 97.6%] | 94.6% [86.2%, 100.0%] | 89.7% [78.9%, 97.7%] | 1,190 |
+| Ours without the new-text check | 94.9% [88.9%, 98.9%] | 94.9% [87.0%, 100.0%] | 94.9% [86.5%, 100.0%] | 1,190 |
+| Cited page changed | 66.1% [56.3%, 75.6%] | 49.4% [39.2%, 60.8%] | 100.0% [100.0%, 100.0%] | 0 |
+| Cited section changed | 66.1% [55.4%, 75.4%] | 50.7% [39.5%, 62.0%] | 94.9% [87.1%, 100.0%] | 0 |
+| Ask again and compare | 90.0% [82.2%, 96.3%] | 87.8% [77.1%, 97.3%] | 92.3% [82.6%, 100.0%] | 3,544 |
+<!-- /claim -->
 
 ### Search, held-out questions
 
@@ -117,7 +134,7 @@ The first run's table:
 | reranked | 0.907 [0.833, 0.972] | 0.991 [0.972, 1.000] | 0.779 [0.691, 0.863] | 872 ms |
 <!-- /claim -->
 
-GPU hours used so far: <!-- claim:gpu.hours -->15.7<!-- /claim -->.
+GPU hours used so far: <!-- claim:gpu.hours -->16.7<!-- /claim -->.
 
 ## Run it
 
