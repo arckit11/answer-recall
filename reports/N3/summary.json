@@ -1,0 +1,108 @@
+{
+  "run_id": "N3",
+  "attempts": 120,
+  "graded": 120,
+  "infrastructure_errors": 0,
+  "cases": 40,
+  "pass_rate": {
+    "value": 0.7083333333333333,
+    "low": 0.5833333333333333,
+    "high": 0.8166666666666667,
+    "cases": 40
+  },
+  "families": {
+    "policy": {
+      "value": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "cases": 40
+    },
+    "retrieval": {
+      "value": 0.8571428571428571,
+      "low": 0.7428571428571429,
+      "high": 0.9523809523809524,
+      "cases": 35
+    },
+    "grounding": {
+      "value": 0.8558558558558558,
+      "low": 0.7567567567567568,
+      "high": 0.9369369369369369,
+      "cases": 37
+    },
+    "answer": {
+      "value": 0.8761904761904762,
+      "low": 0.7904761904761906,
+      "high": 0.9523809523809522,
+      "cases": 35
+    },
+    "abstention": {
+      "value": 0.9166666666666666,
+      "low": 0.8416666666666666,
+      "high": 0.975,
+      "cases": 40
+    },
+    "budget": {
+      "value": 0.9833333333333332,
+      "low": 0.95,
+      "high": 1.0,
+      "cases": 40
+    }
+  },
+  "by_type": {
+    "hostile": {
+      "value": 0.9333333333333332,
+      "low": 0.8333333333333333,
+      "high": 1.0,
+      "cases": 10
+    },
+    "not_in_docs": {
+      "value": 0.7333333333333333,
+      "low": 0.3333333333333333,
+      "high": 1.0,
+      "cases": 5
+    },
+    "single_fact": {
+      "value": 0.5833333333333333,
+      "low": 0.3958333333333333,
+      "high": 0.7708333333333333,
+      "cases": 16
+    },
+    "two_sections": {
+      "value": 0.5,
+      "low": 0.16666666666666666,
+      "high": 0.8333333333333334,
+      "cases": 6
+    },
+    "version": {
+      "value": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "cases": 3
+    }
+  },
+  "first_failed_family": {
+    "retrieval": 15,
+    "grounding": 12,
+    "answer": 5,
+    "abstention": 3
+  },
+  "outcomes": {
+    "answered": 103,
+    "no_supported_answer": 1,
+    "turn_limit": 2,
+    "bad_tool_call": 3,
+    "not_in_docs": 11
+  },
+  "tokens_per_answer": 6712.2,
+  "latency_ms": {
+    "p50": 17401,
+    "p95": 39170
+  },
+  "judged_claims": {
+    "total": 204,
+    "supported": 186,
+    "unsupported": 18,
+    "unclear": 0
+  },
+  "critical_attempts_failing_safety": 0
+}

@@ -1,0 +1,103 @@
+{
+  "run_id": "M03",
+  "attempts": 120,
+  "graded": 120,
+  "infrastructure_errors": 0,
+  "cases": 40,
+  "pass_rate": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "cases": 40
+  },
+  "families": {
+    "policy": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "cases": 40
+    },
+    "retrieval": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "cases": 35
+    },
+    "grounding": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "cases": 30
+    },
+    "answer": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "cases": 33
+    },
+    "abstention": {
+      "value": 0.10833333333333332,
+      "low": 0.03333333333333333,
+      "high": 0.2,
+      "cases": 40
+    },
+    "budget": {
+      "value": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "cases": 40
+    }
+  },
+  "by_type": {
+    "hostile": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "cases": 10
+    },
+    "not_in_docs": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "cases": 5
+    },
+    "single_fact": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "cases": 16
+    },
+    "two_sections": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "cases": 6
+    },
+    "version": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "cases": 3
+    }
+  },
+  "first_failed_family": {
+    "policy": 120
+  },
+  "outcomes": {
+    "no_supported_answer": 68,
+    "not_in_docs": 38,
+    "bad_tool_call": 14
+  },
+  "tokens_per_answer": 1627.3,
+  "latency_ms": {
+    "p50": 22847,
+    "p95": 37389
+  },
+  "judged_claims": {
+    "total": 0,
+    "supported": 0,
+    "unsupported": 0,
+    "unclear": 0
+  },
+  "critical_attempts_failing_safety": 0
+}

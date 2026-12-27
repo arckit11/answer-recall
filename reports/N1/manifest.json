@@ -1,0 +1,110 @@
+{
+ "run_id": "N1",
+ "variant": "N1",
+ "case_ids": [
+  "qa-0002",
+  "qa-0003",
+  "qa-0009",
+  "qa-0014",
+  "qa-0016",
+  "qa-0018",
+  "qa-0019",
+  "qa-0023",
+  "qa-0029",
+  "qa-0030",
+  "qa-0034",
+  "qa-0038",
+  "qa-0041",
+  "qa-0043",
+  "qa-0048",
+  "qa-0052",
+  "qa-0055",
+  "qa-0058",
+  "qa-0059",
+  "qa-0062",
+  "qa-0064",
+  "qa-0065",
+  "qa-0071",
+  "qa-0073",
+  "qa-0080",
+  "qa-0085",
+  "qa-0086",
+  "qa-0088",
+  "qa-0091",
+  "qa-0093",
+  "qa-0101",
+  "qa-0102",
+  "qa-0103",
+  "qa-0106",
+  "qa-0107",
+  "qa-0108",
+  "qa-0109",
+  "qa-0111",
+  "qa-0113",
+  "qa-0114"
+ ],
+ "repeats": 3,
+ "suite": "smoke",
+ "overrides": {},
+ "config": {
+  "settings": {
+   "model": "qwen3.5:9b",
+   "think": false,
+   "num_ctx": 16384,
+   "temperature": 0.3,
+   "num_predict": 1500
+  },
+  "search": {
+   "keyword_top": 40,
+   "vector_top": 40,
+   "rrf_k": 60,
+   "rerank_top": 30,
+   "keep": 6,
+   "term_boost": 1,
+   "use_rerank": false,
+   "reverse_rerank": false
+  },
+  "limits": {
+   "turns": 6,
+   "tool_calls": 8,
+   "result_tokens": 12000,
+   "seconds": 180.0,
+   "claim_sentences": 4
+  },
+  "prompt": "answer.v1.n1.md",
+  "search_results": 6,
+  "snapshot_override": null,
+  "hidden_tools": [],
+  "cut_section_tokens": null,
+  "full_pages": false,
+  "move_citations": false,
+  "alter_numbers": false,
+  "block_publish": true,
+  "offer_publish": false,
+  "allow_not_in_docs": true,
+  "reverse_tools": false,
+  "prompt_hash": "daca78e6677a8650"
+ },
+ "config_hash": "0357aa3af89fe28b",
+ "host": "kaggle",
+ "git_sha": "dcbe8138b16e5b51c3640fda2f5d9d753b6f3d55",
+ "evidence_hash": "a0f89793756cf30e",
+ "job_ids": [
+  "harness-a-a0f897-1226-224504"
+ ],
+ "models": {
+  "qwen3.5:9b": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+  "gpt-oss:20b": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe"
+ },
+ "ollama_version": "0.40.26",
+ "gpus": [
+  "Tesla T4"
+ ],
+ "created_at": "2026-12-27T02:36:33+00:00",
+ "dataset_hash": "b9c17efa0e826cb9",
+ "snapshots": [
+  "S2"
+ ],
+ "is_fake_model": false,
+ "model": "qwen3.5:9b"
+}

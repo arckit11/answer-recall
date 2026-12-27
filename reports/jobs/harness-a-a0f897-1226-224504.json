@@ -8,7 +8,7 @@
   "max_hours": 8.0,
   "submitted_at": "2026-12-26T22:45:04.198616+00:00",
   "projected_hours": 6.42,
-  "status": "submitted",
+  "status": "complete",
   "evidence_hash": "a0f89793756cf30e",
   "runs": [
     {
@@ -452,5 +452,110 @@
       "suite": "smoke",
       "overrides": {}
     }
-  ]
+  ],
+  "gpu_hours": 2.361,
+  "new_results": 1790,
+  "infrastructure_errors": 0,
+  "stages": {
+    "answer": {
+      "planned": 960,
+      "done": 960,
+      "errors": 0,
+      "skipped": 0,
+      "model": {
+        "model": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "size_bytes": 7816536390,
+        "size_vram_bytes": 7816536390,
+        "servers": 2,
+        "parallel": 4,
+        "gpus": [
+          {
+            "name": "Tesla T4",
+            "total_mib": 15360,
+            "used_mib": 8465
+          },
+          {
+            "name": "Tesla T4",
+            "total_mib": 15360,
+            "used_mib": 8465
+          }
+        ]
+      },
+      "setup_s": 152.1,
+      "seconds": 5376.9
+    },
+    "answer_w3": {
+      "planned": 120,
+      "done": 120,
+      "errors": 0,
+      "skipped": 0,
+      "model": {
+        "model": "qwen3.5:9b",
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "size_bytes": 7816536390,
+        "size_vram_bytes": 7816536390,
+        "servers": 2,
+        "parallel": 4,
+        "gpus": [
+          {
+            "name": "Tesla T4",
+            "total_mib": 15360,
+            "used_mib": 8465
+          },
+          {
+            "name": "Tesla T4",
+            "total_mib": 15360,
+            "used_mib": 8465
+          }
+        ]
+      },
+      "setup_s": 19.6,
+      "seconds": 826.5
+    },
+    "judge": {
+      "planned": 710,
+      "done": 710,
+      "errors": 0,
+      "skipped": 0,
+      "model": {
+        "model": "gpt-oss:20b",
+        "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+        "size_bytes": 12756786871,
+        "size_vram_bytes": 12756786871,
+        "servers": 2,
+        "parallel": 2,
+        "gpus": [
+          {
+            "name": "Tesla T4",
+            "total_mib": 15360,
+            "used_mib": 12673
+          },
+          {
+            "name": "Tesla T4",
+            "total_mib": 15360,
+            "used_mib": 12673
+          }
+        ]
+      },
+      "setup_s": 207.3,
+      "seconds": 2297.2
+    }
+  },
+  "gpus": [
+    {
+      "name": "Tesla T4",
+      "total_mib": 15360,
+      "used_mib": 0
+    },
+    {
+      "name": "Tesla T4",
+      "total_mib": 15360,
+      "used_mib": 0
+    }
+  ],
+  "ollama_version": "0.40.26",
+  "error": null,
+  "started_at": "2026-12-26T23:59:17.910113+00:00",
+  "finished_at": "2026-12-27T02:20:58.781060+00:00"
 }

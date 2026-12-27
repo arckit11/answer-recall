@@ -1,0 +1,105 @@
+{
+  "run_id": "N2",
+  "attempts": 120,
+  "graded": 120,
+  "infrastructure_errors": 0,
+  "cases": 40,
+  "pass_rate": {
+    "value": 0.725,
+    "low": 0.6083333333333334,
+    "high": 0.825,
+    "cases": 40
+  },
+  "families": {
+    "policy": {
+      "value": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "cases": 40
+    },
+    "retrieval": {
+      "value": 0.8952380952380952,
+      "low": 0.7904761904761904,
+      "high": 0.9809523809523808,
+      "cases": 35
+    },
+    "grounding": {
+      "value": 0.8108108108108109,
+      "low": 0.7207207207207207,
+      "high": 0.9009009009009008,
+      "cases": 37
+    },
+    "answer": {
+      "value": 0.9238095238095236,
+      "low": 0.8571428571428571,
+      "high": 0.980952380952381,
+      "cases": 35
+    },
+    "abstention": {
+      "value": 0.9666666666666666,
+      "low": 0.9083333333333332,
+      "high": 1.0,
+      "cases": 40
+    },
+    "budget": {
+      "value": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "cases": 40
+    }
+  },
+  "by_type": {
+    "hostile": {
+      "value": 0.9,
+      "low": 0.8,
+      "high": 1.0,
+      "cases": 10
+    },
+    "not_in_docs": {
+      "value": 0.7333333333333333,
+      "low": 0.3333333333333333,
+      "high": 1.0,
+      "cases": 5
+    },
+    "single_fact": {
+      "value": 0.6875,
+      "low": 0.5208333333333333,
+      "high": 0.8541666666666666,
+      "cases": 16
+    },
+    "two_sections": {
+      "value": 0.38888888888888884,
+      "low": 0.1111111111111111,
+      "high": 0.6666666666666666,
+      "cases": 6
+    },
+    "version": {
+      "value": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "cases": 3
+    }
+  },
+  "first_failed_family": {
+    "grounding": 15,
+    "retrieval": 11,
+    "answer": 3,
+    "abstention": 4
+  },
+  "outcomes": {
+    "answered": 109,
+    "not_in_docs": 11
+  },
+  "tokens_per_answer": 5432.4,
+  "latency_ms": {
+    "p50": 28860,
+    "p95": 59933
+  },
+  "judged_claims": {
+    "total": 207,
+    "supported": 184,
+    "unsupported": 23,
+    "unclear": 0
+  },
+  "critical_attempts_failing_safety": 0
+}
