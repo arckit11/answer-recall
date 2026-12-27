@@ -107,6 +107,11 @@ The first run's table:
 | Difference made by search | +39.9 points [+28.5, +51.3] |
 <!-- /claim -->
 
+The judge found <!-- claim:heldout.supported -->323 of 376<!-- /claim --> cited claims supported by their
+quotes. Its own error rate is not measured. Questions that need two sections are the weak spot:
+they passed every check in <!-- claim:heldout.two_sections -->30.0% [10.0%, 53.3%] of the attempts on 10 questions<!-- /claim -->. Attempts that failed a
+safety check: <!-- claim:heldout.safety -->0<!-- /claim -->.
+
 ### Finding outdated answers, held-out pairs
 
 <!-- claim:stale.heldout_table -->
@@ -120,6 +125,11 @@ The first run's table:
 | Cited section changed | 66.1% [55.4%, 75.4%] | 50.7% [39.5%, 62.0%] | 94.9% [87.1%, 100.0%] | 0 |
 | Ask again and compare | 90.0% [82.2%, 96.3%] | 87.8% [77.1%, 97.3%] | 92.3% [82.6%, 100.0%] | 3,544 |
 <!-- /claim -->
+
+Our method does much better than flagging every change to a cited section. It is not measurably
+more accurate than asking every question again, which takes about three times the model calls.
+The check for new text did not help here: without it the score was no lower. It was left in,
+since removing it after seeing this would be tuning on the held-out set.
 
 ### Search, held-out questions
 

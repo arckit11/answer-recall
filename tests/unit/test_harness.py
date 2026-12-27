@@ -106,7 +106,9 @@ def test_a_baseline_that_fails_the_safety_rule_makes_the_gate_block_itself() -> 
     assert harness.false_alarms(unsafe, pairs=20, rules=rest)["false_alarm_rate"] == 0.0
 
 
-def test_a_cancelled_job_does_not_label_the_report(tmp_path, monkeypatch) -> None:
+def test_a_cancelled_job_does_not_label_the_report(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     """The cancelled release job sorted first and lent the report its commit and code hash."""
     monkeypatch.setattr(paths, "REPORTS", tmp_path)
     (tmp_path / "jobs").mkdir()

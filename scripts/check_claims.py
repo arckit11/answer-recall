@@ -137,6 +137,20 @@ def heldout_table() -> str:
     )
 
 
+def heldout_supported() -> str:
+    claims = read("heldout-agent/summary.json")["judged_claims"]
+    return f"{claims['supported']} of {claims['total']}"
+
+
+def heldout_two_sections() -> str:
+    row = read("heldout-agent/summary.json")["by_type"]["two_sections"]
+    return f"{span(row)} of the attempts on {row['cases']} questions"
+
+
+def heldout_safety() -> str:
+    return str(read("heldout-agent/summary.json")["critical_attempts_failing_safety"])
+
+
 METHODS = {
     "ours": "Ours",
     "ours_without_new_text": "Ours without the new-text check",
@@ -200,6 +214,9 @@ CLAIMS: dict[str, Callable[[], str]] = {
     "testset.heldout_pairs": lambda: testset_count("heldout pairs"),
     "testset.reviewed": reviewed,
     "heldout.table": heldout_table,
+    "heldout.supported": heldout_supported,
+    "heldout.two_sections": heldout_two_sections,
+    "heldout.safety": heldout_safety,
     "stale.heldout_table": lambda: stale_table("heldout"),
     "stale.dev_table": lambda: stale_table("dev"),
     "search.heldout_table": lambda: search_table("heldout"),
